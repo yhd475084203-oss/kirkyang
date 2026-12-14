@@ -1,533 +1,292 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="author" content="Kirk Yang">
-  <meta name="description" content="Kirk Yang 的个人网站：写作、实证研究、个人系统建造与远方。">
-  <title>Kirk Yang · 写作、研究与远方</title>
-  <link rel="canonical" href="https://kirkyang.cn/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Kirk Yang">
-  <meta property="og:title" content="Kirk Yang · 写作、研究与远方">
-  <meta property="og:description" content="580 亿 token 实证、个人系统建造、单案例追踪研究与远方旅记。">
-  <meta property="og:url" content="https://kirkyang.cn/">
-  <meta property="og:image" content="https://kirkyang.cn/share/site-1200x630.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kirk Yang · kirkyang.cn">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="ui/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="ui/desk.css">
-  <script src="ui/motion.js" defer></script>
-</head>
-<body>
-  <div class="reading-bar" aria-hidden="true"></div>
-  <a class="skip" href="#main">跳到正文</a>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
-  <header class="mast" id="top">
-    <div class="wrap mast-in">
-      <a class="mast-name" href="index.html">
-        <img src="ui/mark.svg" width="20" height="20" alt="" aria-hidden="true">
-        <span>Kirk Yang</span>
-      </a>
-      <div class="mast-right">
-        <nav aria-label="站点导航">
-          <a href="#writing">书房</a>
-          <a href="#works">实证与建造</a>
-          <a href="#field">远方</a>
-          <a href="#about">会客室</a>
-        </nav>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换暗黑或银白主题" aria-pressed="false">
-          <span class="led" aria-hidden="true"></span>
-          <span class="t-lbl">OBSIDIAN</span>
-        </button>
-      </div>
+<title>Kirk Yang · 文章、研究与旅行</title><meta name="description" content="六篇文章，一项 AI 追踪研究，一院子造过又埋掉的工具，还有几趟远行。"><meta name="author" content="Kirk Yang">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#FAF9F5">
+<link rel="canonical" href="https://kirkyang.cn/"><link rel="icon" href="ui/mark.svg" type="image/svg+xml">
+<meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Kirk Yang">
+<meta property="og:title" content="Kirk Yang · 文章、研究与旅行"><meta property="og:description" content="六篇文章，一项 AI 追踪研究，一院子造过又埋掉的工具，还有几趟远行。"><meta property="og:type" content="website">
+<meta property="og:url" content="https://kirkyang.cn/"><meta property="og:image" content="https://kirkyang.cn/share/site-square.jpg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Kirk Yang，文章、研究与旅行。新西兰南岛的雪山、秋树与湖岸。">
+<meta property="og:image" content="https://kirkyang.cn/share/site-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kirk Yang，文章、研究与旅行。新西兰南岛的雪山、秋树与湖岸。">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kirkyang.cn/share/site-1200x630.jpg"><meta name="twitter:image:alt" content="Kirk Yang，文章、研究与旅行。新西兰南岛的雪山、秋树与湖岸。">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:761px)" imagesrcset="assets/preview/nz-lake-420.jpg 420w, assets/preview/nz-lake-780.jpg 780w, assets/travel/nz-lake.jpg 1080w" imagesizes="(max-width:760px) 88vw,(max-width:1280px) 60vw,790px"><script>
+(() => { if(!window.matchMedia('(max-width:760px)').matches)return;
+ const compact=window.matchMedia('(max-width:380px) and (max-height:680px)').matches;
+ const choose=(ok)=>{const link=document.createElement('link');link.rel='preload';link.as='image';link.fetchPriority='high';
+ link.imageSrcset=ok?(compact?"assets/preview/nz-lake-mobile-420.avif 420w, assets/preview/nz-lake-mobile-780.avif 780w":"assets/preview/nz-lake-mobile-420.avif 420w, assets/preview/nz-lake-mobile-780.avif 780w, assets/preview/nz-lake-mobile-1080.avif 1080w"):(compact?"assets/preview/nz-lake-lite-420.jpg 420w, assets/preview/nz-lake-lite-780.jpg 780w":"assets/preview/nz-lake-lite-420.jpg 420w, assets/preview/nz-lake-lite-780.jpg 780w, assets/preview/nz-lake-lite-900.jpg 900w");
+ link.imageSizes='88vw';document.head.append(link);};
+ const probe=new Image();probe.onload=()=>choose(true);probe.onerror=()=>choose(false);
+ probe.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAD5bWV0YQAAAAAAAAAvaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAFBpY3R1cmVIYW5kbGVyAAAAAA5waXRtAAAAAAABAAAAHmlsb2MAAAAARAAAAQABAAAAAQAAASEAAAAXAAAAKGlpbmYAAAAAAAEAAAAaaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAAGppcHJwAAAAS2lwY28AAAAUaXNwZQAAAAAAAAAQAAAAEAAAABBwaXhpAAAAAAMICAgAAAAMYXYxQ4EADAAAAAATY29scm5jbHgAAgACAAIAAAAAF2lwbWEAAAAAAAAAAQABBAECgwQAAAAfbWRhdAoGGAz/2wCAMg0YAAAAUAAAAACpjL6s';
+})();
+</script>
+<link rel="stylesheet" href="ui/home.css">
+<script defer src="ui/charts.js"></script>
+<script defer src="ui/ink.js"></script>
+<script defer src="ui/paper.js"></script></head>
+<body class="home"><a class="skip" href="#main">跳到正文</a>
+<header class="mast wrap" id="top" tabindex="-1"><a class="name" href="#top"><svg aria-hidden="true" class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 40" fill="none"><circle cx="42" cy="13" r="8.5" fill="#E8B03A"/><g stroke="#141413" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 32c6-6 11-10 16-17 2 2 2 3.6 4.6 4.6L29 11l14.7 16 6-5.8L60 31"/><path d="M12 33c8-5 14-10 18-15 4 5 8 10 13.5 14"/></g></svg>
+<span>kirkyang.cn</span></a>
+<nav aria-label="关于"><a class="cover-about" href="#about"><span class="ink-link">关于我</span><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav></header>
+<main id="main" tabindex="-1"><section class="cover wrap" aria-labelledby="home-title">
+  <div class="prelude">
+   <h1 id="home-title">Kirk Yang</h1>
+   <p>写下工作里<span class="tail">的难题，</span><br>也记下路上<span class="tail">的小事。</span></p>
+  </div>
+  <figure class="panorama">
+   <a href="read/new-zealand/index.html" aria-label="读新西兰游记"><picture><source media="(max-width:380px) and (max-height:680px)" type="image/avif" srcset="assets/preview/nz-lake-mobile-420.avif 420w, assets/preview/nz-lake-mobile-780.avif 780w" sizes="88vw"><source media="(max-width:760px)" type="image/avif" srcset="assets/preview/nz-lake-mobile-420.avif 420w, assets/preview/nz-lake-mobile-780.avif 780w, assets/preview/nz-lake-mobile-1080.avif 1080w" sizes="88vw"><source media="(max-width:380px) and (max-height:680px)" type="image/jpeg" srcset="assets/preview/nz-lake-lite-420.jpg 420w, assets/preview/nz-lake-lite-780.jpg 780w" sizes="88vw"><source media="(max-width:760px)" type="image/jpeg" srcset="assets/preview/nz-lake-lite-420.jpg 420w, assets/preview/nz-lake-lite-780.jpg 780w, assets/preview/nz-lake-lite-900.jpg 900w" sizes="88vw"><img src="assets/travel/nz-lake.jpg" srcset="assets/preview/nz-lake-420.jpg 420w, assets/preview/nz-lake-780.jpg 780w, assets/travel/nz-lake.jpg 1080w" sizes="(max-width:760px) 88vw,(max-width:1280px) 60vw,790px" alt="新西兰南岛，雪峰和秋树倒映在湖面上。" width="1080" height="1440" loading="eager" fetchpriority="high" decoding="async"></picture></a>
+   <figcaption><span><span>新西兰南岛</span><span>2026 年 4–5 月</span></span><a class="cover-caption-link" href="read/new-zealand/index.html"><span class="ink-link">读游记</span><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a></figcaption>
+  </figure>
+  <nav class="contents" aria-label="作品目录">
+   <a href="#writing"><span class="ink-link">书房</span><small>六篇文章</small><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#research"><span class="ink-link">研究与建造</span><small>两件作品</small><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a href="#travel"><span class="ink-link">远方</span><small>三篇游记</small><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+ </section>
+ <section id="writing" class="wrap chapter" tabindex="-1" aria-labelledby="heading-writing"><div class="section-head has-ink" data-in><div><h2 id="heading-writing">书房</h2></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80" fill="none" stroke-linejoin="round" stroke-linecap="round" class="ink-drawing ink-study" role="img" aria-labelledby="ink-title-study" aria-describedby="ink-desc-study" data-ink>
+ <title id="ink-title-study">书房 · 桌角</title>
+ <desc id="ink-desc-study">一摞厚薄不同的书放在桌角，折臂台灯低垂，灯下一点暖黄。</desc>
+ <circle cx="108" cy="34" r="5.5" fill="#E8B03A"/>
+ <g stroke="#141413" stroke-width="1.32">
+  <path pathLength="1" d="M4 65 Q22 64 41 64.6 L62 64.2 Q87 65 113 64.4 L142 64 176 64.6"/>
+  <path pathLength="1" d="M25 63.9 Q20 63.7 20.3 59.2 Q20.4 55.1 24 54.8 L75 54 Q70 59 75 63.6 L37 64"/>
+  <path pathLength="1" d="M28 54.6 L30 53 Q28 50 30.2 47.4 L28 46.5 L79 45.6 Q82 45.5 82.4 49.2 Q82.5 53.6 79 53.7 L72 54"/>
+  <path pathLength="1" d="M26 46.3 Q22 46 22 42.1 Q22 38.5 25 38.1 L67 36.3 69 36.9 Q65.5 41.4 69.3 45.2 L34 46.3"/>
+  <path pathLength="1" d="M102 64 Q104 60 112 59.8 L130 59.5 Q136 59.3 138.7 63.8"/>
+  <path pathLength="1" d="M120.2 59 Q120 55 123 51 L143 28 122 13.2"/>
+  <path pathLength="1" d="M125.2 59 L149 28.4 Q150 26.3 147 24.1 L124 9.8"/>
+  <path pathLength="1" d="M118.2 13.7 Q119 8 122 8.1 Q127 9 122.5 14.9"/>
+  <path pathLength="1" d="M95.5 25.8 Q103 15 113 13.9 Q120.6 12.3 123.5 19 Q125 24 121 36.6 Q110 30 95.5 25.8"/>
+ </g>
+ <g stroke="#141413" stroke-width="0.89">
+  <path pathLength="1" d="M16 69 L54 68.5 M110 68 L145 68.2"/>
+  <path pathLength="1" d="M38 58.4 L68 57.6 M56 61.5 L70 61 M32 50 L54 49.5 M32 52 L43 51.8 M47 41.2 L64.5 40 M59 43.2 L64 43"/>
+  <path pathLength="1" d="M28 39.1 Q25 41.4 28 45 M31 55.6 Q29 58.8 31.3 63"/>
+  <path pathLength="1" d="M101.7 23.9 Q107 18.2 112 17.6 M143.9 25.4 Q141 27.2 144 28.7 Q147 27.5 143.9 25.4"/>
+  <path pathLength="1" d="M112 61.8 L129 61.5"/>
+ </g>
+</svg>
+<p><span class="phrase">关于人怎么工作，</span><span class="phrase">怎么判断，也写电影。</span></p></div>
+   <div class="featured" data-in><div class="intro">
+      <div class="small-line"><span class="kicker">AI 实证</span><span>11 分钟</span></div>
+      <h3><a href="read/after-58b-tokens/index.html">580 亿 token 之后</a></h3>
+      <p>AI 越跑越凶，盼着的那种轻省日子<span class="word-unit">一天</span>没来过。活照旧堆着，眼睛钉在屏幕上的钟点<span class="word-unit">一分</span>没少，<span class="tail">人反倒更累。</span></p>
+      <a class="jump" href="read/after-58b-tokens/index.html"><span class="ink-link">阅读全文</span><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   </div><!-- 原文两种累计口径，不插补缺失月份，也不把使用量误写为支出。线长 = 亿 token / 600。 -->
+<div class="ky-chart ky-tokens" role="group" aria-label="两段记录中的 AI 用量比较" data-ky-chart="tokens">
+  <div class="ky-c-head">
+    <span class="ky-c-title">两段记录的用量</span>
+    <span class="ky-c-unit"><span class="ky-c-hint">点按时段看折算费用 · </span>单位：亿 token</span>
+  </div>
+  <div class="ky-c-scale" role="group" aria-label="选择用量统计范围，查看费用折算">
+    <div class="ky-c-ticks" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span></div>
+    <button class="ky-c-pick" type="button" disabled aria-pressed="false" aria-label="1 月至 7 月，约 120.5 亿 token">
+      <span class="ky-c-window"><span>1 月至 7 月</span></span>
+      <span class="ky-c-meter" style="--ky-end:20.083333%" aria-hidden="true">
+        <span>约 120.5 亿</span>
+        <svg viewBox="0 0 600 8" preserveAspectRatio="none" focusable="false"><path class="ky-c-draw" pathLength="1" vector-effect="non-scaling-stroke" d="M0 4 H120.5"/></svg>
+        <span class="ky-c-limit"></span>
+      </span>
+    </button>
+    <button class="ky-c-pick" type="button" disabled aria-pressed="false" aria-label="9 月 13 日至 12 月 11 日，460 亿 token">
+      <span class="ky-c-window"><span>9 月 13 日至 12 月 11 日</span></span>
+      <span class="ky-c-meter" style="--ky-end:76.666667%" aria-hidden="true">
+        <span>460 亿</span>
+        <svg viewBox="0 0 600 8" preserveAspectRatio="none" focusable="false"><path class="ky-c-draw" pathLength="1" vector-effect="non-scaling-stroke" d="M0 4 H460"/></svg>
+        <span class="ky-c-limit"></span>
+      </span>
+    </button>
+    <button class="ky-c-pick" type="button" disabled aria-pressed="true" aria-label="两段合计，至少 580.5 亿 token">
+      <span class="ky-c-window"><span>两段合计</span></span>
+      <span class="ky-c-meter" style="--ky-end:96.75%" aria-hidden="true">
+        <span>至少 580.5 亿</span>
+        <svg viewBox="0 0 600 8" preserveAspectRatio="none" focusable="false"><path class="ky-c-draw" pathLength="1" vector-effect="non-scaling-stroke" d="M0 4 H580.5"/></svg>
+        <span class="ky-c-limit ky-c-more"></span>
+      </span>
+    </button>
+  </div>
+  <div class="ky-c-observations" aria-live="polite" aria-atomic="true">
+    <div class="ky-c-detail">
+      <span>前七个月，会话文件共记录约 120.5 亿 token。</span>
+      <span>按公开 API 价格折算，约为 10,934 美元。</span>
     </div>
-  </header>
-
-  <main id="main">
-    <!-- HERO: 3D Topographic Field + Leica Optical Viewfinder -->
-    <section class="hero" aria-labelledby="hero-title">
-      <canvas id="hero-field" class="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-vignette" aria-hidden="true"></div>
-
-      <div class="wrap hero-grid">
-        <div class="hero-left">
-          <div class="hud-pill">
-            <span class="mast-dot" aria-hidden="true"></span>
-            <span>KIRKYANG.CN // ARCHIVE 2026</span>
-          </div>
-
-          <h1 id="hero-title" class="hero-title">Kirk Yang</h1>
-          <p class="hero-sub">
-            把想透的事写下来，把造过的系统拆开验给时间看。<br><strong>写作、实证研究、个人系统与远方。</strong>
-          </p>
-
-          <div class="telemetry-strip" aria-label="核心实证读数">
-            <div class="tele-cell">
-              <span class="tele-val" data-count="58.0" data-dec="1" data-suffix="B">58.0<em>B</em></span>
-              <span class="tele-lbl">有据可查 Token</span>
-            </div>
-            <div class="tele-cell">
-              <span class="tele-val" data-count="3417" data-comma="true">3,417</span>
-              <span class="tele-lbl">逐条编码消息</span>
-            </div>
-            <div class="tele-cell">
-              <span class="tele-val" data-count="871">871</span>
-              <span class="tele-lbl">后台派单追踪</span>
-            </div>
-            <div class="tele-cell">
-              <span class="tele-val" data-count="5364" data-comma="true" data-suffix="m">5,364<em>m</em></span>
-              <span class="tele-lbl">珠峰 EBC 独行</span>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a class="btn-primary" href="read/after-58b-tokens/index.html">
-              <span>阅读《580 亿 token 之后》</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a class="btn-ghost" href="#aba-lab">
-              <span class="dot-mini" aria-hidden="true"></span>
-              <span>拨动派单闸实验台</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-
-        <figure class="aperture" data-aperture>
-          <div class="aperture-top">
-            <span data-ap-ch>CH 01 / 04</span>
-            <span class="aperture-coord" data-ap-coord>44.2647°S · 170.0898°E</span>
-          </div>
-
-          <div class="aperture-frame">
-            <div class="reticle" aria-hidden="true">
-              <span class="tl"></span><span class="tr"></span>
-              <span class="bl"></span><span class="br"></span>
-              <div class="reticle-cross"></div>
-            </div>
-
-            <a class="aperture-slide is-active" href="read/new-zealand/index.html" data-coord="44.2647°S · 170.0898°E" data-place="新西兰南岛 · 雪山湖泊倒影" data-tag="SOUTH ISLAND">
-              <img src="assets/travel/nz-lake.jpg" srcset="assets/preview/nz-lake-420.jpg 420w, assets/preview/nz-lake-780.jpg 780w, assets/travel/nz-lake.jpg 1080w" sizes="(max-width: 980px) 100vw, 560px" width="1080" height="1440" alt="新西兰南岛，雪峰和秋树倒映在湖面上。" decoding="async" fetchpriority="high">
-            </a>
-            <a class="aperture-slide" href="read/everest/index.html" data-coord="27.9888°N · 86.8404°E · 5,364M" data-place="尼泊尔珠峰 EBC · 高山脊对望雪峰" data-tag="EVEREST EBC">
-              <img src="assets/travel/ebc-ridge.jpg" srcset="assets/preview/ebc-ridge-420.jpg 420w, assets/preview/ebc-ridge-780.jpg 780w, assets/preview/ebc-ridge-1080.jpg 1080w, assets/travel/ebc-ridge.jpg 2200w" sizes="(max-width: 980px) 100vw, 560px" width="2200" height="1487" alt="尼泊尔，徒步者站在山脊上，面向一座座雪峰。" decoding="async" loading="lazy">
-            </a>
-            <a class="aperture-slide" href="read/new-zealand/index.html" data-coord="44.6967°S · 169.1321°E" data-place="新西兰南岛 · 金秋公路" data-tag="AUTUMN DRIVE">
-              <img src="assets/travel/nz-road.jpg" srcset="assets/preview/nz-road-420.jpg 420w, assets/preview/nz-road-780.jpg 780w, assets/travel/nz-road.jpg 1080w" sizes="(max-width: 980px) 100vw, 560px" width="1080" height="1440" alt="新西兰南岛，公路拐进一片金黄的树林。" decoding="async" loading="lazy">
-            </a>
-            <a class="aperture-slide" href="read/everest/index.html" data-coord="27.9888°N · 86.8404°E · BLUE HOUR" data-place="珠峰 EBC · 蓝调雪山与玛尼堆" data-tag="HIMALAYA">
-              <img src="assets/travel/ebc-cairn.jpg" width="2200" height="1650" alt="蓝调时刻，雪山和玛尼堆前的独坐剪影。" decoding="async" loading="lazy">
-            </a>
-
-            <div class="aperture-caption-overlay">
-              <span class="aperture-place" data-ap-place>新西兰南岛 · 雪山湖泊倒影</span>
-              <span class="aperture-tag" data-ap-tag>SOUTH ISLAND</span>
-            </div>
-          </div>
-
-          <div class="aperture-progress" aria-hidden="true">
-            <div class="aperture-progress-fill"></div>
-          </div>
-
-          <figcaption class="aperture-bar">
-            <div class="aperture-dots" role="group" aria-label="选择实拍画面">
-              <button class="aperture-dot is-active" type="button" aria-pressed="true">01</button>
-              <button class="aperture-dot" type="button" aria-pressed="false">02</button>
-              <button class="aperture-dot" type="button" aria-pressed="false">03</button>
-              <button class="aperture-dot" type="button" aria-pressed="false">04</button>
-            </div>
-            <div class="aperture-controls">
-              <button class="aperture-btn" type="button" data-ap-prev aria-label="上一幅">←</button>
-              <button class="aperture-btn" type="button" data-ap-next aria-label="下一幅">→</button>
-            </div>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 01 // WRITING -->
-    <section class="section" id="writing">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <div>
-            <p class="sec-code">01 // WRITING</p>
-            <h2 class="sec-title">书房</h2>
-          </div>
-          <p class="sec-note">6 篇代表作 · 原稿全文</p>
-        </div>
-
-        <a class="glow-card featured-essay" href="read/after-58b-tokens/index.html" data-reveal>
-          <div class="featured-media">
-            <span class="featured-badge">LEAD ESSAY · 9 FIGURES</span>
-            <img src="assets/essays/observatory.jpg" srcset="assets/preview/observatory-420.jpg 420w, assets/preview/observatory-780.jpg 780w, assets/preview/observatory-1080.jpg 1080w, assets/essays/observatory.jpg 1344w" sizes="(max-width: 980px) 100vw, 680px" width="1344" height="572" alt="云海上方，一个人站在观景台尽头。" decoding="async" loading="lazy">
-          </div>
-          <div class="featured-body">
-            <div class="meta-row">
-              <span class="hi">01 / AI 实证</span>
-              <span>2026.12.13</span>
-              <span>定稿 V19 · 约 11 分钟</span>
-            </div>
-            <h3>580 亿 token 之后：关于我对 AI 使用的思考</h3>
-            <p>我就想看看，自己的时间和钱，到底流向了哪里。拆开 90 天双机账单、十八座系统墓碑，以及 AI 真正放大的东西。</p>
-            <span class="link-cue">阅读全文 <span class="arr" aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-
-        <div class="essay-desk" data-reveal>
-          <div class="essay-list">
-            <a class="essay-row is-focused" href="read/solar-first-power/index.html" data-art="assets/essays/solar.jpg" data-code="02 / 产业观察" data-label="光伏成为我国第一大电源意味着什么">
-              <span class="essay-num">02</span>
-              <div>
-                <h4>光伏成为我国第一大电源意味着什么</h4>
-                <span class="essay-sub">当发电装机反超煤电，能源结构改写的不是环保口号</span>
-              </div>
-              <span class="essay-stamp">2026.09.02 · 7m</span>
-              <span class="essay-arr" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="essay-row" href="read/bank-kpi/index.html" data-art="assets/essays/bank.jpg" data-code="03 / 制度与人" data-label="银行员工自己掏 1 万买业绩">
-              <span class="essay-num">03</span>
-              <div>
-                <h4>银行员工自己掏 1 万买业绩：他成了自己本月最后一个客户</h4>
-                <span class="essay-sub">从基层摊派看指标异化的结构逻辑</span>
-              </div>
-              <span class="essay-stamp">2026.08.22 · 7m</span>
-              <span class="essay-arr" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="essay-row" href="read/ai-and-coachmen/index.html" data-art="assets/essays/halfway.jpg" data-code="04 / 技术与历史" data-label="AI 来了，我们会失业吗？">
-              <span class="essay-num">04</span>
-              <div>
-                <h4>AI 来了，我们会失业吗？</h4>
-                <span class="essay-sub">马车夫、织布机与这一轮智力替代真正残酷的地方</span>
-              </div>
-              <span class="essay-stamp">2026.09.06 · 8m</span>
-              <span class="essay-arr" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="essay-row" href="read/on-taste/index.html" data-art="assets/essays/observatory.jpg" data-code="05 / 审美与判断" data-label="品味：在无限可能性中做减法的判断力">
-              <span class="essay-num">05</span>
-              <div>
-                <h4>品味：在无限可能性中做减法的判断力</h4>
-                <span class="essay-sub">生成成本趋近于零之后，判断力成为唯一稀缺品</span>
-              </div>
-              <span class="essay-stamp">2026.12.14 · 6m</span>
-              <span class="essay-arr" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="essay-row" href="read/the-odyssey/index.html" data-art="assets/essays/horse-gate.jpg" data-code="06 / 人文与叙事" data-label="诺兰把特洛伊木马拍了三次">
-              <span class="essay-num">06</span>
-              <div>
-                <h4>诺兰把特洛伊木马拍了三次</h4>
-                <span class="essay-sub">关于《奥德赛》、归途与英雄主义的反面</span>
-              </div>
-              <span class="essay-stamp">2026.08.29 · 8m</span>
-              <span class="essay-arr" aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <aside class="essay-monitor" data-essay-monitor aria-label="文章主图预览">
-            <div class="essay-monitor-screen">
-              <img src="assets/essays/solar.jpg" alt="光伏成为我国第一大电源意味着什么" loading="lazy" decoding="async">
-            </div>
-            <div class="essay-monitor-foot">
-              <span class="essay-monitor-code">02 / 产业观察</span>
-              <span class="essay-monitor-title">光伏成为我国第一大电源意味着什么</span>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 // LIVE EMPIRICAL CONSOLE & SYSTEM BUILD -->
-    <section class="section" id="works">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <div>
-            <p class="sec-code">02 // TELEMETRY &amp; RESEARCH</p>
-            <h2 class="sec-title">实证与建造</h2>
-          </div>
-          <p class="sec-note">可交互实验台 · 论文全文 · 建造实录</p>
-        </div>
-
-        <!-- PLAYABLE BRAUN-2450 HARDWARE CONSOLE -->
-        <div class="console-card" id="aba-lab" data-aba-console data-reveal>
-          <div class="console-top">
-            <div>
-              <div class="console-kicker">
-                <span class="mast-dot" aria-hidden="true"></span>
-                <span>INTERACTIVE SPECIMEN // A-B-A SWITCH STUDY · κ = 0.763</span>
-              </div>
-              <h3>拨得动的委托，拨不动的操心：个人多智能体系统开关追踪</h3>
-              <p>亲手拨动下面这道「派单闸」开关，直接看真实数据里发生的分离：系统行为跟着开关三倍起落，人的操心曲线却拒绝回摆。</p>
-            </div>
-          </div>
-
-          <div class="switch-dock">
-            <div class="braun-switch" role="group" aria-label="切换 A-B-A 实验阶段">
-              <button class="sw-btn" type="button" data-phase="A" aria-pressed="false">
-                <span>A · 闸前基线</span>
-                <small>10/11–11/08</small>
-              </button>
-              <button class="sw-btn is-active" type="button" data-phase="B" aria-pressed="true">
-                <span>B · 派单闸开</span>
-                <small>11/09–11/22</small>
-              </button>
-              <button class="sw-btn" type="button" data-phase="A2" aria-pressed="false">
-                <span>A′ · 关闸反转</span>
-                <small>11/23–11/30</small>
-              </button>
-            </div>
-            <button class="demo-btn" type="button" data-aba-demo>演示开关反转 ↻</button>
-          </div>
-
-          <div class="osc-grid">
-            <!-- Left: System Behavior 6-Week Oscilloscope -->
-            <div class="osc-panel">
-              <div class="osc-head">
-                <span class="osc-title">CH-01 // 系统重活派单率（听开关的）</span>
-                <span class="osc-pill" data-aba-pill>PHASE B · 派单闸真拦</span>
-              </div>
-
-              <div class="bars-6" aria-label="六个七天窗口重活派单率">
-                <div class="bar-col">
-                  <span class="bar-val">9.1%</span>
-                  <div class="bar-track"><div class="bar-fill" style="height:26%"></div></div>
-                  <span class="bar-lbl">10/26<br>闸前</span>
-                </div>
-                <div class="bar-col">
-                  <span class="bar-val">9.5%</span>
-                  <div class="bar-track"><div class="bar-fill" style="height:27%"></div></div>
-                  <span class="bar-lbl">11/02<br>影子</span>
-                </div>
-                <div class="bar-col is-hot">
-                  <span class="bar-val">30.6%</span>
-                  <div class="bar-track"><div class="bar-fill" style="height:92%"></div></div>
-                  <span class="bar-lbl">11/09<br>真拦</span>
-                </div>
-                <div class="bar-col is-hot">
-                  <span class="bar-val">25.1%</span>
-                  <div class="bar-track"><div class="bar-fill" style="height:76%"></div></div>
-                  <span class="bar-lbl">11/16<br>真拦</span>
-                </div>
-                <div class="bar-col">
-                  <span class="bar-val">9.6%</span>
-                  <div class="bar-track"><div class="bar-fill" style="height:28%"></div></div>
-                  <span class="bar-lbl">11/23<br>关闸</span>
-                </div>
-                <div class="bar-col">
-                  <span class="bar-val">4.5%</span>
-                  <div class="bar-track"><div class="bar-fill" style="height:14%"></div></div>
-                  <span class="bar-lbl">11/30<br>关闸</span>
-                </div>
-              </div>
-
-              <p style="margin:12px 0 0; font-size:12.5px; color:var(--ink-2);" data-aba-dispatch-note>
-                强拦上线后，重活派单率立刻跃升 3 倍至 30.6% 与 25.1%——系统完全听开关的。
-              </p>
-            </div>
-
-            <!-- Right: Human Burden 4 Monotonic Gauges -->
-            <div class="osc-panel">
-              <div class="osc-head">
-                <span class="osc-title">CH-02 // 人的消息构成（不听开关的）</span>
-                <span class="osc-pill cyan">三段单向演进</span>
-              </div>
-
-              <div class="meters">
-                <div class="meter-row" data-meter="friction">
-                  <div class="meter-top">
-                    <span class="meter-name">六类协调摩擦合计</span>
-                    <span><span class="meter-val">65.4%</span><span class="meter-trend">↓ -3.5pp</span></span>
-                  </div>
-                  <div class="meter-track"><div class="meter-fill warm" style="width:65.4%"></div></div>
-                </div>
-
-                <div class="meter-row" data-meter="maint">
-                  <div class="meter-top">
-                    <span class="meter-name">系统维护 M</span>
-                    <span><span class="meter-val">28.4%</span><span class="meter-trend">↓ -7.3pp</span></span>
-                  </div>
-                  <div class="meter-track"><div class="meter-fill" style="width:28.4%"></div></div>
-                </div>
-
-                <div class="meter-row" data-meter="core">
-                  <div class="meter-top">
-                    <span class="meter-name">核心需求与拍板 C+D</span>
-                    <span><span class="meter-val">33.5%</span><span class="meter-trend">↑ +4.7pp</span></span>
-                  </div>
-                  <div class="meter-track"><div class="meter-fill good" style="width:33.5%"></div></div>
-                </div>
-
-                <div class="meter-row" data-meter="status">
-                  <div class="meter-top">
-                    <span class="meter-name">监督与追进度 S</span>
-                    <span><span class="meter-val">9.1%</span><span class="meter-trend">↑ +2.5pp</span></span>
-                  </div>
-                  <div class="meter-track"><div class="meter-fill warm" style="width:31.8%"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="osc-insight">
-            <span data-aba-insight><strong>B 阶段（开闸真拦）：</strong>系统派单率翻了三倍，但人仍在持续维护与追进度；非维护摩擦反升至 <strong>36.9%</strong>。</span>
-          </div>
-
-          <div class="console-foot">
-            <div class="timeline-pills" aria-label="论文归档时间线">
-              <span class="t-pill">第一版基线 <b>2026-10-30</b></span>
-              <span class="t-pill">第三稿定稿 <b>2026-12-01</b></span>
-              <span class="t-pill">公开归档 <b>2026-12-14</b></span>
-            </div>
-            <a class="btn-primary" href="read/delegation-and-care-study/index.html">
-              <span>打开完整论文（4 表 · 3 图）</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- BUILD LOG SHOWCASE (18 Tombstones + 3 Checklists) -->
-        <div class="glow-card build-showcase" data-reveal>
-          <a class="build-media" href="read/personal-system-build/index.html" aria-label="打开个人系统建造实录">
-            <img src="assets/evidence/graveyard.png" width="1060" height="652" alt="驾驶舱「墓地」的草坪，截图时已立起十七座墓碑。" loading="lazy" decoding="async">
-          </a>
-          <div class="build-body">
-            <div>
-              <div class="meta-row">
-                <span class="hi">SPECIMEN 02 / 系统建造实录</span>
-                <span>2026.06 – 2026.12</span>
-              </div>
-              <h3><a href="read/personal-system-build/index.html">从驾驶舱到十八座墓碑：个人系统建造实录</a></h3>
-              <p>我不写代码。但这半年多，我靠 AI 陆续给自己搭了一整套个人工作与生活系统——也亲手拆掉并埋葬了其中一半以上的功能。最后留下来的，只有三张一页纸清单。</p>
-            </div>
-            <div>
-              <div class="dl-pills">
-                <a class="dl-pill" href="assets/downloads/daily-homepage.md" download>↓ daily-homepage.md</a>
-                <a class="dl-pill" href="assets/downloads/decision-note.md" download>↓ decision-note.md</a>
-                <a class="dl-pill" href="assets/downloads/friction-checklist.md" download>↓ friction-checklist.md</a>
-              </div>
-              <a class="link-cue" href="read/personal-system-build/index.html">打开建造实录 <span class="arr" aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 // FIELD ARCHIVE -->
-    <section class="section" id="field">
-      <div class="wrap">
-        <div class="sec-head" data-reveal>
-          <div>
-            <p class="sec-code">03 // FIELD ARCHIVE</p>
-            <h2 class="sec-title">远方</h2>
-          </div>
-          <p class="sec-note">三篇行记 · 实拍可切</p>
-        </div>
-
-        <div class="field-grid">
-          <!-- EVEREST EBC -->
-          <article class="glow-card field-card" data-gallery-card data-reveal>
-            <div class="field-stage">
-              <div class="field-hud">
-                <span class="field-coord">27.9888°N · 86.8404°E</span>
-                <span class="field-coord">5,364M</span>
-              </div>
-              <a href="read/everest/index.html" aria-label="阅读珠峰 EBC 游记">
-                <img src="assets/travel/ebc-ridge.jpg" width="2200" height="1487" alt="尼泊尔，徒步者站在山脊上，面向一座座雪峰。" loading="lazy" decoding="async">
-              </a>
-              <div class="field-thumbs">
-                <button class="f-chip is-active" type="button" data-src="assets/travel/ebc-ridge.jpg" data-alt="尼泊尔，徒步者站在山脊上，面向一座座雪峰。">山脊</button>
-                <button class="f-chip" type="button" data-src="assets/travel/ebc-cairn.jpg" data-alt="蓝调雪山与玛尼堆。">蓝调雪山</button>
-                <button class="f-chip" type="button" data-src="assets/travel/ebc-trail.jpg" data-alt="珠峰 EBC 高海拔独行山径。">独行山径</button>
-              </div>
-            </div>
-            <div class="field-body">
-              <div>
-                <h3><a href="read/everest/index.html">珠峰：独自走完的七天</a></h3>
-                <p>独自去尼泊尔走 EBC，七天走到珠峰脚下，与他对视。也把事后拆开虚荣与真心的那段自剖原样留着。</p>
-              </div>
-              <a class="link-cue" href="read/everest/index.html">翻开游记 <span class="arr" aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <!-- NEW ZEALAND SOUTH ISLAND -->
-          <article class="glow-card field-card" data-gallery-card data-reveal>
-            <div class="field-stage">
-              <div class="field-hud">
-                <span class="field-coord">44.2647°S · 170.0898°E</span>
-                <span class="field-coord">2026.05</span>
-              </div>
-              <a href="read/new-zealand/index.html" aria-label="阅读新西兰南岛游记">
-                <img src="assets/travel/nz-sunset.jpg" width="1080" height="1440" alt="新西兰南岛，晚霞照亮瓦卡蒂普湖对岸的山脊。" loading="lazy" decoding="async">
-              </a>
-              <div class="field-thumbs">
-                <button class="f-chip is-active" type="button" data-src="assets/travel/nz-sunset.jpg" data-alt="瓦卡蒂普湖日照金山晚霞。">晚霞</button>
-                <button class="f-chip" type="button" data-src="assets/travel/nz-lake.jpg" data-alt="南岛雪山湖泊倒影。">雪山湖</button>
-                <button class="f-chip" type="button" data-src="assets/travel/nz-road.jpg" data-alt="南岛金秋公路。">金秋路</button>
-                <button class="f-chip" type="button" data-src="assets/travel/nz-stream.jpg" data-alt="箭镇秋溪金林。">箭镇</button>
-              </div>
-            </div>
-            <div class="field-body">
-              <div>
-                <h3><a href="read/new-zealand/index.html">新西兰：南岛自驾与一场事故</a></h3>
-                <p>这一趟最后留下来的不只是雪山与秋色，还有 5 月 1 日上午那个右转弯道、24 条当天亲笔日记，和之后一个多月的跨国理赔。</p>
-              </div>
-              <a class="link-cue" href="read/new-zealand/index.html">翻开游记 <span class="arr" aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <!-- VENEZIA / FIRENZE HOROLOGY RADAR PLATE -->
-          <article class="glow-card field-card" data-reveal>
-            <a class="venice-stage" href="read/venice/index.html" aria-label="阅读威尼斯与意大利游记">
-              <canvas id="venice-canvas" aria-hidden="true"></canvas>
-              <div class="field-hud">
-                <span class="field-coord">45.4408°N · 12.3155°E</span>
-              </div>
-              <div class="venice-plate-text">
-                <strong>Venezia</strong>
-                <span>FIRENZE · ITALIA</span>
-              </div>
-            </a>
-            <div class="field-body">
-              <div>
-                <h3><a href="read/venice/index.html">威尼斯与意大利</a></h3>
-                <p>抱团走过的一条线：佛罗伦萨上午那件合身的西服，和威尼斯水面来不及拍烂的钟声。</p>
-              </div>
-              <a class="link-cue" href="read/venice/index.html">翻开游记 <span class="arr" aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer" id="about">
-    <div class="wrap">
-      <div class="footer-in">
-        <div>
-          <h2>会客室</h2>
-          <p>把想透的事写下来，把造过的东西留个底。</p>
-        </div>
-        <div>
-          <div class="email-box">
-            <a class="email" href="mailto:kirk@kirkyang.cn">kirk@kirkyang.cn ↗</a>
-            <button class="copy-btn" type="button" data-copy-email>复制邮箱</button>
-          </div>
-          <p class="privacy-line">此站只代表我个人，与任何机构无关。</p>
-        </div>
-      </div>
-      <div class="endmark">
-        <span>© 2026 Kirk Yang</span>
-        <span>KIRKYANG.CN // INSTRUMENT EDITION</span>
-        <a href="#top">回到页首 ↑</a>
-      </div>
+    <div class="ky-c-detail">
+      <span>这 90 天，两台电脑共记录 13,120 个会话。</span>
+      <span>按公开 API 价格折算为 26,023.10 美元。</span>
     </div>
-  </footer>
-</body>
-</html>
+    <div class="ky-c-detail">
+      <span>前七个月约 120.5 亿，加上后来的 460 亿。</span>
+      <span>按公开 API 价格折算，约合人民币 26.6 万元。</span>
+    </div>
+  </div>
+  <div class="ky-c-source">中间 43 天无完整记录，未计入。费用并非实付。</div>
+</div>
+</div>
+   <div class="stories"><a class="line-story" href="read/solar-first-power/index.html" data-in><time datetime="2026-09-02">2026.09.02</time><span class="topic">产业观察</span><h3><span class="phrase">光伏成为我国</span><span class="phrase">第一大电源</span><span class="phrase">意味着什么</span></h3><span class="duration">7 分钟</span><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="line-story" href="read/bank-kpi/index.html" data-in><time datetime="2026-08-22">2026.08.22</time><span class="topic">制度与人</span><h3><span class="phrase">银行员工</span><span class="phrase">自己掏 1 万买业绩：</span><span class="phrase">他成了自己</span><span class="phrase">本月最后一个客户</span></h3><span class="duration">7 分钟</span><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="line-story" href="read/ai-and-coachmen/index.html" data-in><time datetime="2026-09-06">2026.09.06</time><span class="topic">技术与历史</span><h3><span class="phrase">AI 来了，</span><span class="phrase">我们会失业吗？</span></h3><span class="duration">8 分钟</span><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="line-story" href="read/on-taste/index.html" data-in><time datetime="2026-12-14">2026.12.14</time><span class="topic">审美与判断</span><h3><span class="phrase">品味：</span><span class="phrase">在无限可能性中</span><span class="phrase">做减法的判断力</span></h3><span class="duration">6 分钟</span><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="line-story" href="read/the-odyssey/index.html" data-in><time datetime="2026-08-29">2026.08.29</time><span class="topic">人文与叙事</span><h3><span class="phrase">诺兰把特洛伊木马</span><span class="phrase">拍了三次</span></h3><span class="duration">8 分钟</span><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ </section>
+ <section class="research chapter" id="research" tabindex="-1" aria-labelledby="heading-research"><div class="wrap"><div class="section-head has-ink" data-in><div><h2 id="heading-research">研究与建造</h2></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80" fill="none" stroke-linejoin="round" stroke-linecap="round" class="ink-drawing ink-research" role="img" aria-labelledby="ink-title-research" aria-describedby="ink-desc-research" data-ink>
+ <title id="ink-title-research">研究与建造 · 合闸</title>
+ <desc id="ink-desc-research">一根略微起伏的刻线旁，拨杆转向右侧，黄点落在杆端。</desc>
+ <circle cx="113" cy="19" r="6" fill="#E8B03A"/>
+ <g stroke="#141413" stroke-width="1.32">
+  <path pathLength="1" d="M9 57 Q27 57.6 43 57 L68 57.2 75 56.9 M100 57.1 L127 56.8 137 57 170 56.7"/>
+  <path pathLength="1" d="M61 29.5 Q72 14.4 88 13 Q98 12 104 15.5 M119 24 L122 28"/>
+  <path pathLength="1" d="M73 57 Q74 50 81 49.7 L95 49.6 Q101 50 102 57"/>
+  <path pathLength="1" d="M82 49 L108 21 M89 49.5 L113 25"/>
+  <path pathLength="1" d="M34 58 L34 65 M44 57.6 L44.2 61 M54 57.8 L54 61.3 M64 57.6 L64 61 M75 57.6 L75.2 61.2 M85 57.7 L85 65 M95 57.9 L95 61.1 M106 57.7 L106 61 M116.6 57.6 L116.5 61 M127 57.5 L127 60.8 M137 57.3 L137.2 64.2"/>
+ </g>
+ <g stroke="#141413" stroke-width="0.89">
+  <path pathLength="1" d="M58.5 26 L63.8 31 M67 19.3 L69.5 22.3 M76 14.1 L77.4 17.6 M87.2 9.2 L87.3 16.5 M98 12.2 L97 15.6 M124 24 L119.5 28.3"/>
+  <path pathLength="1" d="M77 54.1 L86 53.8 M30.5 69 L38.3 69 M133 68.6 L141 68.6"/>
+ </g>
+</svg>
+<p><span class="phrase">一份追踪研究，</span><span class="phrase">一篇建造实录。</span></p></div>
+  <div class="featured" data-in><div class="intro">
+      <div class="small-line"><span class="kicker">单案例实证研究</span><span>25 分钟</span></div>
+      <h3><a href="read/delegation-and-care-study/index.html"><span class="phrase">拨得动的委托，</span><span class="phrase">拨不动的操心</span></a></h3>
+      <p>把任务交给<span class="word-unit">个人智能助手</span>之后，人还要操心<span class="tail">多少？</span>连续记录 <span class="tail">31 天</span>，试着把这件事<span class="tail">分开看。</span></p>
+      <a class="jump" href="read/delegation-and-care-study/index.html"><span class="ink-link">读研究全文</span><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   </div><!-- 三段按类别等距排列，横轴不是连续日期。消息构成取自表 2，派单取自表 1 的七天窗口，不把周均当作整段占比。 -->
+<div class="ky-chart ky-study" role="group" aria-label="31 天开关追踪：有效本人消息构成" data-ky-chart="study">
+  <div class="ky-c-head">
+    <span class="ky-c-title">开关前后的消息构成</span>
+    <span class="ky-c-unit"><span class="ky-c-hint">点按阶段查看 · </span>31 天 · 3,407 条有效消息</span>
+  </div>
+  <div class="ky-c-field">
+    <div class="ky-c-axis" aria-hidden="true">
+      <span style="top:20%">40%</span><span style="top:60%">30%</span><span style="top:100%">20%</span>
+    </div>
+    <!-- 纵轴 20–45%；绘图用 100 个纵向单位，y = (45 − 占比) × 4。 -->
+    <svg class="ky-c-drawing" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="ky-c-draw" pathLength="1" vector-effect="non-scaling-stroke" d="M100 37.2 L300 66.4 500 76.8"/>
+      <path class="ky-c-draw ky-c-accent" pathLength="1" vector-effect="non-scaling-stroke" d="M100 64.8 L300 46 500 27.2"/>
+    </svg>
+    <div class="ky-c-labels" aria-hidden="true">
+      <span class="ky-c-accent" style="top:27.2%">核心需求与拍板</span>
+      <span style="top:76.8%">系统维护</span>
+    </div>
+    <div class="ky-c-stages" role="group" aria-label="选择派单闸阶段，查看对应记录">
+      <button class="ky-c-pick" type="button" disabled aria-pressed="false" aria-label="开闸前，系统维护 35.7%，核心需求与拍板 28.8%">
+        <span class="ky-c-dot" style="top:37.2%"><span>35.7%</span></span>
+        <span class="ky-c-dot ky-c-accent ky-c-below" style="top:64.8%"><span>28.8%</span></span>
+        <span class="ky-c-stage">开闸前</span>
+      </button>
+      <button class="ky-c-pick" type="button" disabled aria-pressed="true" aria-label="开闸期间，系统维护 28.4%，核心需求与拍板 33.5%">
+        <span class="ky-c-dot ky-c-below" style="top:66.4%"><span>28.4%</span></span>
+        <span class="ky-c-dot ky-c-accent" style="top:46%"><span>33.5%</span></span>
+        <span class="ky-c-stage">开闸期间</span>
+      </button>
+      <button class="ky-c-pick" type="button" disabled aria-pressed="false" aria-label="关闸后，系统维护 25.8%，核心需求与拍板 38.2%">
+        <span class="ky-c-dot ky-c-below" style="top:76.8%"><span>25.8%</span></span>
+        <span class="ky-c-dot ky-c-accent" style="top:27.2%"><span>38.2%</span></span>
+        <span class="ky-c-stage">关闸后</span>
+      </button>
+    </div>
+  </div>
+  <div class="ky-c-observations" aria-live="polite" aria-atomic="true">
+    <div class="ky-c-detail">
+      <span>10 月 31 日至 11 月 8 日开闸前，共 1,011 条。</span>
+      <span>11 月 2–8 日含开闸日，派单率 9.5%（32/338）。</span>
+    </div>
+    <div class="ky-c-detail">
+      <span>11 月 8 日开闸至 22 日关闸，共 1,305 条。</span>
+      <span>11 月 9–15 日，派单率 30.6%（64/209）。</span>
+    </div>
+    <div class="ky-c-detail">
+      <span>11 月 22 日关闸后至 30 日，共 1,091 条。</span>
+      <span>11 月 23–29 日，派单率 9.6%（28/291）。</span>
+    </div>
+  </div>
+  <div class="ky-c-source">派单率按周计算，分母为重活轮次。</div>
+</div>
+</div>
+  <div class="making" data-in><div class="small-line"><span class="kicker">系统建造实录</span><span>3 分钟</span></div>
+     <div><h3><a href="read/personal-system-build/index.html"><span class="phrase">从驾驶舱到十八座墓碑：</span><span class="phrase">个人系统建造实录</span></a></h3><p>我不写代码。但这<span class="word-unit">半年</span>多，我靠 AI 陆续给自己搭了一整套个人工作与生活系统——也亲手拆掉并埋葬了其中<span class="word-unit">一半</span>以上<span class="tail">的功能。</span></p></div>
+     <div class="tools-links"><a class="jump" href="read/personal-system-build/index.html"><span class="ink-link">读建造实录</span><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="jump" href="read/personal-system-build/index.html#downloads"><span class="ink-link">三份清单</span><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+ </div></section>
+ <section class="wrap chapter" id="travel" tabindex="-1" aria-labelledby="heading-travel"><div class="section-head has-ink" data-in><div><h2 id="heading-travel">远方</h2></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 80" fill="none" stroke-linejoin="round" stroke-linecap="round" class="ink-drawing ink-far" role="img" aria-labelledby="ink-title-far" aria-describedby="ink-desc-far" data-ink>
+ <title id="ink-title-far">远方 · 山口</title>
+ <desc id="ink-desc-far">远山之间露出狭长的山口，一条空旷公路从谷底笔直伸来。</desc>
+ <circle cx="79" cy="17" r="7.6" fill="#E8B03A"/>
+ <g stroke="#141413" stroke-width="1.32">
+  <path pathLength="1" d="M4 22 L10 20 15 21 20 17 23 19 26 17 29 20 34 21 41 27 46 27 56 32 62 31 67 34 76 34 83 38 90 38 96 40 101 37 106 37 112 30 116 31 125 23 128 22 130 18 134 17 140 10 144 13 148 12 152 17 156 18 161 24 164 23 169 27 176 26"/>
+  <path pathLength="1" d="M6 33 Q19 30 38 35 L43 34 51 36 55 35 62 38 68 37 73 39 88 42"/>
+  <path pathLength="1" d="M107 41 L113 40 128 35 134 34 140 31 Q151 31 154 29 L158 31 162 30 175 34"/>
+  <path pathLength="1" d="M101 44 C85 48 83 50 72 54 Q49 62 18 74"/>
+  <path pathLength="1" d="M104 44 Q93 50 104 54 Q124 62 153 74"/>
+  <path pathLength="1" d="M4 58 Q28 55 56 51 L80 48 M115 48 Q140 50.3 176 57"/>
+ </g>
+ <g stroke="#141413" stroke-width="0.89">
+  <path pathLength="1" d="M8 28 L18 25 21 26 25 21 30 25 35 26 M30 29 L42 34 M42 31 L50 34"/>
+  <path pathLength="1" d="M116 35 L126 28 130 26 138 15 135 25 131 31 M142 17 L143 22 150 28 M147 16 L157 27"/>
+  <path pathLength="1" d="M128 42 L153 40.4 M8 44.8 L37 44 M49 44 L71 44.2 M125 45.5 L160 45.8"/>
+  <path pathLength="1" d="M91 50 L90 51 M87.7 54 L86 57 M84 63 L82 71 M28 62 L51 56.1 M117 56 L142 59.8"/>
+ </g>
+</svg>
+<p><span class="phrase">有些话记在当天，</span><span class="phrase">有些事后来才想明白。</span></p></div><div class="travel-row" style="--trip-columns:0.75000fr 1.47949fr 0.75fr"><a class="trip" data-in href="read/new-zealand/index.html"><div class="trip-img"><img src="assets/travel/nz-road.jpg" srcset="assets/preview/nz-road-420.jpg 420w, assets/preview/nz-road-780.jpg 780w, assets/travel/nz-road.jpg 1080w" sizes="(max-width:760px) 88vw, (max-width:1200px) 35vw, 430px" alt="新西兰南岛，公路拐进一片金黄的树林。" width="1080" height="1440" loading="lazy" decoding="async"></div><div class="trip-caption"><h3>新西兰</h3><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>南岛自驾与<span class="tail">一场事故</span></p><small>2026 年 4 月至 5 月</small></a><a class="trip" data-in href="read/everest/index.html"><div class="trip-img"><img src="assets/travel/ebc-ridge.jpg" srcset="assets/preview/ebc-ridge-420.jpg 420w, assets/preview/ebc-ridge-780.jpg 780w, assets/preview/ebc-ridge-1080.jpg 1080w, assets/preview/ebc-ridge-1200.jpg 1200w, assets/travel/ebc-ridge.jpg 2200w" sizes="(max-width:760px) 60vw, (max-width:1200px) 35vw, 430px" alt="尼泊尔，徒步者站在山脊上，面向一座座雪峰。" width="2200" height="1487" loading="lazy" decoding="async"></div><div class="trip-caption"><h3>珠峰</h3><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>尼泊尔 EBC 独自徒步<span class="word-unit">七天</span></p><small>2024 年秋</small></a><a class="trip" data-in href="read/venice/index.html"><div class="trip-img"><span class="it-plate ink-plate it-leaf"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 210" fill="none" stroke-linejoin="round" stroke-linecap="round" class="ink-drawing ink-italy" role="img" aria-labelledby="ink-title-italy" aria-describedby="ink-desc-italy" data-ink>
+ <title id="ink-title-italy">威尼斯 · 拱桥</title>
+ <desc id="ink-desc-italy">一座拱桥横跨运河，桥廊两侧伸向水面。落日下，船桩旁的水纹散开。</desc>
+ <circle cx="407" cy="60" r="16.5" fill="#E8B03A"/>
+ <g stroke="#141413" stroke-width="1.25">
+  <path pathLength="1" d="M6 142 C48 143 73 141 112 142 L130 142 C154 114 196 101 248 101 C300 101 344 114 368 142 L396 142 433 141 480 142 523 141"/>
+  <path pathLength="1" d="M97 141 L98 124 226 81 269 80 397 123 397 141"/>
+  <path pathLength="1" d="M98 128 Q157 108 226 85 L270 84 396 127"/>
+  <path pathLength="1" d="M104 121 L104 97 227 54 227 80 M269 79 L269 54 391 95 391 120"/>
+  <path pathLength="1" d="M101 96 L227 51 248 39 270 51 395 94"/>
+  <path pathLength="1" d="M226 51 L227 54 247 42 269 54 269 51 M224 57 L272 57"/>
+  <path pathLength="1" d="M234 80 L234 71 C234 56 261 55 261 71 L261 79"/>
+  <path pathLength="1" d="M111 119 L111 107 C111 99 123 94 123 103 L123 115 M131 112 L131 100 C131 92 142 88 142 96 L142 108 M150 105 L150 93 C150 84 162 80 162 90 L162 101 M170 98 L170 86 C170 78 182 73 182 83 L182 94 M191 91 L191 79 C191 71 203 66 203 76 L203 88 M211 86 L211 73 Q211 64 221 65 L221 82"/>
+  <path pathLength="1" d="M276 82 L276 65 Q287 65 287 73 L287 86 M294 88 L294 76 C294 67 306 71 306 80 L306 92 M314 95 L314 82 C314 73 326 78 326 86 L326 99 M334 101 L334 89 C334 81 346 85 346 93 L346 105 M354 108 L354 95 C354 87 366 92 366 100 L366 112 M374 115 L374 103 Q374 95 385 104 L385 119"/>
+  <path pathLength="1" d="M7 117 L14 117 14 103 33 102 35 94 47 94 48 91 54 91 55 96 67 95 68 85 82 80 96 85 96 92 M21 112 L20 131 68 131 M64 99 L65 130"/>
+  <path pathLength="1" d="M400 112 L422 112 423 102 441 102 442 95 447 95 448 99 460 92 470 99 472 120 488 119 488 110 493 110 494 103 507 106 507 129 524 128"/>
+  <path pathLength="1" d="M70 150 L69 108 73 108 74 150 M83 145 L84 117 87 116 87 145 M427 150 L428 119 431 120 431 150"/>
+  <path pathLength="1" d="M187 149 Q201 151 238 150 C249 150 256 147 260 141 Q254 155 237 155 L206 155 Q192 155 187 149"/>
+ </g>
+ <g stroke="#141413" stroke-width="0.95">
+  <path pathLength="1" d="M135 142 Q150 128 172 120 M327 121 Q350 131 361 143 M162 119 Q181 107 213 102 M285 102 Q314 107 329 115"/>
+  <path pathLength="1" d="M170 124 L178 124 179 118 190 116 193 126 208 126 209 118 215 118 216 115 225 114 227 119 233 119 234 113 242 112 242 122 249 122 250 119 271 119 272 124 284 124 284 115 297 119 297 124 311 126 311 129 319 129"/>
+  <path pathLength="1" d="M166 132 Q197 132 222 131 M284 133 L331 132 M233 137 L287 137.4 M102 135 L125 135 M367 135 L391 134.8 M244 51 Q248 46 251 51 Q248 54 244 51"/>
+  <path pathLength="1" d="M25 109 L25 116 M32 109 L32 116 M43 102 L43 110 M50 102 L50 110 M72 90 L88 90 M11 136 L48 136.4 M401 129 L417 129 M448 109 L448 118 M454 108 L454 118 M475 134 L508 134 M218 149 L209 144 M247 150 L235 146"/>
+  <path pathLength="1" d="M13 156 L57 155.4 M54 151 Q84 151 106 150 L155 151 M122 158 L173 157.6 M183 161 L216 161.3 M231 159 L258 159 M267 148 L324 148 M346 150 L397 149.5 M402 154 L447 154.2 M463 149 L514 148 M33 167 L80 166.3 M119 173 L149 173 M221 170 Q245 168.6 276 169 M266 163 L320 163.2 M311 175 L336 174.7 M354 161 L387 160.7 M370 171 L408 170.8 M415 163 L476 162.4 M175 181 L216 181 M258 184 L275 184 M308 188 L343 187"/>
+ </g>
+</svg>
+<span class="ink-place" lang="it">Roma<span aria-hidden="true"> · </span>Firenze<span aria-hidden="true"> · </span>Venezia</span></span></div><div class="trip-caption"><h3>意大利与欧洲</h3><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>抱团走过的<span class="tail">一条线</span></p><small>欧洲行记</small></a></div></section>
+ <section class="about" id="about" tabindex="-1" aria-labelledby="heading-about"><div class="wrap" data-in><div><span class="kicker">关于</span><h2 id="heading-about">Kirk Yang</h2><p><span class="phrase">把想透的事写下来，</span><span class="phrase">把造过的东西留个底。</span></p><a class="jump" href="mailto:kirk@kirkyang.cn"><span class="ink-link">kirk@kirkyang.cn</span><svg aria-hidden="true" class="arrow diag" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><svg class="shore" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 536 160" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="shore-title shore-desc">
+ <title id="shore-title">南岛山湖线画</title><desc id="shore-desc">墨线勾出远山、岸线和几道水纹，右上是一颗蜂蜜黄的圆日。</desc>
+ <circle cx="385" cy="33" r="16" fill="#E8B03A"/>
+ <g stroke="currentColor" stroke-width="1.25">
+  <path pathLength="1" d="M10 74 q11-3 18-2 l8-3 7 1 12-4 7-2 5 1 12-4 5 2 8-3 5 1 9-4 6 .5 8-2 6-2 5 1 7-4 3 2 9-7 5-1 4-2 5 3 5-1 5 2 6-4 4 1 8 7 5 4 12-4 5 1 4-2 9-1 5 1 6-1 8 5 5-2 2 2 5-1 5 3 5-2 6 2 6 3 4-1 6 3 6 1 9-5 4 2 4-1 9 6 10-3 3 1 11-2 5 2 7-1 7 4 8-1 8 2 7-4 7 2 5-2 5 1 6 5 8 1 8-3 12 1 16-4 6 2 7-1 5-3 13 3 8-1 8 2 7 3 9-2 10 3"/>
+  <path pathLength="1" d="M41 79 c29-10 31-13 44-7 s26 13 40 16 l17-4 7 1 9-3 11-1 10 1 6-2 14 3 5-1 14 3 7 3 11-2 9 2 5-2 18 2 13-4 9 3 17 2 7 2"/>
+  <path pathLength="1" d="M136 67 l18-20 5 4 6-1 6-2 4 3 6-6 6 4 12 15 6 5 m16-11 9-6 3 5 12 9 6 7 m32 4 12-10 4-1 5-6 17 14"/>
+  <path pathLength="1" d="M15 83 q13-1 30-7 l3 1 10-1 q21 5 39 11 l24 6 12-1 c20 1 34-3 46-2 21 2 38 10 67 13 q10 1-2 2 l-32 1-23 1-27-1-39 1-26 .5"/>
+  <path pathLength="1" d="M50 102 l4-4 2 2 2-4 2 3 2-5 2 3 4-6 3 4 3-2 1 2 5-3 1 2 2-2 4 1 4-2 3 4 7-1 3 5 4 2 6-2 9 3 8 4"/>
+  <path pathLength="1" d="M4 105 q42-3 78-1 l8 2 15-.5 5 1.5 11 1 4 1 12 1 5 2-29 2-20-.5-34 3-19 1-16-.5"/>
+  <path pathLength="1" d="M267 98 q30 1 53-1 l24-2 8 1 38-3 12 2 25-2 6 1 16-2 39-.5"/>
+ </g>
+ <g stroke="currentColor" stroke-width=".95">
+  <path pathLength="1" d="M104 68 l13 8 8 2 m13-22-5 9-8 7 m25-13-7 10-4 2 m-5 6 7-2 12-11 4-2 7-10-4 12-8 10 m26-20-3 11 3 8 2 1 m8-12 3 8 8 4 m18 3 6-8 1-5 m10-3 11 15 5 3"/>
+  <path pathLength="1" d="M340 86 l13-5 4-2 8 1 6-2 10 3 5-1 17 4 9 3 19-5 13 1 7-1 8 3 7-2 15 1"/>
+  <path pathLength="1" d="M148 107 h38 m-64 8 37-1 m21 4 h74 m-185 8 47 .3 m39 5 21 .4 m67-19 28-.2 m18 2h74 m-76 7 35-.3 m12 4h45 m-130 10 22-.4 m59-29 37-.5 42 .3 m-36 5 31-.3 m21-8 68-.5"/>
+ </g>
+</svg>
+</div></section></main><footer class="foot"><div class="wrap"><div class="foot-row">
+<a class="foot-site" href="#top">kirkyang.cn</a>
+
+<a href="#top" class="back-top" aria-label="回到顶部">回到顶部 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 34" fill="none" stroke-linejoin="round" stroke-linecap="round" class="ink-drawing ink-top" role="img" aria-labelledby="ink-title-top" aria-describedby="ink-desc-top" data-ink>
+<title id="ink-title-top">回到顶部 · 日出</title><desc id="ink-desc-top">两道山脊向上相接，小太阳刚越过山口。</desc>
+<circle cx="43.9" cy="9.1" r="4.9" fill="#E8B03A"/>
+<g stroke="#141413" stroke-width="1.65">
+ <path pathLength="1" d="M3 26.4 q6.1-3.9 10-8 l4.6-4.2 4.1 3.9 5.2-6.8 3.6-4.8 4.3 5.6 2.4 1.9 5.5 6.8 3.6-2 2.1 1.2 3.4-2.7 4.6 4.4 4.9 3.2"/>
+ <path pathLength="1" d="M14 27.2 q7.2-3.5 11.1-8.9 l4.9-4.5 -1.8 6.1 -3.2 3.2 m8.9-5.5 3.4 5.1 4.2 2.4"/>
+</g>
+</svg>
+</a></div>
+<p><span class="tail">此站只代表我个人，</span><span class="tail">与任何机构无关，</span><span class="tail">不涉及具体业务项目与客户。</span></p></div></footer>
+
+
+</body></html>

@@ -1,0 +1,20 @@
+/* 手感：文章不因滚动变成白页；图片和文字的层级不随悬停而跳动。 */
+@media screen and (prefers-reduced-motion:no-preference) {
+ .motion .home [data-in]:not(.seen){opacity:.9;transform:translateY(8px)}
+ .motion [data-in].seen{transition:opacity .68s var(--ease),transform .68s var(--ease)}
+ .motion .reading [data-in]:not(.seen){opacity:1;transform:translateY(8px)}
+ .motion .ink-link:after{transition-duration:.42s}
+ .motion :is(.panorama>a,.trip-img,.zoomable) img{transition:transform .8s var(--ease)}
+}
+/* 只给照片留一点光学推进；文内的研究截图不随光标放缩。 */
+@media (hover:hover) and (pointer:fine) {
+ :is(.article,.study,.build) .zoomable:hover img{transform:none}
+ .home :is(.jump,.line-story,.trip):hover .arrow,.reading .jump:hover .arrow{translate:none}
+ .home .contents a:hover .arrow{transform:none}
+ .home .panorama>a:hover img{transform:scale(1.012)}
+}
+@media (prefers-reduced-motion:reduce){
+ .home .contents a:hover .arrow,.home .panorama>a:hover img,
+ .home .trip:hover img,.reading .zoomable:hover img{transform:none}
+ .motion [data-in]:not(.seen){opacity:1;transform:none}
+}

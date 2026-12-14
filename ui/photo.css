@@ -1,0 +1,127 @@
+/* 远方。照片与文字各用自己的版心。裁切仅用于展示，点开均为原图。 */
+.travel .reader[data-story]{width:min(1200px,100% - 2 * var(--gutter));container-type:inline-size}
+.travel .reader .copy{width:min(100%,680px);margin-inline:auto}
+.travel .front .opener-img,.travel .photo-spread .picture{margin:0;max-width:none}
+.travel .zoomable,.trip-img{display:block;overflow:hidden;border-radius:6px}
+.travel .zoomable img,.trip-img img{border-radius:0}
+.travel .front .zoomable,.photo-spread.single .zoomable{aspect-ratio:var(--ratio,1.48)}
+.travel .front .zoomable img,.photo-spread.single img{height:100%;object-fit:cover;object-position:50% var(--focal,50%)}
+[data-story="new-zealand"] .front .zoomable{--ratio:1.32;--focal:55%}
+@media screen and (min-width:960px){
+ .travel .reader .front{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr auto auto;column-gap:clamp(44px,7vw,110px);padding:clamp(50px,5vw,78px) 0 clamp(62px,6vw,100px)}
+ .travel .front>*{grid-column:1}
+ .travel .front :is(.opener-img,.it-plate){grid-column:2;grid-row:1/5;align-self:start}
+ .travel .front .small-line{border-block-start:1px solid var(--line);padding-top:5px}
+ .travel .front h1{align-self:center;margin-block:30px}
+ .travel .front .dateline>.issue{display:block;margin-left:0}
+ .travel .front .dateline-split{display:block;font-size:0}
+ .travel .front .toc{margin-top:24px}
+}
+@media(max-width:959px){
+ .travel .reader .front{padding-top:26px}
+ .travel .front .opener-img,.travel .front .it-plate{margin-top:26px}
+ .travel .front .dateline-split{display:block;font-size:0}
+}
+@media(max-width:600px){
+ [data-story="new-zealand"] .front .zoomable{--ratio:1.12}
+ .travel .reader .front{padding-top:18px;padding-bottom:32px}
+ .travel .front h1{margin:11px 0 15px}
+ .travel .front h1 .sub{margin-top:8px}
+ .travel .front .dateline>span:first-child,.travel .front .issue{display:inline;margin:0}
+ .travel .front .dateline>span:first-child{margin-right:1em}
+ .travel .front .toc{margin-top:20px}
+}
+@media(max-height:670px) and (max-width:480px){
+ [data-story="new-zealand"] .front .zoomable{--ratio:1.52}
+ .travel .front .opener-img,.travel .front .it-plate{margin-top:18px}
+}
+/* 同一组中的照片，依原长宽比等高并置。窄屏事故记录按图文对读。 */
+.photo-spread{display:grid;grid-template-columns:var(--frames);align-items:start;gap:clamp(14px,1.6vw,26px);margin-block:clamp(38px,5vw,68px)}
+.photo-spread .picture{min-width:0}
+.photo-spread .picture figcaption{font:400 13px/1.75 var(--sans);text-align:left;text-wrap:pretty;color:var(--text);margin-top:12px}
+.photo-spread.single{display:block;--measure:995px}
+.photo-spread.pair{--measure:1000px}
+.photo-spread.trio{--measure:1072px}
+.photo-spread[data-frame="nz-road"]{--ratio:1.85;--focal:48%;--measure:940px}
+.photo-spread[data-frame="nz-dusk"]{--ratio:2.22;--focal:61%}
+.photo-spread[data-frame="nz-sunset"]{--ratio:1.94;--focal:43%;--measure:1050px}
+.photo-spread[data-frame="kathmandu"]{--ratio:1600/1251;--measure:800px}
+.photo-spread[data-frame="ebc-trail"]{--ratio:.9;--measure:640px}
+.photo-spread[data-frame="ebc-cairn"]{--ratio:4/3;--measure:1000px}
+@supports (width:100cqw){
+ @media screen and (min-width:761px){
+  .travel .photo-spread{--paper-w:min(100cqw,var(--measure));width:var(--paper-w);margin-inline:calc((100% - var(--paper-w)) / 2)}
+ }
+}
+@media(max-width:760px){
+ .photo-spread{margin-block:34px;gap:12px}
+ .photo-spread .picture figcaption{font-size:12px;margin-top:9px}
+ .photo-spread.trio.vertical{grid-template-columns:1fr;gap:16px;border-block:1px solid var(--line);padding-block:20px}
+ .photo-spread.trio.vertical figure{display:grid;align-items:center;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6%}
+ .photo-spread.trio.vertical figcaption{margin:0}
+ .photo-spread.trio.wide{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+ .photo-spread.trio.wide figure:last-child{grid-column:1/-1}
+ .photo-spread.pair.wide{grid-template-columns:1fr;row-gap:22px}
+ .photo-spread.pair.wide figure:last-child{width:84%;justify-self:end}
+ .photo-spread[data-frame="nz-road"]{--ratio:1.03}
+ .photo-spread[data-frame="nz-dusk"]{--ratio:1.35;--focal:65%}
+ .photo-spread[data-frame="nz-sunset"]{--ratio:1.12;--focal:42%}
+ .photo-spread[data-frame="ebc-trail"]{--ratio:.75}
+ .travel .zoomable,.trip-img{border-radius:4px}
+}
+/* 意大利：从罗马到威尼斯，三行字依行程向右展开。封面可随时换成实拍。 */
+.it-plate{display:flex;flex-direction:column;color:var(--ink);background:var(--tray);aspect-ratio:3/4;border-radius:6px;container-type:inline-size;font-family:var(--serif)}
+.it-long{aspect-ratio:1.48}
+.it-name{display:flex;flex:none;align-items:center;margin:9% 9% 0;font-size:15px;font-size:clamp(13px,6.3cqw,22px);letter-spacing:-.025em;line-height:1.2;font-style:italic}
+.it-name:after{content:"";display:block;width:12%;margin-left:auto;height:3px;background:var(--honey)}
+.it-long .it-name{margin:5.5% 8% 0;font-size:clamp(14px,4.25cqw,24px)}
+.it-places{display:flex;flex:1;flex-direction:column;align-items:flex-start;justify-content:center;margin:0 9%;padding-bottom:9%;gap:3cqw;font-size:clamp(22px,3.6vw,56px);font-size:clamp(18px,19cqw,72px);letter-spacing:-.042em;line-height:1.12}
+.it-long .it-places{margin-inline:8%;font-size:clamp(30px,13cqw,72px);letter-spacing:-.04em;gap:1.5cqw;padding-bottom:4%}
+.it-places span:nth-child(2){align-self:center;font-style:italic}
+.it-places span:last-child{align-self:flex-end}
+.travel-row .trip{min-width:0}
+.travel-row .trip-caption{gap:12px}
+.travel-row .trip p,.travel-row .trip-caption h3{text-wrap:balance}
+.travel-row .trip :is(small,p){display:block}
+@media(max-width:760px){
+ .travel-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 16px}
+ .travel-row .trip{display:block;margin:0}
+ .travel-row .trip:first-child{display:block;grid-row:1;grid-column:1/-1}
+ .travel-row .trip:first-child .trip-img{aspect-ratio:1.85}
+ .travel-row .trip:not(:first-child) .trip-img{aspect-ratio:1.07}
+ .travel-row .trip-img :is(img,.it-plate){height:100%;width:100%;object-fit:cover}
+ .travel-row .trip:first-child img{object-position:50% 48%}
+ /* 保留人物脚下岩脊与右侧峰尖。仅改变小图取景，不动原片。 */
+ .travel-row .trip:nth-child(2) img{object-position:29% center}
+ .travel-row .trip-caption{margin-top:13px;gap:6px}
+ .travel-row .trip-caption h3{font-size:clamp(18px,5vw,22px)}
+ .travel-row .trip p{font-size:14px;margin:3px 0}
+ .travel-row .trip:nth-child(2) p{word-break:keep-all;overflow-wrap:normal}
+ .it-long .it-places{font-size:min(38px,13cqw)}
+ .it-leaf .it-name{margin:6% 8% 0}
+ .it-leaf .it-places{font-size:min(38px,17cqw);gap:1cqw;padding-bottom:4%;margin-inline:8%}
+}
+@media(max-width:360px){
+ .travel-row .trip-caption h3{font-size:17px}
+ .travel-row .trip p{font-size:13px}
+ .travel-row .trip .arrow{width:14px}
+}
+/* 不依赖某一台手机的断行点。图题两行时，横列的日期仍在一条基线上。 */
+.travel-row{align-items:stretch}
+.travel-row a.trip{display:flex;flex-direction:column}
+.travel-row .trip .trip-caption{width:100%}
+.travel-row .trip .trip-img{width:100%;min-height:0;flex:none;align-self:stretch}
+.travel-row .trip small{margin-top:auto}
+@media(min-width:761px) and (max-width:1020px){
+ .travel-row .trip-caption h3{font-size:clamp(19px,2.6vw,26px)}
+ .travel-row .trip-caption{gap:8px}
+}
+@media(max-width:344px){
+ .travel-row .trip:nth-child(2) p{max-width:8em}
+}
+@media print{
+ .travel .reader[data-story]{width:100%}
+ .travel .reader :is(.zoomable,.photo-spread){aspect-ratio:auto;width:auto}
+ .travel .reader :is(.zoomable img,.photo-spread img){height:auto;max-height:60vh;object-fit:contain}
+ .travel .photo-spread{break-inside:avoid}
+}

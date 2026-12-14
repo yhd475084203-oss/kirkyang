@@ -1,0 +1,111 @@
+/* 排印层：行内拉丁字与常用数字用 Inter／Lora，中文由同目录的字体子集覆盖。 */
+@font-face {
+  font-family: HanText;
+  src: url(fonts/han.woff2) format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --sans: Grotesk, HanText, "PingFang SC", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+:lang(zh) :where(.copy,.front,.next,.intro,.line-story,.making,.trip) {
+  line-break: strict;
+  text-spacing-trim: trim-start;
+  text-autospace: ideograph-alpha ideograph-numeric;
+}
+.tail,.word-unit { white-space: nowrap; }
+.copy .keyword { display:inline-block;max-width:100%;vertical-align:baseline; }
+:where(.copy,.front,.intro,.next,.making,.line-story,.trip) :is(h1,h2,h3) {
+  font-kerning:normal;
+  font-synthesis:none;
+  word-break:normal;
+  text-wrap:balance;
+}
+.copy :is(p,li,figcaption,caption,cite) { text-wrap:pretty; }
+.copy :is(h2,h3):not(:first-child) { scroll-margin-top:25px; }
+.copy .author-note:not(:last-child) { margin-bottom:1.6em; }
+.copy .tail>a[id^=call-]{font-size:.8em;vertical-align:super;color:var(--ochre);text-decoration:underline;text-underline-offset:3px}
+.copy p>a[id^=call-],.copy .tail>a[id^=call-]{font-variant-numeric:tabular-nums}
+.copy :is(h2,h3) { letter-spacing:-.018em; }
+.copy h2 + h3 { margin-top:22px; }
+.copy blockquote { border-left:1px solid var(--honey);padding-block:0;padding-left:23px;margin:34px 0 36px; }
+.copy blockquote p { line-height:1.75; }
+.copy blockquote cite { margin-top:9px;line-height:1.65;font-size:13px; }
+.copy .picture figcaption { color:var(--text);line-height:1.7;font-size:13px;font-style:normal;letter-spacing:.008em;margin-top:13px; }
+.copy .picture figcaption::before { content:"";display:inline-block;vertical-align:.32em;width:1.35em;border-top:1px solid var(--line);margin-right:.65em; }
+.reading:not(.travel) .copy > .picture { margin-block:46px 50px; }
+.copy .table-shell { margin-block:42px 46px; }
+.copy .bibliography li { overflow-wrap:anywhere; }
+.copy .bibliography { font-size:14px;line-height:1.75; }
+.copy .bibliography li::marker,.copy ol:not(#downloads) li::marker { color:var(--text);font-variant-numeric:tabular-nums; }
+.copy :is(h2,h3) + :is(.picture,.table-shell) { margin-top:26px; }
+.copy .author-note em { font-style:normal; }
+.copy .author-note em:lang(en) { font-style:italic; }
+@media(min-width:761px) {
+  .copy { font-size:17px;line-height:1.75; }
+  .copy>p:not(.author-note), .copy>ul, .copy>ol { margin-bottom:1.18em; }
+  .copy>h2:not(:first-child):not(hr+h2) { margin-top:76px; }
+  .copy h2 + p { margin-top:0; }
+}
+@media(max-width:760px) {
+  .copy { font-size:16px;line-height:1.75; }
+  .copy>p:not(.author-note), .copy>ul, .copy>ol { margin-bottom:1.15em; }
+  .copy blockquote { margin-block:26px 28px;padding-left:16px; }
+  .copy blockquote cite,.copy .picture figcaption { font-size:12px; }
+  .copy .picture figcaption { margin-top:10px; }
+  .reading:not(.travel) .copy > .picture { margin-block:32px 36px; }
+  .copy .table-shell { margin-block:32px 36px; }
+  .copy .author-note { font-size:13px;line-height:1.75; }
+  .copy :is(h2,h3) { line-height:1.5;letter-spacing:-.016em; }
+  .copy h3 { font-size:clamp(19px,5.15vw,21px); }
+  .copy h2 + h3 { margin-top:15px; }
+  .front .dateline { font-size:12px;line-height:1.75; }
+  .front .small-line { font-size:13px; }
+  .front .small-line>a { padding-right:8px; }
+  .front h1 { line-height:1.34;letter-spacing:-.03em; }
+  .front h1 .sub { margin-top:10px;line-height:1.55; }
+  .copy .picture + :is(h2,h3) { margin-top:48px; }
+  .copy .table-shell caption { font-size:12px; }
+  .copy .table-shell tr>* { font-size:13px;line-height:1.65; }
+  .next a:not(.return) { font-size:clamp(20px,5.6vw,23px);line-height:1.5; }
+  .mast nav { gap:clamp(3px,1.4vw,12px); }
+  .mast nav a { min-width:44px;min-height:44px; }
+}
+@media(max-width:355px) {
+  .copy { font-size:15.5px; }
+  .copy h2 { font-size:23px; }
+  .mast nav { gap:1px; }
+  .mast nav a { min-width:44px; }
+  .mast .name { font-size:17px; }
+  .next a:not(.return) { gap:12px; }
+}
+
+/* 跨列窄表保住整段日期，长副题不把「的」推到次行。 */
+.copy .cols-2 th[scope=row] { white-space:nowrap; }
+.copy .cols-2 td { text-wrap:pretty; }
+.copy .cols-2 th[scope=row] strong { color:var(--ochre); }
+.copy .cols-2 th[scope=row],.phase-dates time { font-variant-numeric:tabular-nums; }
+.copy .cols-2 td .tail { white-space:nowrap; }
+@media(max-width:760px){
+  .study .front h1 .sub,.study .front h1 .sub .phrase {
+    font-size:clamp(14.5px,4.46vw,18px);line-height:1.6;letter-spacing:0;
+  }
+  .copy .cols-2 th[scope=row],.copy .cols-2 td { padding-inline:6px; }
+  .copy .cols-2 th[scope=row] { padding-left:0; }
+  .copy .cols-2 td { padding-right:0; }
+  .copy .cols-2 th:first-child { width:34%; }
+}
+@media(max-width:355px){
+  .copy .cols-2 th[scope=row] { font-size:12px; }
+}
+
+/* 两个收纳原始资料的展开项共用触控与焦点规则。 */
+.original-timeline summary {
+  display:flex;justify-content:space-between;align-items:center;
+  list-style:none;line-height:1.6;padding-block:10px;
+}
+.original-timeline summary::-webkit-details-marker { display:none; }
+.original-timeline summary::after { content:"+";color:var(--ochre);font:400 18px/1 var(--sans); }
+.original-timeline[open] summary::after { content:"−"; }
+.original-timeline .author-note { padding:6px 0 20px;line-height:1.9; }

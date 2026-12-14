@@ -1,0 +1,330 @@
+/* 数据插页：图形保持精确比例，数字与注释使用可缩放的真文字。 */
+.ky-chart {
+  --ky-h: clamp(158px, 17vw, 192px);
+  --ky-axis: 36px;
+  --ky-label: 79px;
+  --ky-ground: var(--paper, #faf9f5);
+  width: 100%;
+  max-width: 680px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 2.75em auto;
+  padding: 24px 0 18px;
+  border-block: 1px solid #d1cfc5;
+  background: var(--ky-ground);
+  color: #141413;
+  font-family: var(--sans, sans-serif);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 15px;
+  line-height: 1.75;
+  text-align: left;
+  letter-spacing: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-indent: 0;
+  container-type: inline-size;
+  break-inside: avoid;
+}
+.ky-chart *, .ky-chart *::before, .ky-chart *::after { box-sizing: border-box }
+.ky-chart .ky-c-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+.ky-chart .ky-c-title {
+  font-family: var(--serif, serif);
+  font-size: 21px;
+  font-weight: 500;
+  color: #141413;
+  line-height: 1.45;
+}
+.ky-chart .ky-c-unit, .ky-chart .ky-c-source {
+  color: #5e5d59;
+  font-size: 12px;
+  line-height: 1.75;
+}
+.ky-chart .ky-c-pick {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #141413;
+  font: inherit;
+  font-variant-numeric: inherit;
+  letter-spacing: normal;
+  text-align: inherit;
+  border-radius: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ky-chart .ky-c-pick:focus-visible {
+  outline: 2px solid #8a6116;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.ky-chart .ky-c-draw {
+  fill: none;
+  stroke: #141413;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ky-chart .ky-c-draw.ky-c-accent,
+.ky-chart [aria-pressed="true"] .ky-c-draw {
+  stroke: #e8b03a;
+  stroke-width: 2.75;
+}
+.ky-chart .ky-c-observations {
+  display: grid;
+  padding-top: 15px;
+  border-top: 1px solid #e8e6dc;
+}
+.ky-chart .ky-c-detail { font-size: 14px; line-height: 1.8 }
+.ky-chart.ky-c-ready .ky-c-detail { grid-area: 1 / 1 }
+.ky-chart:not(.ky-c-ready) .ky-c-detail + .ky-c-detail { margin-top:12px }
+.ky-chart .ky-c-pick[disabled] { opacity:1; cursor:auto; -webkit-text-fill-color:currentColor }
+.ky-chart .ky-c-detail[hidden] { display: block !important; visibility: hidden; pointer-events: none }
+.ky-chart .ky-c-detail > span { display: block }
+.ky-chart .ky-c-source { margin-top: 9px }
+
+/* 阶段图：整列均可点，三个阶段直接标值，不靠颜色阅读。 */
+.ky-chart .ky-c-field {
+  position: relative;
+  margin: 18px var(--ky-label) 0 var(--ky-axis);
+  height: calc(var(--ky-h) + 53px);
+}
+.ky-chart .ky-c-axis, .ky-chart .ky-c-drawing, .ky-chart .ky-c-labels, .ky-chart .ky-c-stages {
+  position: absolute;
+  inset: 0 0 auto;
+  display: block;
+  width: 100%;
+  height: var(--ky-h);
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+.ky-chart .ky-c-axis > span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% + var(--ky-axis));
+  left: calc(0px - var(--ky-axis));
+  transform: translateY(-50%);
+  color: #5e5d59;
+  font-size: 12px;
+  line-height: 1;
+}
+.ky-c-axis > span::after { content: ""; height: 1px; flex-grow: 1; background: #e8e6dc }
+.ky-chart .ky-c-labels { pointer-events: none }
+.ky-chart .ky-c-labels > span {
+  position: absolute;
+  left: calc(83.333333% + 14px);
+  transform: translateY(-50%);
+  background: var(--ky-ground);
+  line-height: 1.33;
+  font-size:13px;
+  white-space:nowrap;
+}
+.ky-chart .ky-c-labels .ky-c-accent { color: var(--ochre) }
+.ky-chart .ky-c-stages { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) }
+.ky-c-stages .ky-c-pick { height: 100%; overflow: visible }
+.ky-chart .ky-c-stages .ky-c-pick:focus-visible { outline: none }
+.ky-chart .ky-c-stages .ky-c-pick:focus-visible .ky-c-stage { outline: 2px solid #8a6116; outline-offset: -3px; border-radius:4px }
+.ky-chart:not(.ky-c-ready) .ky-c-hint { display:none }
+.ky-chart .ky-c-dot {
+  position: absolute;
+  left: 50%;
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid #141413;
+  border-radius: 50%;
+  background: var(--ky-ground);
+  transform: translate(-50%, -50%);
+  color: #141413;
+}
+.ky-chart .ky-c-dot.ky-c-accent { border-color: #8a6116; color: #8a6116 }
+.ky-chart [aria-pressed="true"] .ky-c-dot { background: #141413; width: 10px; height: 10px }
+.ky-chart [aria-pressed="true"] .ky-c-dot.ky-c-accent { background: #e8b03a }
+.ky-chart .ky-c-dot > span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-100% - 9px));
+  padding: 1px 3px;
+  background: var(--ky-ground);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ky-chart .ky-c-below > span { transform: translate(-50%, 9px) }
+.ky-chart .ky-c-stage {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  height: 53px;
+  line-height: 1.4;
+  font-size: 14px;
+  color: #5e5d59;
+}
+.ky-chart .ky-c-stage::after, .ky-chart .ky-c-window > span:first-child::after {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  content: "";
+  background: #e8b03a;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.ky-chart .ky-c-stage::after { left: calc(50% - 16px); width: 32px; height:1px; background:var(--ochre) }
+.ky-chart [aria-pressed="true"] .ky-c-stage,
+.ky-chart [aria-pressed="true"] .ky-c-window { color: #8a6116; font-weight: 500 }
+.ky-chart [aria-pressed="true"] .ky-c-stage::after { transform: scaleX(1) }
+
+/* 用量图：零基线，箭头标明下限。 */
+.ky-chart .ky-c-scale {
+  position: relative;
+  padding-top: 15px;
+  padding-bottom: 41px;
+  --ky-pad: 104px;
+}
+.ky-c-scale .ky-c-pick { width: 100%; padding: 13px 0; min-height: 64px }
+.ky-chart .ky-c-window {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.6;
+  font-size: 15px;
+}
+.ky-c-window > span { display: block; background: #faf9f5; position: relative }
+.ky-chart .ky-c-window > span:first-child::after { left: 0; width: 100%; bottom: -2px; height: 1px }
+.ky-chart .ky-c-meter {
+  position: relative;
+  display: block;
+  height: 8px;
+  width: calc(100% - var(--ky-pad));
+  margin-top: 10px;
+}
+.ky-chart .ky-c-meter > span:first-child {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  left:calc(var(--ky-end) + 12px);
+  line-height:1.4;
+  font-size:14px;
+  white-space:nowrap;
+  padding-inline:4px;
+  margin-left:-4px;
+  background:var(--ky-ground);
+  z-index:1;
+}
+.ky-chart .ky-c-pick[aria-pressed=true] .ky-c-meter > span:first-child {color:var(--ochre)}
+.ky-chart .ky-c-meter svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible }
+.ky-c-meter::before { position: absolute; content: ""; width: 100%; top: 50%; left: 0; height: 1px; background: #e8e6dc }
+.ky-chart .ky-c-limit {
+  position: absolute;
+  top: 50%;
+  left: var(--ky-end);
+  width: 8px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  background: #141413;
+  border-radius: 50%;
+}
+.ky-chart [aria-pressed="true"] .ky-c-limit:not(.ky-c-more) { background: #e8b03a; border: 1px solid #8a6116 }
+.ky-chart .ky-c-limit.ky-c-more {
+  border: solid #141413;
+  border-width: 1.5px 1.5px 0 0;
+  background: transparent;
+  border-radius: 0;
+  width: 10px;
+  height: 10px;
+  transform: translate(-85%, -50%) rotate(45deg);
+}
+.ky-chart [aria-pressed="true"] .ky-c-more { border-color: #8a6116; border-width: 2px 2px 0 0 }
+.ky-chart .ky-c-ticks {
+  position: absolute;
+  left: 0;
+  bottom: 15px;
+  width: calc(100% - var(--ky-pad));
+  height: 1.2em;
+  font-size: 12px;
+  color: #5e5d59;
+  line-height: 1.2;
+}
+.ky-chart .ky-c-ticks > span { position:absolute; display:flex; justify-content:center; white-space:nowrap }
+.ky-chart .ky-c-ticks > span:first-child { left:0; justify-content:flex-start }
+.ky-chart .ky-c-ticks > span:nth-child(2) { left:33.333333%; transform:translateX(-50%) }
+.ky-chart .ky-c-ticks > span:nth-child(3) { left:66.666667%; transform:translateX(-50%) }
+.ky-chart .ky-c-ticks > span:last-child { right:0; justify-content:flex-end }
+.ky-c-ticks > span::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 6px;
+  top: -10px;
+  background: #d1cfc5;
+}
+.home .ky-chart .ky-c-title{font-size:17px; line-height:1.6; font-weight:400}
+.research .ky-chart { --ky-ground: var(--tray, #f5f4ed) }
+@container (max-width:485px) {
+  .ky-chart .ky-c-title { font-size: 20px }
+  .home .ky-chart .ky-c-title { font-size:16px }
+  .ky-chart .ky-c-head { flex-direction: column; align-items: flex-start; gap: 6px }
+  .ky-chart .ky-c-window { font-size: 14px }
+  .ky-chart .ky-c-detail { font-size: 13px }
+  .ky-chart .ky-c-labels > span { font-size:12px; left:calc(83.333333% + 16px) }
+  /* 狭屏斜率更大，给中点数值下方的墨线留出 4px。 */
+  .ky-chart .ky-c-stages .ky-c-pick:nth-child(2) .ky-c-dot.ky-c-accent > span { transform:translate(-50%,calc(-100% - 13px)) }
+  .ky-chart .ky-c-field { margin-right:73px }
+  .ky-chart .ky-c-scale { --ky-pad: 96px }
+  .ky-chart .ky-c-meter > span:first-child { font-size:13px }
+  .ky-chart .ky-c-stage { font-size:13px }
+}
+@container (max-width:315px) {
+  .ky-chart .ky-c-field { --ky-axis: 34px }
+  .ky-chart .ky-c-dot > span { font-size:12px; padding-inline:1px }
+  .ky-chart .ky-c-stage { font-size:12px }
+  .ky-chart .ky-c-labels > span { left:calc(83.333333% + 14px) }
+}
+@media (hover: hover) {
+  .ky-chart .ky-c-pick:hover .ky-c-stage::after,
+  .ky-chart .ky-c-pick:not([aria-pressed=true]):hover .ky-c-window > span:first-child::after { transform: scaleX(1) }
+}
+@media print {
+  .ky-chart.ky-c-ready .ky-c-detail { grid-area:auto;visibility:visible !important;margin-bottom:8px }
+  .ky-chart .ky-c-hint { display:none }
+  .ky-chart svg { animation: none !important }
+  .ky-chart { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}
+/* 首页是导读，内页保留大版心。折算说明与开关说明落在同一根横线上。 */
+@media(min-width:1000px){
+ .home .ky-chart{--ky-h:154px}
+ .home .ky-chart .ky-c-field{margin-top:6px;height:calc(var(--ky-h) + 46px)}
+ .home .ky-chart .ky-c-stage{height:46px}
+ .home .ky-chart .ky-c-scale{padding-top:6px;padding-bottom:35px}
+ .home .ky-chart .ky-c-scale .ky-c-pick{padding:8px 0;min-height:55px}
+ .home .ky-chart .ky-c-window{font-size:14px}
+ .home .ky-chart .ky-c-meter{margin-top:8px}
+ .home .ky-chart .ky-c-ticks{bottom:9px}
+ .home .ky-chart .ky-c-observations{padding-top:12px}
+ .home .ky-chart .ky-c-detail{font-size:13px;line-height:1.75}
+ .home .ky-chart .ky-c-source{margin-top:5px}
+}
