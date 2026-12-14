@@ -1,4 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Kirk">
-  <rect width="32" height="32" fill="#FAF9F6"/>
-  <text x="16" y="22" text-anchor="middle" font-family="Helvetica Neue, Helvetica, sans-serif" font-size="16" font-weight="600" fill="#181816">K</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>.ink{stroke:#333d4a}.point{fill:#333d4a}.blank{fill:#f3f4f6}.white{stroke:#f3f4f6}.mist{fill:#d7dce1}.mist-line{stroke:#a8b0b9}.haze{fill:#e7ebef}.ghost{fill:#596372}
+ @media(prefers-color-scheme:dark){.ink{stroke:#bdc6d0}.point{fill:#bdc6d0}.blank{fill:#131519}.white{stroke:#131519}.mist{fill:#3e4750}.mist-line{stroke:#667482}.haze{fill:#252b32}.ghost{fill:#a4afbd}}</style><g transform="translate(24 24)"><g transform="rotate(-22 0 0)"><circle cx="0" cy="0" r="12" class="point" opacity="1.00"/><ellipse cx="0" cy="0" rx="22" ry="4.8" stroke-width="2.4" class="ink" opacity="0.95" /><path d="M-10 4Q0 6 10 4" class="white" stroke-width="1.7" opacity="0.95" /></g></g></svg>
