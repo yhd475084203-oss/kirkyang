@@ -1,0 +1,38 @@
+#warp-flight[hidden]{display:none!important}
+#warp-flight{position:fixed;inset:0;z-index:11;overflow:hidden;pointer-events:auto;isolation:isolate}
+.warp-wash{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 29%,transparent),color-mix(in srgb,var(--tone) 72%,#efe3ca)),repeating-linear-gradient(118deg,transparent 0 3px,#e1bd8d24 3px 4px,transparent 4px 6px);opacity:0}
+.warp-globe{position:absolute;z-index:1;left:var(--px);top:var(--py);width:var(--sz);height:var(--sz);transform:translate(-50%,-50%);will-change:transform,opacity;pointer-events:none}
+.warp-globe :is(svg,img){display:block;width:100%;height:100%;overflow:visible}
+.warp-streaks{position:absolute;z-index:2;left:var(--px);top:var(--py);width:0;height:0;transform-origin:0 0;pointer-events:none;opacity:0}
+.warp-streaks i{position:absolute;left:0;top:0;transform-origin:0 50%;transform:rotate(var(--a)) translateX(calc(var(--s) * var(--d)));width:var(--len);height:1px;background:linear-gradient(90deg,transparent,var(--ink) 80%,transparent);opacity:calc(.22 + .12 * var(--d));border-radius:50%}
+.warp-tag{position:absolute;z-index:7;top:100%;left:50%;transform:translate(-50%,3px);padding:4px 8px 5px;color:var(--inkp);background:#f4ebd9;border-block:3px double color-mix(in srgb,var(--inkp) 70%,transparent);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 120ms,transform 120ms;text-shadow:none;text-align:center}
+.warp-tag b,.warp-tag small{display:block;font:600 11px/1.45 var(--serif,serif);letter-spacing:.10em}.warp-tag small{font-size:9px;color:#664f38}
+.planet[data-flight-hover] .orb{filter:brightness(1.085) contrast(1.07)}.planet[data-flight-hover] .warp-tag{visibility:visible;opacity:1;transform:translate(-50%,0)}
+.planet:not([data-flight-hover]):not(:focus-visible):hover .orb{filter:none}.planet-4:not([data-flight-hover]):not(:focus-visible):hover .planet-label{opacity:0}
+@media(prefers-reduced-motion:reduce){.warp-tag{transition:none}}
+
+/* Thin ink mist grows over the last few hundred milliseconds; room paper never drops out. */
+.warp-wash{
+ background:
+  repeating-linear-gradient(147deg,#42302114 0 .6px,transparent .8px 4.8px),
+  radial-gradient(ellipse at 48% 52%,color-mix(in srgb,var(--tone) 8%,#f3eee4) 8%,color-mix(in srgb,var(--tone) 26%,#f3eee4) 71%,color-mix(in srgb,var(--tone) 48%,#f3eee4));
+}
+.warp-band {position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.warp-streaks {z-index:2;will-change:transform,opacity}
+.warp-streaks i {height:1.35px;opacity:calc(.35 + .13 * var(--d))}
+.warp-streaks i{width:calc(var(--len)*1.28);background:linear-gradient(90deg,transparent,var(--ink) 81%,transparent);height:1px}
+.warp-band:nth-child(2) i{height:1.3px}
+.warp-band:nth-child(3) i{height:1.7px}
+.warp-wash:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,#f3eee43d 94%);pointer-events:none}
+.warp-seal{
+ position:absolute;z-index:4;pointer-events:none;left:var(--px);top:var(--py);
+ width:var(--sz);height:var(--sz);border-radius:50%;border:1px solid var(--tone);
+ box-shadow:0 0 0 2px #f3e6cd7d,inset 0 0 0 4px #eacb8370;opacity:0;
+}
+/* The control inks on the actual click; history navigation follows independently. */
+#binding .warp-return-cue{
+ outline:1px solid #845940;outline-offset:3px;
+ text-decoration:underline;text-decoration-thickness:2px;
+ text-underline-offset:3px;color:#743827;
+ background:linear-gradient(90deg,#a8693541,#a8693513 100%);
+}

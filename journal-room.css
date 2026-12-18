@@ -1,0 +1,142 @@
+/* Supplement 18. Everything in this file belongs to the journal room. */
+.journal-room{
+ --jm-paper:#f2e9d7;--jm-ink:#30241e;--jm-rubric:#91402d;--jm-line:#a77d5d;
+ color:var(--jm-ink);font-family:var(--serif,Georgia,serif);
+ max-width:1110px;margin:0 auto;padding:clamp(20px,3.1vw,43px) clamp(16px,3.5vw,52px) clamp(35px,5vw,72px)
+}
+.journal-room [hidden]{display:none!important}
+.journal-room button,.journal-room a{touch-action:manipulation}
+.journal-room :focus-visible{outline:2px solid var(--jm-rubric);outline-offset:4px}
+.jm-room-heading{margin:0 0 clamp(14px,2.3vw,29px);font:600 12px/1.45 var(--mono,monospace);letter-spacing:.18em;color:#624635;border-bottom:1px solid #b18f6b;padding-bottom:.85em}
+.jm-route-marker{position:absolute;height:0;width:0;overflow:hidden;pointer-events:none}
+.jm-stage{touch-action:pan-y;position:relative}
+.jm-panel{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,.75fr);align-items:center;gap:clamp(31px,6vw,85px);transform-origin:46% 70%}
+.jm-cover{
+ position:relative;isolation:isolate;padding:clamp(13px,2.7vw,30px) clamp(18px,3.3vw,41px) 16px;
+ background:repeating-linear-gradient(173deg,#9f795005 0 .5px,transparent 1px 5px),linear-gradient(94deg,#b9966830,transparent 2.2% 96.5%,#e3cfaa35),#fcf4e3;
+ border:1px solid #b99b74;border-inline-start:4px solid var(--issue);color:#342521;
+ box-shadow:2px 2px #e6d5b7,3px 3px #bfa88a,4px 4px #e4d5ba,6px 6px #b19776,9px 12px 13px -7px #4d352f80,16px 28px 31px -17px #55361c66;
+}
+.jm-cover::before{content:"";position:absolute;inset:6px 6px 6px 4px;border:1px solid #bb966a58;pointer-events:none}
+.jm-topline{display:flex;align-items:end;justify-content:space-between;gap:12px;padding-bottom:5px;border-bottom:3px double var(--issue);color:#302319}
+.jm-topline>span{font:500 clamp(61px,8.25vw,119px)/.75 Georgia,'Times New Roman',serif;letter-spacing:-.078em;margin-left:-.037em}
+.jm-topline>b{font:500 clamp(17px,2.35vw,33px)/1.15 Georgia,serif;letter-spacing:-.05em;color:var(--issue)}
+.jm-cover-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:10px 0 9px}
+.jm-cover-name h2{margin:0;color:var(--issue);font:650 clamp(17px,2vw,28px)/1.24 var(--serif,Georgia,serif);letter-spacing:.05em}
+.jm-cover-name span{font:600 8px/1.3 var(--mono,monospace);letter-spacing:.1em;text-align:right;color:#66513c}
+.jm-plate{margin:0;display:grid;place-items:center;background:#f5e8cb;border-block:1px solid #9d7f5d88}
+.jm-plate img{display:block;aspect-ratio:360/275;width:100%;height:auto;object-fit:contain;max-height:clamp(184px,24vw,352px)}
+.jm-deck{list-style:none;margin:11px 0 12px;padding:0;display:grid;counter-reset:jm}
+.jm-deck li{margin:0!important;padding:0;counter-increment:jm;border-bottom:1px solid #b4987133}
+.jm-deck li:last-child{border-bottom:0}
+.jm-story{display:flex;gap:8px;align-items:baseline;padding:4px 0;color:#3d2a20;text-decoration:none;font:bold clamp(12px,1.24vw,16px)/1.38 var(--serif,Georgia,serif);overflow-wrap:anywhere}
+.jm-story::before{content:counter(jm,decimal-leading-zero);color:var(--issue);font:500 8px/1 var(--mono,monospace);letter-spacing:.08em;min-width:14px;flex:none}
+.jm-story:hover,.jm-story:focus-visible{color:#8e382b;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.jm-deck-dense{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:21px}
+.jm-deck-dense .jm-story{font-size:clamp(11px,1.06vw,14px);line-height:1.44;}
+.jm-imprint{display:flex;justify-content:space-between;gap:12px;border-top:3px double #a37a57;padding-top:6px;font:500 9px/1.2 var(--mono,monospace);letter-spacing:.09em;color:#65513c}
+.jm-intro{align-self:center;padding-block:9px 13px;border-block:1px solid #9977598a;color:#3f2c22}
+.jm-folio{font:500 13px/1.3 var(--mono,monospace);letter-spacing:.18em;color:var(--issue);text-transform:uppercase}
+.jm-current{margin:1.15em 0 .7em;font:600 clamp(28px,3.3vw,47px)/1.16 var(--serif,Georgia,serif);letter-spacing:.045em;color:#473123}
+.jm-lead p{margin:.65em 0;line-height:1.72;font-size:clamp(14px,1.33vw,18px);overflow-wrap:anywhere}
+.jm-archive{margin-top:clamp(31px,5vw,66px);border-top:3px double #ac8b68;padding-top:12px}
+.jm-archive-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.jm-archive-head p{margin:0;color:#5e4737;font:600 15px/1.3 var(--serif,Georgia,serif);letter-spacing:.12em}
+.jm-archive-head small{margin-left:7px;font:500 9px/1.1 var(--mono,monospace);letter-spacing:.1em}
+.jm-nav{display:flex;align-items:center;gap:10px}
+.jm-nav button{min-width:40px;min-height:40px;background:transparent;border:1px solid #af8e6c;font-size:20px;line-height:1;color:#533524;cursor:pointer}
+.jm-nav button:hover{background:#e4d3b8}
+.jm-status{font:500 10px/1.25 var(--mono,monospace);color:#684a33;text-align:center;min-width:112px}
+.jm-issues{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,3.5vw,42px);align-items:start}
+.jm-tab{border:0;background:none;padding:0;min-width:0;color:#50382c;font:600 clamp(10px,1.2vw,14px)/1.25 var(--serif,Georgia,serif);text-align:center;cursor:pointer}
+.jm-tiny{display:block;background:#f8ecd2;border:1px solid #ac8a64;padding:4px 5px;box-shadow:2px 3px 5px #714d323d;transform-origin:center bottom;transition:transform .22s ease,box-shadow .22s ease}
+.jm-tiny>span{display:flex;justify-content:space-between;align-items:baseline;color:var(--issue);font:600 clamp(8px,1.65vw,18px)/1 Georgia,serif;text-align:left;border-bottom:1px solid #a68461;margin-bottom:3px}
+.jm-tiny small{font:.55em var(--mono,monospace)}
+.jm-tiny img{display:block;width:100%;aspect-ratio:360/275;height:auto;object-fit:cover}
+.jm-tab-name{display:block;margin-top:8px}
+.jm-tab[aria-current=true] .jm-tiny{border-color:#a64233;outline:1px solid #a64233;transform:translateY(-5px) rotate(-1deg);box-shadow:3px 5px 9px #84573a68}
+.jm-tab:hover .jm-tiny{transform:translateY(-3px)}
+.jm-detail{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:clamp(18px,6vw,85px);align-items:center;border:1px solid #b99169;border-top:4px double var(--issue);padding:clamp(20px,5vw,55px);background:#faf2de;box-shadow:1px 5px #a67c3c39,9px 17px 24px -16px #51332488;scroll-margin-top:18px}
+.jm-detail figure{margin:0;min-width:0}
+.jm-detail img{display:block;width:100%;height:auto;max-height:365px;object-fit:contain;mix-blend-mode:multiply}
+.jm-page-text h2{font-size:clamp(29px,4.2vw,62px);line-height:1.13;margin:.4em 0 .25em;color:var(--issue);overflow-wrap:anywhere}
+.jm-credit{display:block;font:500 13px/1.4 var(--mono,monospace);color:#735038;margin:0 0 10px}
+.jm-original{font-size:clamp(17px,2vw,24px);line-height:1.48;}
+.jm-detail blockquote{margin:18px 0;font-size:clamp(16px,2vw,25px);line-height:1.65;padding:0 0 0 14px;border-left:1px solid var(--issue)}
+.jm-source,.jm-close{display:inline-block;color:#684831;margin:9px 18px 0 0;text-underline-offset:4px}
+@media(max-width:700px){
+ .journal-room{padding:17px clamp(14px,5vw,26px) 38px}
+ .jm-panel{grid-template-columns:minmax(0,1fr);gap:20px}
+ .jm-room-heading{margin-bottom:14px}
+ .jm-cover{padding-inline:19px;border-inline-start-width:3px}
+ .jm-topline>span{font-size:clamp(57px,18vw,92px)}
+ .jm-plate img{max-height:none}
+ .jm-cover-name span{font-size:7px}
+ .jm-intro{padding:8px 1px;margin:0 1px}
+ .jm-folio{font-size:10px}
+ .jm-current{margin:.48em 0 .36em;font-size:24px}
+ .jm-lead p{margin:.4em 0;font-size:14px}
+ .jm-archive{margin-top:29px}
+ .jm-archive-head{gap:5px}
+ .jm-nav{gap:5px}
+ .jm-status{min-width:90px;font-size:9px}
+ .jm-archive-head p{font-size:12px;white-space:nowrap}
+ .jm-archive-head small{display:none}
+ .jm-issues{gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+ .jm-tiny>span{font-size:15px}
+ .jm-detail{grid-template-columns:minmax(0,1fr)}
+ .jm-detail img{max-height:235px}
+ .jm-deck-dense{column-gap:11px}
+ .jm-deck-dense .jm-story{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){.jm-tiny{transition:none}}
+
+/* R71: keep a fold-safe issue control, and give the masthead more cadence. */
+.journal-room{position:relative}
+.jm-quick{display:none}
+.jm-story{text-wrap:pretty}
+.jm-deck:not(.jm-deck-dense) .jm-story{font-size:clamp(12px,1.14vw,15px)}
+.jm-plate img{max-height:clamp(184px,22vw,318px)}
+.jm-cover .jm-topline>span{font-size:clamp(61px,7.65vw,111px)}
+@media(max-width:700px){
+ .jm-room-heading{padding-block:.7em .74em;padding-right:131px}
+ .jm-quick{display:flex;position:absolute;right:clamp(14px,5vw,26px);top:13px;align-items:center;gap:3px;z-index:1;color:#644730}
+ .jm-quick button{background:transparent;color:#63402d;border:0;min-width:36px;min-height:43px;font:600 18px/1 Georgia,serif;cursor:pointer}
+ .jm-quick span{font:500 9px/1 var(--mono,monospace);white-space:nowrap}
+ .jm-cover .jm-topline>span{font-size:clamp(57px,18vw,92px)}
+ .jm-plate img{max-height:none}
+ .jm-issues{grid-template-columns:repeat(6,minmax(59px,1fr));overflow-x:auto;padding:9px 0 12px;scrollbar-width:thin;scrollbar-color:#99795b transparent;overscroll-behavior-inline:contain}
+ .jm-tiny>span{font-size:12px}
+ .jm-tab-name{font-size:10px;letter-spacing:0}
+}
+
+/* R72: run the plate almost full bleed inside its two copper rules. */
+.jm-plate{background:#d8c39f;position:relative}
+.jm-plate img{aspect-ratio:508/365;object-fit:cover;object-position:50% 50%}
+.jm-plate::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 13px #644f353b;pointer-events:none}
+.jm-tiny img{aspect-ratio:508/365}
+.jm-deck li:nth-child(odd) .jm-story::before{color:#864b34}
+.jm-stage .jm-outgoing{position:absolute;inset:0 0 auto;z-index:1;pointer-events:none}
+.jm-stage .jm-arriving{position:relative;z-index:2}
+@media(min-width:701px){
+ .jm-room-heading{padding-block:.42em .7em;padding-right:148px}
+ .jm-quick{display:flex;position:absolute;right:clamp(16px,3.5vw,52px);top:clamp(15px,2.75vw,38px);align-items:center;gap:7px;color:#6f533d}
+ .jm-quick button{min-width:39px;min-height:38px;border:0;background:transparent;color:#63402d;font:600 18px/1 Georgia,serif;cursor:pointer}
+ .jm-quick button:hover,.jm-quick button:focus-visible{background:#e7d5b8}
+ .jm-quick span{font:500 10px/1 var(--mono,monospace);white-space:nowrap;letter-spacing:.1em}
+}
+
+/* R74: allow the lower shelf to peek into the first desktop fold. */
+@media(min-width:701px){
+ .journal-room{padding-top:clamp(20px,2.05vw,31px)}
+ .jm-room-heading{margin-bottom:clamp(15px,1.25vw,19px)}
+ .jm-archive{margin-top:clamp(22px,2.1vw,30px)}
+}
+.jm-changing .jm-stage{isolation:isolate;overflow:clip;overflow-clip-margin:21px}
+/* R75: etched plates replace the outline icons; don't double-tint the inks. */
+.jm-detail img[src$=".webp"]{mix-blend-mode:normal;border:1px solid #9d7f5d88}
+/* R75: separate the desktop folio control from the hairline rule. */
+@media(min-width:701px){
+ .jm-quick{top:clamp(12px,calc(2vw - 1px),31px)}
+}
+.jm-quick button:active,.jm-nav button:active{color:#8e382b;background:#e7d5b8}

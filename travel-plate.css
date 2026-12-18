@@ -1,0 +1,44 @@
+.travel{--travel-ink:#273e62;--travel-line:#60728b}
+.travel .room-head h1,.travel .edition h2{color:var(--travel-ink)}
+.travel .travel-register{box-sizing:border-box;width:100%;max-width:940px;margin:0 auto clamp(44px,6vw,92px);border-block:3px double var(--travel-line);padding:clamp(11px,2vw,21px) 0 12px}
+.travel-register .route-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--travel-ink);margin:0 0 7px;padding:0 .15em;letter-spacing:.15em;font:600 .73rem/1.45 var(--mono)}
+.travel-register svg{width:min(100%,690px);height:auto;margin-inline:auto;color:var(--travel-ink)}
+.route-register,.route-graticule{fill:none;stroke:currentColor;stroke-width:.5;opacity:.54}
+.route-graticule{opacity:.42}
+.route-track{fill:none;stroke:currentColor;stroke-width:1.1;stroke-dasharray:3 2}
+.route-mark circle:first-child{fill:var(--paper,#f6f0e4);stroke:currentColor;stroke-width:.75}
+.route-mark circle:nth-child(2){fill:#9c4530}
+.route-mark text{fill:currentColor;font:600 10.5px var(--mono)}
+.travel-register ol{border-block:1px solid var(--line)}
+.travel-register li+li{border-inline-start:1px solid var(--line)}
+.travel-register a{padding:.62em 0 .7em;color:var(--travel-ink);font-weight:600}
+.travel-register a:hover{background:#354d660b;text-decoration:underline;text-underline-offset:.25em}
+.travel-register a .route-no{font-size:.68rem;color:#8b412f;letter-spacing:.13em}
+.travel-register small{font-size:.72rem;line-height:1.5}
+.travel .station{display:grid;grid-template-columns:minmax(145px,.3fr) minmax(0,1fr);gap:clamp(20px,5.2vw,74px);align-items:start;border-top:3px double var(--travel-line);padding-block:clamp(25px,4.5vw,62px);scroll-margin-top:1rem}
+.travel .station:target{border-top-color:#8b412f}
+.travel .station h2,.travel .station .station-notes,.travel .station figure{grid-row:auto;grid-column:auto;align-self:start}
+.travel .station h2{margin:0 0 .3em}
+.travel .station .station-index,.travel .station figcaption{font:500 .73rem/1.55 var(--mono);letter-spacing:.08em;color:var(--travel-ink)}
+.travel .station figure{min-width:0;margin:0}
+.travel .station img{aspect-ratio:2.08;object-position:50% 55%;outline-color:#60728b70}
+.travel #everest img{object-position:50% 57%}
+.travel #europe img{object-position:50% 52%}
+.travel #new-zealand img{object-position:50% 59%}
+.travel .station figcaption{margin-top:10px;text-align:right}
+.travel .station-stamp{display:inline-grid;padding:.48rem .85rem .53rem;min-width:7.5rem;text-align:center;justify-items:center;color:var(--travel-ink);border:3px double currentColor;border-radius:50%;line-height:1.2;margin:0 0 1em;transform:rotate(-4deg)}
+.station-stamp span,.station-stamp time{font:.66rem/1.35 var(--mono);letter-spacing:.12em}
+.station-stamp strong{font:600 1.035rem/1.35 var(--serif);letter-spacing:.14em}
+.travel .station a{color:var(--travel-ink);line-height:1.5}
+@media(max-width:690px){
+  .travel .station{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:25px 31px}
+  .travel .station .station-notes{position:relative;padding-top:.03em}
+  .travel .station .station-index,.travel .station h2,.travel .station .station-notes p:not(.station-index){padding-inline-end:8.15rem}
+  .travel .station-stamp{position:absolute;top:1px;right:4px;min-width:7.1rem;margin:0}
+  .travel .station img{aspect-ratio:1.76}
+}
+@media(max-width:340px){
+  .travel .station .station-notes p:not(.station-index){padding-inline-end:0}
+  .travel .station-stamp{min-width:6.6rem}
+}
+@media(prefers-reduced-motion:reduce){.travel-register a{transition:none}}

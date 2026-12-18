@@ -1,0 +1,94 @@
+/* Five ink rings. Their offset stroke is the registration of two plates, not light bloom. */
+#rift .wave{width:104px;height:104px;box-shadow:none;border:0;border-radius:50%;color:#93632e;animation:plate-wave 1.4s both}
+.etch-rings{position:absolute;display:block;inset:0;overflow:visible;fill:none;pointer-events:none}
+.etch-rings circle{vector-effect:non-scaling-stroke;stroke:#8f653e;stroke-width:.82;opacity:.82}
+.etch-rings circle:nth-child(2n){stroke:#4d4438;stroke-width:.58;opacity:.58}
+.home.firing .dial{animation:tick-impact 1.4s both}
+.home.firing-return .dial{animation:tick-impact .69s reverse both}
+@keyframes plate-wave{0%,10%{transform:translate(-50%,-50%) scale(.28);opacity:0}18%{opacity:.86}53%{opacity:.69}85%,100%{transform:translate(-50%,-50%) scale(var(--ring-size,5.6));opacity:0}}
+@keyframes tick-impact{0%,18%{transform:none}31%{transform:translate(.45px,-.8px) skewX(.14deg)}38%{transform:translate(-.6px,.66px) skewX(-.12deg)}47%{transform:translate(.3px,-.25px)}62%,100%{transform:none}}
+#rift .fragments{perspective:620px}
+#rift .shard{background:none;clip-path:var(--shard-cut);animation:ink-shard 1.4s cubic-bezier(.15,.64,.25,1) both;filter:drop-shadow(.25px .45px .25px #4f392c58);color:var(--tone)}
+.shard svg{width:100%;height:100%;overflow:visible;display:block}
+@keyframes ink-shard{0%,13%{opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(var(--roll))}20%{opacity:1}48%{opacity:.92;transform:translate(calc(-50% + var(--dx)*.45),calc(-50% + var(--dy)*.45)) translateZ(var(--lift)) rotate(calc(var(--spin)*.58)) scale(var(--reach))}86%,100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) translateZ(0) rotate(var(--spin)) scale(.28)}}
+.impression .split{filter:none;clip-path:var(--seam-left)}
+.impression .split+.split{clip-path:var(--seam-right)}
+.cut-ink{position:absolute;inset:0;height:100%;width:100%;pointer-events:none;overflow:visible;animation:cut-ink 1.4s both}
+.cut-ink path{stroke:#ab4937;fill:none;stroke-width:1.6;opacity:.88}
+.cut-ink path+path{stroke:#c59851;stroke-width:.72;transform:translate(.38px,-.39px)}
+@keyframes cut-ink{0%,12%{opacity:0;transform:scale(.94)}23%{opacity:.94;transform:none}51%,100%{opacity:0;transform:scale(1.10)}}
+#rift .reveal{--rift-end:polygon(4% 0,92% 0,100% 8%,100% 90%,96% 100%,10% 100%,0 93%,0 10%);outline:0;border:0;background:transparent;padding:0;box-shadow:none;transform:none;max-height:none;overflow:visible;margin-top:clamp(12px,7vh,76px);animation:ink-portal 1.4s both}
+#rift .reveal img{border:1px solid #805e3e87;outline:2px double #8b654a6e;outline-offset:-5px;display:block;margin:auto}
+#rift .reveal-note{background:var(--paper);border-top:0;border-bottom:1px solid #9c7c5f87;margin:0 auto;padding-block:18px}
+@keyframes ink-portal{0%,28%{opacity:0;clip-path:circle(0% at var(--rx) var(--ry))}39%{opacity:.92;clip-path:circle(4% at var(--rx) var(--ry))}62%{opacity:1;clip-path:circle(37% at var(--rx) var(--ry))}94%,100%{opacity:1;clip-path:circle(125% at 50% 50%)}}
+#rift::backdrop{background:#f3eee4;animation:bound-paper 1.4s both}
+@keyframes bound-paper{0%,15%{opacity:.02}52%{opacity:.20}78%{opacity:.75}97%,100%{opacity:1}}
+#rift.is-closing:not(.from-leaf) .reveal{animation:ink-portal .484s reverse both}
+#rift.is-closing .wave{animation:plate-wave .55s reverse both}
+#rift.is-closing .shard{animation:ink-shard .55s reverse both}
+#rift.is-closing.from-leaf .wave,#rift.is-closing.from-leaf .shard{animation-duration:.69s}
+#rift.is-closing.from-leaf .cut-ink{animation:cut-ink .69s reverse both}
+#rift.is-closing.from-leaf .reveal{opacity:0}
+#rift.is-closing.from-leaf::backdrop{background:transparent}
+@media(max-width:600px){#rift .reveal{margin-top:9vh}}
+@media(prefers-reduced-motion:reduce){#rift .reveal{animation:reduced-fade .16s both;clip-path:none}#rift::backdrop{animation:reduced-fade .16s both}#rift .wave,#rift .fragments,.cut-ink{display:none}.home.firing .dial,.home.firing-return .dial{animation:none}#rift.is-closing:not(.from-leaf) .reveal{animation:reduced-fade .14s reverse both}}
+@media(max-width:600px){.home > main{overflow:clip}}
+/* First response is a plate registration mark. It does not depend on the fracture,
+   decoding a room plate, or recomputing the live orbit. */
+.planet.is-pressed::after{inset:17%;border:1px solid #bb6445;outline:1px solid #815732;outline-offset:5px;box-shadow:0 0 0 2px #f3eee4;opacity:1}
+.planet.is-pressed::before{content:"";position:absolute;inset:9%;border:1px dotted var(--inkp);border-radius:50%;outline:0;pointer-events:none}
+#rift[data-commit="1"] .reveal-note{display:none}
+#rift[data-commit="1"] .reveal img{outline:none;border:none}
+#rift .shard{filter:none}
+#rift .reveal{width:min(69rem,82vw)}
+@media(max-width:600px){#rift .reveal{width:calc(100vw - 20px)}}
+.home.firing .dial-tick{animation:none}
+.home.firing .dial-tick:nth-child(5n+1){animation:tick-engraved 360ms ease-out calc(185ms + var(--delay))}
+.planet .orb{transform:translateZ(0)}
+.planet.is-pressed::after{inset:13%;border:1.55px solid #ad4e36;outline:1px dotted #996c3a;outline-offset:6px;box-shadow:0 0 0 2px #f3eee4}
+.planet.is-pressed::before{opacity:.91}
+.planet.is-pressed .orb{animation-play-state:paused}
+#rift .shard svg{vector-effect:non-scaling-stroke}
+#rift .wave .etch-rings circle{vector-effect:non-scaling-stroke;stroke-width:.66}
+/* Pre-painted ring in its own composited layer; only its opacity changes on press. */
+.planet .press-ring{position:absolute;display:block;top:13%;left:13%;right:13%;bottom:13%;pointer-events:none;border-radius:50%;border:1.45px solid #ad4e36;outline:1px dotted #986831;outline-offset:6px;box-shadow:0 0 0 2px #f2ebdc;opacity:0;transform:translateZ(0);will-change:opacity}
+.planet.is-pressed .press-ring,.planet:active .press-ring{opacity:1}
+.planet.is-pressed::before,.planet.is-pressed::after{display:none}
+.home .planet .orb,.home .planet:hover .orb,.home .planet:focus-visible .orb,.home .planet.is-pressed .orb{filter:none}
+.planet:hover{z-index:2}
+.planet:focus-visible{z-index:4}
+.planet .press-ring{border-color:#97442e;outline-color:#8f6231;contain:paint}
+#rift[data-commit="1"] .reveal,#rift[data-commit="1"] .wave,#rift[data-commit="1"] .cut-ink,#rift[data-commit="1"] .impression,#rift[data-commit="1"] .split,#rift[data-commit="1"] .shard,#rift[data-commit="1"]::backdrop{animation-duration:1.34s}
+@media(prefers-reduced-motion:reduce){#rift[data-commit="1"] .reveal,#rift[data-commit="1"]::backdrop{animation-duration:.16s}}
+.dial.etched-impression{object-fit:contain;max-width:none;width:100%;height:100%;transform:translateZ(0)}
+.orb .etched-impression,.impression .etched-impression{display:block;width:100%;height:100%;max-width:none;object-fit:contain}
+#binding{will-change:transform,opacity}
+#rift .fragments{contain:layout paint}
+#rift .reveal{will-change:clip-path,opacity}
+@media(max-width:600px){.home .dial.etched-impression{width:110%;height:116%;top:-7%;left:-5%}}
+#rift .shard img{display:block;width:100%;height:100%;object-fit:contain;max-width:none;backface-visibility:hidden}
+#binding .edition,.bound-leaf .s-catalog,.bound-leaf .s-books{content-visibility:auto;contain-intrinsic-size:auto 400px}
+@media(prefers-reduced-motion:reduce){#binding .edition,.bound-leaf .s-catalog,.bound-leaf .s-books{content-visibility:visible}}
+
+/* On a narrow portrait sheet, the dial uses its height as well as its width.
+   Only the engraved backing changes proportions; the five star discs stay round. */
+@media (max-width:600px) and (orientation:portrait){
+ .home > main > h1{padding-top:clamp(70px,10.1svh,105px)}
+ .home #orrery{width:100%;max-width:none;margin:0 auto;height:clamp(374px,61svh,530px)}
+ .home .dial.etched-impression{width:109%;height:100%;left:-4.5%;top:0;object-fit:fill}
+ .home .planet{--size:clamp(78px,27.5vw,117px)}
+ .home .planet-4{--size:clamp(102px,32vw,151px)}
+ .home > .plate-rule{margin:clamp(22px,6svh,62px) auto 16px}
+}
+@media (max-width:600px) and (min-height:680px) and (orientation:portrait){
+ .home > .plate-rule{position:absolute;bottom:14.2svh;left:0;right:0;margin:0 auto;width:calc(100% - 34px)}
+}
+#binding #build--tools{content-visibility:visible;contain-intrinsic-size:none}
+
+/* Pointer-only preparation; ordinary presses and touch frames keep their own path. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .planet .orb{transition:scale .15s ease-out}
+ .planet.hover-preparing .orb{scale:1.038}
+ .planet.hover-preparing .press-ring{opacity:1}
+ .planet.hover-preparing .planet-label{color:#943d30;opacity:1}
+}

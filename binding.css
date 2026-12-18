@@ -1,0 +1,18 @@
+#binding:not([hidden]){position:fixed;inset:0;z-index:8;overflow:auto;overscroll-behavior:contain;background:var(--paper) url(assets/fiber.webp)}
+#binding[hidden]{display:none!important}
+#binding .bound-leaf{min-height:100%;padding-bottom:1px}
+body.bound #orrery{pointer-events:none}
+#binding.furl-away{pointer-events:none;animation:furl-away .69s cubic-bezier(.47,.12,.29,1) both;transform-origin:var(--turn-x,50%) var(--turn-y,50%)}
+@keyframes furl-away{0%{opacity:1;transform:none}27%{opacity:1;transform:scale(.97)}66%{opacity:.10;transform:scale(.59)}100%{opacity:0;transform:scale(.36)}}
+#rift.is-closing.from-leaf .reveal{animation:none!important;opacity:0}
+#rift.is-closing.from-leaf::backdrop{animation:reverse-ink .69s ease both}
+#rift.is-closing.from-leaf .wave{animation:shock .69s ease reverse both}
+#rift.is-closing.from-leaf .impression{animation:loom .69s ease reverse both}
+#rift.is-closing.from-leaf .impression .split{animation-duration:.69s}
+#rift.is-closing.from-leaf .shard{animation-duration:.69s}
+@keyframes reverse-ink{0%,22%{background:transparent;opacity:0}51%{background:#d3bc9166;opacity:.53}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#binding.furl-away{animation:reduced-fade .14s ease reverse both}#rift.is-closing.from-leaf::backdrop{animation:none;background:transparent}}
+#binding .s-atlas-deck a{border-bottom:1px dotted #87553c}
+#binding .route a:focus-visible,#binding .s-local a:focus-visible{outline-offset:1px}
+#binding:not([hidden]),#rift,.fragments{top:0;right:0;bottom:0;left:0}
+#binding .site-head{margin-left:var(--gutter);margin-right:var(--gutter)}

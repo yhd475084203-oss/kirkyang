@@ -1,77 +1,64 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-
-<title>580 亿 token 之后：关于我对 AI 使用的思考 · Kirk Yang</title><meta name="description" content="我就想看看，自己的时间和钱，到底流向了哪里。"><meta name="author" content="Kirk Yang">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#FAF9F5">
-<link rel="canonical" href="https://kirkyang.cn/read/after-58b-tokens/"><link rel="icon" href="../../ui/mark.svg" type="image/svg+xml">
-<meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="Kirk Yang">
-<meta property="og:title" content="580 亿 token 之后：关于我对 AI 使用的思考 · Kirk Yang"><meta property="og:description" content="我就想看看，自己的时间和钱，到底流向了哪里。"><meta property="og:type" content="article">
-<meta property="og:url" content="https://kirkyang.cn/read/after-58b-tokens/"><meta property="og:image" content="https://kirkyang.cn/share/site-square.jpg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1080">
-<meta property="og:image:alt" content="Kirk Yang，文章、研究与旅行。新西兰南岛的雪山、秋树与湖岸。">
-<meta property="og:image" content="https://kirkyang.cn/share/site-1200x630.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kirk Yang，文章、研究与旅行。新西兰南岛的雪山、秋树与湖岸。">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kirkyang.cn/share/site-1200x630.jpg"><meta name="twitter:image:alt" content="Kirk Yang，文章、研究与旅行。新西兰南岛的雪山、秋树与湖岸。">
-
-<link rel="stylesheet" href="../../ui/paper.css">
-<link rel="stylesheet" href="../../ui/charts.css"><script defer src="../../ui/charts.js"></script>
-<link rel="stylesheet" href="../../ui/summit.css">
-<link rel="stylesheet" href="../../ui/type.css">
-<link rel="stylesheet" href="../../ui/photo.css">
-<link rel="stylesheet" href="../../ui/motion.css">
-<link rel="stylesheet" href="../../ui/ink.css">
-<script defer src="../../ui/ink.js"></script>
-<script defer src="../../ui/paper.js"></script></head>
-<body class="reading article"><a class="skip" href="#main">跳到正文</a>
-<header class="mast wrap" id="top" tabindex="-1"><a class="name" href="../../index.html"><svg aria-hidden="true" class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 40" fill="none"><circle cx="42" cy="13" r="8.5" fill="#E8B03A"/><g stroke="#141413" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 32c6-6 11-10 16-17 2 2 2 3.6 4.6 4.6L29 11l14.7 16 6-5.8L60 31"/><path d="M12 33c8-5 14-10 18-15 4 5 8 10 13.5 14"/></g></svg>
-<span>Kirk Yang</span></a>
-<nav aria-label="站内导航"><a href="../../index.html#writing" aria-current="location"><span class="ink-link">书房</span></a><a href="../../index.html#research" ><span class="ink-link">研究与建造</span></a><a href="../../index.html#travel" ><span class="ink-link">远方</span></a><a href="../../index.html#about" ><span class="ink-link">关于</span></a></nav></header>
-<main id="main" tabindex="-1"><div class="rail"><i></i></div><article class="reader" data-story="after-58b-tokens">
- <header class="front">
-  <div class="small-line"><a href="../../index.html#writing"><svg aria-hidden="true" class="arrow west" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg> 书房</a><span>11 分钟</span></div>
-  <h1>580 亿 token 之后<span class="sub"><span class="colon">：</span>关于我对 AI 使用的思考</span></h1>
-  <p class="dateline">Kirk Yang · 2026 年 12 月 13 日</p>
-  
-  <figure  class="picture  opener-img"><a href="../../assets/essays/observatory.jpg" class="zoomable" aria-label="查看原图：云海上方，一个人站在观景台尽头。"><img src="../../assets/essays/observatory.jpg" srcset="../../assets/preview/observatory-420.jpg 420w, ../../assets/preview/observatory-780.jpg 780w, ../../assets/preview/observatory-1080.jpg 1080w, ../../assets/essays/observatory.jpg 1344w" sizes="(max-width:740px) 90vw, 680px" alt="云海上方，一个人站在观景台尽头。" width="1344" height="572" loading="eager" fetchpriority="high" decoding="async"></a></figure>
-  <details class="toc"><summary>章节目录<span aria-hidden="true"></span></summary><ol><li><a href="#chapter-20"><span class="phrase">一、被拆掉的过滤器：</span><span class="phrase">提需求一寸没涨，</span><span class="phrase">翻倍的全是按确认</span></a></li><li><a href="#chapter-50"><span class="phrase">二、草坪上的十八座墓碑，</span><span class="phrase">与比打游戏更隐蔽的麻药</span></a></li><li><a href="#chapter-80"><span class="phrase">三、AI 从不拉平差距，</span><span class="phrase">它只放大你原本是谁</span></a></li><li><a href="#chapter-90">四、飞到半山腰之后</a></li></ol></details>
- </header>
- <div class="copy"><p data-block="1" class="author-note reading"><em>（全文约 <span class="word-unit">5,700 字</span>，读完大约需要 <span class="tail">11 分钟）</span></em></p>
-<figure data-block="2" data-in class="picture  "><a href="../../assets/evidence/tokens.png" class="zoomable" aria-label="查看原图：过去 90 天两台电脑的用量面板，共 460 亿 token。"><picture><source type="image/webp" media="(max-resolution: 1.5dppx), (max-width: 585px) and (max-resolution: 2dppx), (max-width: 430px)" srcset="../../assets/preview/tokens-420.webp 420w, ../../assets/preview/tokens-780.webp 780w, ../../assets/preview/tokens-1080.webp 1080w" sizes="(max-width:740px) 90vw, 680px"><img src="../../assets/evidence/tokens.png" srcset="../../assets/evidence/tokens.png 1600w" sizes="(max-width:740px) 90vw, 680px" alt="过去 90 天两台电脑的用量面板，共 460 亿 token。" width="1600" height="1585" loading="lazy" decoding="async"></picture></a></figure>
-<p data-block="3">这是我过去 <span class="word-unit">90 天</span>在两台电脑全账号下的 AI 用量：<span class="tail">460 亿 token。</span></p>
-<p data-block="4">加上今年前<span class="word-unit">七个月</span>的记录，我有据可查的用量，至少 <span class="word-unit">580 亿 token</span>——按公开 API 计价，近 <span class="tail">27 万元。</span></p><!-- 原文两种累计口径，不插补缺失月份，也不把使用量误写为支出。线长 = 亿 token / 600。 -->
-<div class="ky-chart ky-tokens" role="group" aria-label="两段记录中的 AI 用量比较" data-ky-chart="tokens">
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="author" content="Kirk Yang">
+<meta name="theme-color" content="#f3eee4">
+<title>580 亿 token 之后：关于我对 AI 使用的思考 · Kirk Yang</title>
+<link rel="stylesheet" href="../../common.css">
+<link rel="stylesheet" href="../read.css">
+<link rel="stylesheet" href="../article-v2.css">
+<link rel="stylesheet" href="../../paper.css">
+<link rel="stylesheet" href="../reader-paper.css">
+<script src="../../common.js" defer></script>
+<script src="../reader.js" defer></script>
+<link rel="stylesheet" href="../journal-type.css"><script src="../journal-type.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#article">跳到正文</a>
+<header class="mast" id="top" tabindex="-1"><a class="back" data-return-world href="../../reading.html#after-58b-tokens"><span aria-hidden="true">←</span><span data-return-caption>文章与读书</span></a><a class="signature" href="../../index.html" aria-label="返回首页，Kirk Yang">Kirk Yang</a></header>
+<main id="article" tabindex="-1">
+<article class="reader">
+<header class="front"><div class="small-line"><span><span hidden=""></span> 书房</span><span>11 分钟</span></div><h1>580 亿 token 之后<span><span>：</span>关于我对 AI 使用的思考</span></h1><p class="dateline">Kirk Yang · 2026 年 12 月 13 日</p><figure class="picture  opener-img" data-local-illustration=""><a href="../../article-assets/observatory-1a97192.webp" target="_blank" rel="noopener" aria-label="查看原图：云海上方，一个人站在观景台尽头。"><img src="../../article-assets/observatory-1a97192.webp" alt="云海上方，一个人站在观景台尽头。" width="1344" height="572" decoding="async" loading="eager" fetchpriority="high"></a></figure><details class="toc"><summary>章节目录<span></span></summary><ol><li><a href="#chapter-20"><span class="phrase">一、被拆掉的过滤器：</span><span class="phrase">提需求一寸没涨，</span><span class="phrase">翻倍的全是按确认</span></a></li><li><a href="#chapter-50"><span class="phrase">二、草坪上的十八座墓碑，</span><span class="phrase">与比打游戏更隐蔽的麻药</span></a></li><li><a href="#chapter-80"><span class="phrase">三、AI 从不拉平差距，</span><span class="phrase">它只放大你原本是谁</span></a></li><li><a href="#chapter-90">四、飞到半山腰之后</a></li></ol></details></header>
+<div class="copy"><p><em>（全文约 <span class="word-unit">5,700 字</span>，读完大约需要 <span class="tail">11 分钟）</span></em></p>
+<figure class="picture  " data-local-illustration=""><a href="../../article-assets/tokens-f474798.webp" target="_blank" rel="noopener" aria-label="查看原图：过去 90 天两台电脑的用量面板，共 460 亿 token。"><img src="../../article-assets/tokens-f474798.webp" alt="过去 90 天两台电脑的用量面板，共 460 亿 token。" width="1600" height="1585" decoding="async" loading="lazy"></a></figure>
+<p>这是我过去 <span class="word-unit">90 天</span>在两台电脑全账号下的 AI 用量：<span class="tail">460 亿 token。</span></p>
+<p>加上今年前<span class="word-unit">七个月</span>的记录，我有据可查的用量，至少 <span class="word-unit">580 亿 token</span>——按公开 API 计价，近 <span class="tail">27 万元。</span></p>
+<div class="ky-chart ky-tokens" role="group" aria-label="两段记录中的 AI 用量比较">
   <div class="ky-c-head">
     <span class="ky-c-title">两段记录的用量</span>
     <span class="ky-c-unit"><span class="ky-c-hint">点按时段看折算费用 · </span>单位：亿 token</span>
   </div>
-  <div class="ky-c-scale" role="group" aria-label="选择用量统计范围，查看费用折算">
-    <div class="ky-c-ticks" aria-hidden="true"><span>0</span><span>200</span><span>400</span><span>600</span></div>
+  <div class="ky-c-scale">
+    <div class="ky-c-ticks"><span>0</span><span>200</span><span>400</span><span>600</span></div>
     <button class="ky-c-pick" type="button" disabled aria-pressed="false" aria-label="1 月至 7 月，约 120.5 亿 token">
       <span class="ky-c-window"><span>1 月至 7 月</span></span>
-      <span class="ky-c-meter" style="--ky-end:20.083333%" aria-hidden="true">
+      <span class="ky-c-meter">
         <span>约 120.5 亿</span>
-        <svg viewBox="0 0 600 8" preserveAspectRatio="none" focusable="false"><path class="ky-c-draw" pathLength="1" vector-effect="non-scaling-stroke" d="M0 4 H120.5"/></svg>
+        <span hidden=""></span>
         <span class="ky-c-limit"></span>
       </span>
     </button>
     <button class="ky-c-pick" type="button" disabled aria-pressed="false" aria-label="9 月 13 日至 12 月 11 日，460 亿 token">
       <span class="ky-c-window"><span>9 月 13 日至 12 月 11 日</span></span>
-      <span class="ky-c-meter" style="--ky-end:76.666667%" aria-hidden="true">
+      <span class="ky-c-meter">
         <span>460 亿</span>
-        <svg viewBox="0 0 600 8" preserveAspectRatio="none" focusable="false"><path class="ky-c-draw" pathLength="1" vector-effect="non-scaling-stroke" d="M0 4 H460"/></svg>
+        <span hidden=""></span>
         <span class="ky-c-limit"></span>
       </span>
     </button>
     <button class="ky-c-pick" type="button" disabled aria-pressed="true" aria-label="两段合计，至少 580.5 亿 token">
       <span class="ky-c-window"><span>两段合计</span></span>
-      <span class="ky-c-meter" style="--ky-end:96.75%" aria-hidden="true">
+      <span class="ky-c-meter">
         <span>至少 580.5 亿</span>
-        <svg viewBox="0 0 600 8" preserveAspectRatio="none" focusable="false"><path class="ky-c-draw" pathLength="1" vector-effect="non-scaling-stroke" d="M0 4 H580.5"/></svg>
+        <span hidden=""></span>
         <span class="ky-c-limit ky-c-more"></span>
       </span>
     </button>
   </div>
-  <div class="ky-c-observations" aria-live="polite" aria-atomic="true">
+  <div class="ky-c-observations" aria-live="polite">
     <div class="ky-c-detail">
       <span>前七个月，会话文件共记录约 120.5 亿 token。</span>
       <span>按公开 API 价格折算，约为 10,934 美元。</span>
@@ -88,128 +75,119 @@
   <div class="ky-c-source">中间 43 天无完整记录，未计入。费用并非实付。</div>
 </div>
 
-<p data-block="5">咱们大多数人用 AI，说白了，就是为了省时间、出更好<span class="tail">的结果。</span></p>
-<p data-block="6">看到这组数，多数人的第一反应可能是：繁重的活都交给机器了，那效率不得早就<span class="tail">起飞了？</span></p>
-<p data-block="7">我原本也是这么<span class="tail">期待的。</span></p>
-<p data-block="8">先说实话，AI 真是带我<span class="tail">起飞了。</span></p>
-<p data-block="9">我在金融系统工作，不写代码，却靠 AI 搭起<span class="word-unit">一套</span>自己的多模型协同系统。<span class="word-unit">11 月 7 日</span>，我给它起<span class="tail">名「星枢」。</span></p>
-<figure data-block="10" data-in class="picture  "><a href="../../assets/evidence/xingshu.png" class="zoomable" aria-label="查看原图：桌面端「星枢」的首页，中央是天仪，右侧是待回复的消息。"><picture><source type="image/webp" media="(max-resolution: 1.5dppx), (max-width: 585px) and (max-resolution: 2dppx), (max-width: 430px)" srcset="../../assets/preview/xingshu-420.webp 420w, ../../assets/preview/xingshu-780.webp 780w, ../../assets/preview/xingshu-1080.webp 1080w" sizes="(max-width:740px) 90vw, 680px"><img src="../../assets/evidence/xingshu.png" srcset="../../assets/evidence/xingshu.png 1600w" sizes="(max-width:740px) 90vw, 680px" alt="桌面端「星枢」的首页，中央是天仪，右侧是待回复的消息。" width="1600" height="957" loading="lazy" decoding="async"></picture></a></figure>
-<p data-block="11">我还给自己搭了个个人统一驾驶舱。接上 Google Fit 等健康数据后，它能按每天的血氧和睡眠提醒我；早上坐到工位前，当天的重点已经读完资料摆<span class="tail">在眼前。</span></p>
-<figure data-block="12" data-in class="picture  "><a href="../../assets/evidence/cockpit.jpg" class="zoomable" aria-label="查看原图：驾驶舱的状态台，将睡眠、步数和其他健康数据排在同一页。"><img src="../../assets/evidence/cockpit.jpg" srcset="../../assets/preview/cockpit-420.jpg 420w, ../../assets/preview/cockpit-780.jpg 780w, ../../assets/preview/cockpit-1080.jpg 1080w, ../../assets/evidence/cockpit.jpg 1600w" sizes="(max-width:740px) 90vw, 680px" alt="驾驶舱的状态台，将睡眠、步数和其他健康数据排在同一页。" width="1600" height="1109" loading="lazy" decoding="async"></a><figcaption>做得挺好看。这也是问<span class="tail">题所在。</span></figcaption></figure>
-<p data-block="13">过去只有软件公司才做得到的事，如今落到了包括我在内的个人手里。没有这份实打实的正反馈，我不可能往里投入一整年的时<span class="tail">间和钱。</span></p>
-<p data-block="14">可狠跑了<span class="word-unit">一年</span>，不对劲的地方藏<span class="tail">不住了。</span></p>
-<p data-block="15">AI 越跑越凶，盼着的那种轻省日子<span class="word-unit">一天</span>没来过。活照旧堆着，眼睛钉在屏幕上的钟点<span class="word-unit">一分</span>没少，<span class="tail">人反倒更累。</span></p>
-<p data-block="16">我不习惯只停在模糊的感觉里。于是拿出使用最密集的<span class="word-unit">一个月</span>，把 <span class="word-unit">31 天</span>里<span class="word-unit">四千多条</span>对话记录全部调出来，定好标准让模型辅助逐条归类，写了<span class="word-unit">一篇</span>研<span class="tail">究论文。</span></p>
-<p data-block="17">我就想看看，自己的时间和钱，到底流向<span class="tail">了哪里。</span></p>
-<p data-block="18">数字摊开那<span class="word-unit">一刻</span>，扎了<span class="tail">我一下：</span></p>
-<p data-block="19"><strong>当靠 AI 把东西做出来变得轻而易举，决定结果的就不再是技术，而是你想没想清楚究竟要做什么——以及，敢不敢对那些没必要做的事直接<span class="tail">说「不做」。</span></strong></p>
-<h2 data-block="20" data-in id="chapter-20" tabindex="-1"><span class="phrase">一、被拆掉的过滤器：</span><span class="phrase">提需求一寸没涨，</span><span class="phrase">翻倍的全是按确认</span></h2>
-<p data-block="21">用量一大，先疼<span class="tail">的是钱。</span></p>
-<p data-block="22">不同模型的价格差着好<span class="word-unit">几倍</span>。Claude Fable、GPT Astra 这类模型能力强，代<span class="tail">价也高。</span></p>
-<figure data-block="23" data-in class="picture portrait "><a href="../../assets/evidence/cost.png" class="zoomable" aria-label="查看原图：同一时段按公开 API 价格折算为 26,023.10 美元，非实际订阅支出。"><picture><source type="image/webp" media="(max-resolution: 1.5dppx), (max-width: 585px) and (max-resolution: 2dppx), (max-width: 430px)" srcset="../../assets/preview/cost-420.webp 420w, ../../assets/preview/cost-780.webp 780w, ../../assets/preview/cost-1080.webp 1080w" sizes="(max-width:740px) 90vw, 680px"><img src="../../assets/evidence/cost.png" srcset="../../assets/evidence/cost.png 1578w" sizes="(max-width:740px) 90vw, 680px" alt="同一时段按公开 API 价格折算为 26,023.10 美元，非实际订阅支出。" width="1578" height="1600" loading="lazy" decoding="async"></picture></a></figure>
-<p data-block="24">光过去这 <span class="word-unit">90 天</span>，按公开 API 计费折算就超过 <span class="word-unit">2.6 万美元</span>，<span class="tail">合人民币近 19 万元。</span></p>
-<p data-block="25">把前<span class="word-unit">七个月</span>加进来，这 <span class="word-unit">580 亿 token</span> 哪怕已经做了多模型分流，算下来还是接近 <span class="word-unit">27 万元</span>；要是全拿上面这类顶配模型跑，要烧掉 <span class="word-unit">41 万</span>到 <span class="tail">56 万元。</span></p>
-<p data-block="26">我实际走的是订阅制，没真掏这么多现金。但订阅额度，照样禁不住<span class="tail">这么烧。</span></p>
-<p data-block="27">为了拉高性价比，我想了<span class="word-unit">一个</span>聪明的办法：贵的模型来规划方案，便宜的模型负<span class="tail">责干活。</span></p>
-<p data-block="28"><span class="word-unit">11 月</span>初，我干脆给主对话立了个规矩——「派单闸」：<span class="word-unit">一轮</span>里贵模型亲自动手超过额度，程序直接拦下，强制派给便<span class="tail">宜模型。</span></p>
-<p data-block="29">程序比人老实。<span class="word-unit">11 月 8 日</span>一开闸，重活派单率应声翻了<span class="word-unit">三倍</span>，冲上 <span class="word-unit">30.6%</span>；<span class="word-unit">两周</span>后我嫌它拦得太密，顺手关掉，派单率当场跌<span class="tail">回原位。</span></p>
-<figure data-block="30" data-in class="picture  "><a href="../../assets/evidence/dispatch.png" class="zoomable" aria-label="查看原图：开闸后，派单率从约 9% 上升至 30.6%；关闸后回落。"><picture><source type="image/webp" media="(max-resolution: 1.5dppx), (max-width: 585px) and (max-resolution: 2dppx), (max-width: 430px)" srcset="../../assets/preview/dispatch-420.webp 420w, ../../assets/preview/dispatch-780.webp 780w, ../../assets/preview/dispatch-1080.webp 1080w" sizes="(max-width:740px) 90vw, 680px"><img src="../../assets/evidence/dispatch.png" srcset="../../assets/evidence/dispatch.png 1600w" sizes="(max-width:740px) 90vw, 680px" alt="开闸后，派单率从约 9% 上升至 30.6%；关闸后回落。" width="1600" height="1330" loading="lazy" decoding="async"></picture></a></figure>
-<p data-block="31">按理说，活派出去<span class="word-unit">三倍</span>，人该轻<span class="tail">松了吧？</span></p>
-<p data-block="32">把这 <span class="word-unit">31 天</span>里的 <span class="word-unit">3,407 条</span>有效本人消息逐条归类后，结果恰恰相反——不管闸开还是闸关，我发出的消息里始终有<span class="word-unit">六成</span>以上耗在杂活上：补背景、找文件、催进度、修系统、<span class="tail">拉偏航。</span></p>
-<p data-block="33">开闸<span class="word-unit">第二天</span>，<span class="word-unit">一个</span>改动派给后台，快<span class="word-unit">两个钟头</span>没音信。<span class="word-unit">23 点 45 分</span>，我敲了<span class="word-unit">一句</span>「怎么样了」；<span class="word-unit">两分半</span>都没忍住，<span class="word-unit">23 点 47 分</span>又敲<span class="word-unit">一句</span>「怎么样了」；撑到 <span class="word-unit">23 点 58 分</span>，毛焦火辣，直接砸过去<span class="word-unit">一句</span>：「你自己来改」。前脚刚上闸逼它往外派，后脚又亲手把活薅<span class="tail">了回来。</span></p>
-<p data-block="34">另一回，后台板板正正回报：改完了，检查全通过。我点开界面，还是旧版，对着窗口就炸了：「我刚刚不是叫你做了吗？为什么没有成功？为什么我发的消息还是这么挤成一坨，你到底在干嘛？」一查，候选版是过了复核，正式版压<span class="tail">根没装。</span></p>
-<figure data-block="35" data-in class="picture  "><a href="../../assets/evidence/messages.png" class="zoomable" aria-label="查看原图：三个观察阶段的消息构成，六类协调占比分别为 68.9%、65.4% 和 60.1%。"><picture><source type="image/webp" media="(max-resolution: 1.5dppx), (max-width: 585px) and (max-resolution: 2dppx), (max-width: 430px)" srcset="../../assets/preview/messages-420.webp 420w, ../../assets/preview/messages-780.webp 780w, ../../assets/preview/messages-1080.webp 1080w" sizes="(max-width:740px) 90vw, 680px"><img src="../../assets/evidence/messages.png" srcset="../../assets/evidence/messages.png 1600w" sizes="(max-width:740px) 90vw, 680px" alt="三个观察阶段的消息构成，六类协调占比分别为 68.9%、65.4% 和 60.1%。" width="1600" height="1365" loading="lazy" decoding="async"></picture></a></figure>
-<p data-block="36">活甩出去了，监工还得我自己当。动手的功夫省下来了，可把话讲清、盯交付、替它擦屁股，<span class="word-unit">一件</span>没少，照旧压在<span class="tail">人身上。</span></p>
-<p data-block="37">图里唯一看着像安慰的，是那条一路往上涨的绿线——干「正事」的比例，从 <span class="word-unit">28.8%</span> 升到了 <span class="tail">38.2%。</span></p>
-<p data-block="38">我起初也以为，至少正事越干越多了。直到我把「正事」拆成两半：<span class="word-unit">一半</span>是我自己动脑子提核心需求，<span class="word-unit">一半</span>是对 AI 递上来的方案拍板确认。一拆，就<span class="tail">露了底。</span></p>
-<p data-block="39"><span class="word-unit">一个月</span>下来，我主动提核心需求的比例死死钉在 <span class="word-unit">17.8%</span>，<span class="word-unit">一寸</span>都没涨；涨上来的全是在按确认——拍板裁决从 <span class="word-unit">10.6%</span> 一路翻到了 <span class="tail">19.9%。</span></p>
-<p data-block="40">同一时期，在我亲自开口的 <span class="word-unit">709 个</span>对话里，只说 <span class="word-unit">1 到 3 句</span>就走人的碎片对话，从前<span class="word-unit">一个月</span>的 <span class="word-unit">52.1%</span> 升到了 <span class="tail">59.9%。</span></p>
-<p data-block="41">数字不给人留面子。算力暴涨之后，我脑子里有价值的源头想法并没有自然变多。我没变成更会想事的人，倒成了个盖章的——<span class="word-unit">一天</span><span class="word-unit">几十个</span>窗口，扫一眼，批<span class="word-unit">一句</span>「同意，你来做」，<span class="tail">下一个。</span></p>
-<p data-block="42">为什么<span class="tail">会这样？</span></p>
-<p data-block="43">过去从「冒出<span class="word-unit">一个</span>念头」到「做出成品」，中间隔着高昂的执行摩擦——要懂代码、要熬时间、要<span class="tail">花大钱。</span></p>
-<p data-block="44">这道摩擦虽然痛苦，却是人类天然的垃圾过滤器。<span class="word-unit">十个</span>脑门一热的念头，<span class="word-unit">九个</span>过不了吃苦的头<span class="word-unit">一天</span>，自己就熄火了；只剩那<span class="word-unit">一个</span>想透的，才配熬<span class="tail">成东西。</span></p>
-<p data-block="45"><strong>AI 把这道过滤<span class="tail">器拆了。</span></strong></p>
-<p data-block="46">门槛一撤，烂念头再也不用吃苦了。你随口吐出<span class="word-unit">半个</span>生念头，AI 不拦你，也不问值不值得，低头就顺着话茬，替你铺成<span class="word-unit">一套</span>像模像样的工程。念头还是半生不熟，方案却一摞摞往眼前递——精力全拿去盖章和擦屁股了，真需要动脑子的源头想法，自然<span class="word-unit">一寸</span>也涨<span class="tail">不上去。</span></p>
-<p data-block="47">哪怕换上顶配的 Astra 亲自出手，照样如此——<span class="word-unit">11 月 17 日</span>晚，我只是让它调一下星枢的文档预览格式，它转头就给我造了一整套自动开软件、转格式、配权限的庞大工程，占满内存、狂烧额度，我当场就毛了：「过度工程化！！！！ 浪费我的钱和时间！！」「我只是要你调一下格式，你搞那么多复杂的东<span class="tail">西出来」。</span></p>
-<figure data-block="48" data-in class="picture  "><a href="../../assets/evidence/chat.jpg" class="zoomable" aria-label="查看原图：一次文档预览格式调整，演变成了改造整套流程的对话。"><img src="../../assets/evidence/chat.jpg" srcset="../../assets/preview/chat-420.jpg 420w, ../../assets/preview/chat-780.jpg 780w, ../../assets/evidence/chat.jpg 1080w" sizes="(max-width:740px) 90vw, 680px" alt="一次文档预览格式调整，演变成了改造整套流程的对话。" width="1080" height="910" loading="lazy" decoding="async"></a><figcaption>口<span class="tail">喷现场</span></figcaption></figure>
-<p data-block="49">算力是喇叭，不是嗓子，你喊什么它就放大什么。平时刷一圈 X，满屏都是晒工作流、晒 Vibe Coding 的光鲜演示，掀开壳子仔细看，其实十有八九都是落不了地的精装废品——包括我自己前<span class="word-unit">几个月</span>兴冲冲造出来的<span class="tail">那一批。</span></p>
-<h2 data-block="50" data-in id="chapter-50" tabindex="-1"><span class="phrase">二、草坪上的十八座墓碑，</span><span class="phrase">与比打游戏更隐蔽的麻药</span></h2>
-<p data-block="51">前面图里还有<span class="word-unit">一个</span>最刺眼的数字：闸前那<span class="word-unit">八天</span>，我有 <span class="word-unit">35.7%</span> 的消息都在维护自建系统，比提需求加拍板的总和<span class="tail">（28.8%）还高。</span></p>
-<p data-block="52">在我的个人统一驾驶舱里，专门有<span class="word-unit">一页</span><span class="tail">叫「墓地」。</span></p>
-<figure data-block="53" data-in class="picture  "><a href="../../assets/evidence/graveyard.png" class="zoomable" aria-label="查看原图：驾驶舱「墓地」的草坪，截图时已立起十七座墓碑。"><picture><source type="image/webp" media="(max-resolution: 1.5dppx), (max-width: 585px) and (max-resolution: 2dppx), (max-width: 430px)" srcset="../../assets/preview/graveyard-420.webp 420w, ../../assets/preview/graveyard-780.webp 780w" sizes="(max-width:740px) 90vw, 680px"><img src="../../assets/evidence/graveyard.png" srcset="../../assets/evidence/graveyard.png 1060w" sizes="(max-width:740px) 90vw, 680px" alt="驾驶舱「墓地」的草坪，截图时已立起十七座墓碑。" width="1060" height="652" loading="lazy" decoding="async"></picture></a></figure>
-<p data-block="54"><span class="word-unit">9 月</span>中旬我让 AI 画出这片暮色草坪时，一口气埋了 <span class="word-unit">16 个</span>，都是当初兴冲冲生下来、后来没养活<span class="tail">的功能。</span></p>
-<p data-block="55">第二版设计稿出来，我看着图说：「墓碑要再小<span class="word-unit">一点</span>。现在太大了，撑得太满了，以后的墓碑都没法放了。」草坪正中，特地留出一整条空地等<span class="tail">着下葬。</span></p>
-<p data-block="56">空地只留了<span class="word-unit">三天</span>，<span class="word-unit">第 17 座</span>碑就立了上去，叫「对话面板」——我花了两夜连改<span class="word-unit">十三轮</span>、在后台搭了<span class="word-unit">十七个</span>接口做出来的五模型合并聊天<span class="tail">工作台。</span></p>
-<p data-block="57">拆掉那天一盘点，面板里一共 <span class="word-unit">61 条</span>会话，用来交办正事的只有 <span class="word-unit">18 条</span>，剩下 <span class="word-unit">43 条</span>全是造它时各轮验收自己刷出来的测试记录。碑上刻着我当时的原话：「我也不用在这<span class="tail">里面做」。</span></p>
-<p data-block="58">它旁边还排着一<span class="tail">溜石碑：</span></p>
-<p data-block="59">曾经的总览头牌「作战包」，每天自动生成行动建议，我从头到尾没点开看过，碑文刻着「全是标准化垃圾建议」；<span class="word-unit">17 项</span>测试全过的「收口闸」，碑文是「不知道要决定什么」；我自己点名要的「本地 AI 模式按钮」，碑文只有<span class="word-unit">四个字</span>：「活<span class="tail">了三天」。</span></p>
-<p data-block="60">埋在这儿的，命最长的<span class="word-unit">一个</span>也只活了 <span class="word-unit">91 天</span>。到 <span class="word-unit">11 月</span>底，已经排到<span class="tail">第 18 座碑。</span></p>
-<p data-block="61">碑立了一排，人却没长记性。翻开 <span class="word-unit">11 月</span>的日记，白纸黑字记着我是怎么一边骂自己、一边接<span class="tail">着干的：</span></p>
-<p data-block="62"><span class="word-unit">11 月 7 日</span>起名「星枢」那天，我满怀雄心：「未来的 AI 以及这个系统，一定是<span class="word-unit">一个</span>持续进化<span class="tail">的系统」。</span></p>
-<p data-block="63"><span class="word-unit">九天</span>后的 <span class="word-unit">11 月 16 日</span>晚上，风向就变了：「我把我的星枢系统搞得太复杂了，它变成了<span class="word-unit">一个</span>很精美的仪器，导致我不断地在修，不断<span class="tail">地在修。」</span></p>
-<p data-block="64">到 <span class="word-unit">11 月 22 日</span>关闸当天，我在随记里写下最狼狈的实话：「我不断按照自己的审美去调整，调完之后一旦不满意又很崩溃，甚至多次向 AI 助手大喊大叫。」结尾痛下决心：「回归到现成的工具（比如 T3 Code），让 AI 专注于服务我的工作和生活。不用花那么多时间去构建自己的 app，够用<span class="tail">就好了。」</span></p>
-<p data-block="65">狠话<span class="tail">放完了。</span></p>
-<p data-block="66"><span class="word-unit">11 月 26 日</span>我还在发誓：「我不想再去构建一些壳子和皮肤了……是真正地融入到我的生活。」这句誓没活过一宿。<span class="word-unit">第二天</span>，我又在重做<span class="word-unit">一个</span>进度页，接连派了<span class="word-unit">两次</span>：「时间线是有的，你没抓取。请优化，你<span class="tail">直接做」。</span></p>
-<p data-block="67">直到 <span class="word-unit">12 月 6 日</span>晚上，我删掉自建的手机 App「灵枢」换回官方版，说「……这样有专业的人帮我们升级和更新，我又不用再<span class="tail">操心了」。</span></p>
-<figure data-block="68" data-in class="picture  "><a href="../../assets/evidence/lingshu.png" class="zoomable" aria-label="查看原图：手机端「灵枢」的四个界面并排展示，最右是语音卡片。"><picture><source type="image/webp" media="(max-resolution: 1.5dppx), (max-width: 585px) and (max-resolution: 2dppx), (max-width: 430px)" srcset="../../assets/preview/lingshu-420.webp 420w, ../../assets/preview/lingshu-780.webp 780w, ../../assets/preview/lingshu-1080.webp 1080w" sizes="(max-width:740px) 90vw, 680px"><img src="../../assets/evidence/lingshu.png" srcset="../../assets/evidence/lingshu.png 1600w" sizes="(max-width:740px) 90vw, 680px" alt="手机端「灵枢」的四个界面并排展示，最右是语音卡片。" width="1600" height="901" loading="lazy" decoding="async"></picture></a><figcaption>我之前折腾的手机端 App「灵枢」，做得像模像样，最后还<span class="tail">是删了。</span></figcaption></figure>
-<p data-block="69">可<span class="word-unit">第二天</span>晚上，电脑上的界面我还在接着调；临睡前让 AI 盘点时间去向，客户端记录里占大头的，还是系统、皮肤<span class="tail">与网络。</span></p>
-<p data-block="70">坟就在眼皮底下，手还是痒。回头想，除了创造本身的快乐——<span class="word-unit">11 月 22 日</span>我承认过「……构建 app 某种程度上确实是我的快乐，但快乐要讲求实用」——更深<span class="word-unit">一层</span>的原因，藏在我早期反驳 AI 的那套<span class="tail">说辞里。</span></p>
-<p data-block="71">早先 AI 提醒我工具过热时，我跟它犟过：我投入的这些时间，本来就是下班打 DOTA、晚上刷抖音的娱乐时间；现在拿来搞 Vibe Coding、搭系统，至少做出了东西，总比打游<span class="tail">戏强吧？</span></p>
-<p data-block="72">直到后来对着那片墓地复盘，我才回<span class="tail">过味来：</span></p>
-<p data-block="73">打完<span class="word-unit">两小时</span> DOTA、刷完<span class="word-unit">两小时</span>抖音，关掉屏幕那<span class="word-unit">一刻</span>你心里一清二楚——我刚才在玩，今天正事<span class="tail">还没干。</span></p>
-<p data-block="74">那点清醒的负罪感，<span class="word-unit">第二天</span>会推着你滚回<span class="tail">主战场。</span></p>
-<p data-block="75">可 Vibe Coding 不一样。现实<span class="word-unit">世界</span>里干<span class="word-unit">一件</span>值钱的正事，反馈慢得熬人；AI 却是秒级反馈，<span class="word-unit">一句</span>话屏幕就<span class="tail">亮起来。</span></p>
-<p data-block="76">它打着「学习」「构建未来」的体面旗号，把<span class="word-unit">一场</span>高强度的瞎忙，演得像在开疆拓土。游戏好歹还留你<span class="word-unit">一点</span>心虚，它却连这点心虚都顺手偷走了——车轮子正原地空转，你心里还踏实得很，以为自己跑出了好<span class="tail">几里地。</span></p>
-<p data-block="77">学费交了，我认。在折腾里我摸清了不同模型的边界，实打实长了本事——<span class="word-unit">11 月 16 日</span>早上我也说，这是「成长的必经之路。试过才知道什么是<span class="tail">必要的。」</span></p>
-<p data-block="78">要是手头有大把闲暇，眼下没什么火烧眉毛的硬仗，拿打游戏、刷短视频的时间去跟 AI 折腾，哪怕造出一排进墓地的玩具，也算低成本试<span class="tail">错，不亏。</span></p>
-<p data-block="79">要命的，是明明正扛着真金白银的责任、站在<span class="word-unit">几个</span>绕不过去的关口上，时间早就按天算贵了，却还在一问一答的爽感里刹不住手。拿这么金贵的时间去养一院子活不过<span class="word-unit">三天</span>的玩意儿，亏的哪是那点<span class="tail">订阅费。</span></p>
-<h2 data-block="80" data-in id="chapter-80" tabindex="-1"><span class="phrase">三、AI 从不拉平差距，</span><span class="phrase">它只放大你原本是谁</span></h2>
-<p data-block="81"><span class="word-unit">11 月 27 日</span>傍晚，我读到<span class="word-unit">一篇</span>谈组织与智能的文章，心里咯噔一下：「不同的人，通过 AI，得到的能力加成不一样啊……这才更符合<span class="tail">现实呀」。</span></p>
-<p data-block="82">不必拿别人比较，我自己同<span class="word-unit">一天</span>就能活出正<span class="tail">反两面。</span></p>
-<p data-block="83"><span class="word-unit">11 月 23 日</span>那天，在熟悉的金融本职上，面对复杂的测算与方案分歧，我一眼能指出哪个假设站不住、哪<span class="word-unit">几层</span>压力测试该按什么顺序叠，AI 顺着我的判断飞快跑出扎<span class="tail">实结果。</span></p>
-<p data-block="84">可到了当天晚上，我又花<span class="word-unit">三个</span>多小时一头扎进客户端的皮肤细节，从输入框高度、圆角、动效图标一路磨到分隔线两端渐隐，一晚连发了<span class="word-unit">四十多个</span>皮<span class="tail">肤版本。</span></p>
-<p data-block="85">同<span class="word-unit">一个</span>我，同<span class="word-unit">一套</span>顶级模型，怎么<span class="word-unit">半天</span>是快刀，<span class="word-unit">半天</span>是烂泥？因为在前<span class="word-unit">一件</span>事上，我喂给它的是多年在业务里磨出来的眼力和规矩；在后<span class="word-unit">一件</span>事上，我喂给它的只是一时兴起的审<span class="tail">美执念。</span></p>
-<p data-block="86">说白了，东西太容易做出来了，反倒最容易伤人，而且伤在明<span class="tail">暗两处。</span></p>
-<p data-block="87">明处看得见，造一屋子过不了关的<span class="word-unit">半成</span>品，还得倒贴时间和额度去伺候；暗处更麻烦——天天在近<span class="word-unit">六成</span>只说<span class="word-unit">三句</span>话的碎窗口里盖章，独自啃硬骨头的心气会慢慢锈死，连那块 <span class="word-unit">17.8%</span> 的真念头，怕是都要<span class="tail">守不住。</span></p>
-<p data-block="88">翻完这<span class="word-unit">一个月</span>的记录，我现在没定什么宏大的规矩，只逼着自己先做<span class="word-unit">一件</span>笨事：再冒出那种<span class="word-unit">三天</span>就该进墓地的念头，趁手还没动，<span class="tail">先按死。</span></p>
-<p data-block="89">跟机器磨合的功夫省不掉，可那块一度压过正事的修修补补，多半是自己招来的。先把自建壳子这个窟窿堵上，别让<span class="word-unit">几百个</span>碎窗口把<span class="word-unit">一整天</span>拆散，省下来的钱、额度和整块时间，留着去熬现实里那<span class="word-unit">几个</span>真值得做的事。往对话框里递的少点嘴边废话，多点想透了的问题，跑出来的东西，才好意思签上自己<span class="tail">的名字。</span></p>
-<h2 data-block="90" data-in id="chapter-90" tabindex="-1">四、飞到半山腰之后</h2>
-<p data-block="91"><span class="word-unit">11 月 8 日</span>凌晨，我和 AI 有过<span class="word-unit">一次</span>至今忘不掉<span class="tail">的对话。</span></p>
-<p data-block="92">我问它：倘若有<span class="word-unit">一个</span>无限强的 AI，能把一切执行做到极致，「那这时候人类的意义<span class="tail">是什么？」</span></p>
-<p data-block="93">AI 打了个比方：直升机早就能把人送上山顶，人还是会自己去爬，执行会因为主动选择回到<span class="tail">人手里。</span></p>
-<p data-block="94">我没接受，回了<span class="word-unit">两条</span>理由：一是绝大多数人坐不起直升机；二是坐得起却还步行的人，「是因为他想要的是沿途的风景，而不<span class="tail">是山顶」。</span></p>
-<p data-block="95">狠跑完这<span class="word-unit">一年</span>回头看，那<span class="word-unit">两条</span>理由全停在皮毛上。AI 把直升机的票价打到普通人坐得起，也把我拎上了半山腰。可站到半山腰上往下一看，我先打了<span class="tail">个寒颤——</span></p>
-<p data-block="96"><strong>过去咱们总恨「做不到」，现在才懂，「做不到」其实挺<span class="tail">慈悲的。</span></strong></p>
-<p data-block="97">不会写代码，没人手，没时间，缺本钱。只要动手的门还够窄，咱们每个人都能体面地护住心里那点念想：不是我脑子里空，只是门太高，我<span class="tail">进不去。</span></p>
-<p data-block="98">AI 一脚把门踹开了，也把这面挡箭牌撕了<span class="tail">个干净。</span></p>
-<p data-block="99">门开了，人反倒慌了。<span class="word-unit">10 月 9 日</span>嫌传话太慢，我说「我受够了传话」；<span class="word-unit">11 月 17 日</span>凌晨还想过，「只要 AI 读懂了我这一辈子……那么未来我想做的一切，他都能替我办到」，盼着「自己可以离场，意图仍然持<span class="tail">续生效」。</span></p>
-<p data-block="100">可真把活大批派出去之后，源头想法<span class="word-unit">一寸</span>没涨，草坪上倒先立起了一排石碑。那天夜里，我自己写下了下<span class="word-unit">一句</span>：「我现在放下读懂那<span class="word-unit">一刻</span>，一切就解锁的<span class="tail">执念了。」</span></p>
-<p data-block="101">脚不沾泥，脚底板就长不出茧；没了那层茧，哪怕把直升机开到脚边，你也分不清哪座山值得去、哪个方案<span class="tail">是草包。</span></p>
-<p data-block="102">难受的是，道理看清了，手还是缩不回来。现实里干<span class="word-unit">一件</span>值钱的正事，太慢，太冷清，撞得头破血流还可能颗粒无收；屏幕里多暖和啊——改不动现实，就改四十遍圆角；啃不下硬骨头，就给草坪再添<span class="word-unit">一座</span>碑。这哪是机器欺负人，这是人和机器凑<span class="word-unit">一块</span>儿，合谋哄自<span class="tail">己开心。</span></p>
-<p data-block="103">这<span class="word-unit">几年</span>，大家都在怕 AI 太强，有朝一日把咱们赶下牌桌。走到今天，我怕的早就不是<span class="tail">这个了。</span></p>
-<p data-block="104">AI 用不着赶你。它只要替你省掉所有动手的摩擦，再把打游戏还留着的那点心虚顺手刮干净，咱们自己就会高高兴兴交出脑子，把那股闷头死磕的劲泄光。最后留在椅子上的，只剩一根每天点「同意」的手指头——屏幕亮着，进度条跳着，账单上的 token <span class="word-unit">一天</span>天往上涨，你看起来比谁都忙，连自己退场了都察<span class="tail">觉不到。</span></p>
-<p data-block="105">明天一早，我还是会打开电脑，继续跑下<span class="word-unit">一个</span><span class="word-unit">百亿</span> token。明知它带着麻药，我也戒不掉那口飞起<span class="tail">来的甜。</span></p>
-<p data-block="106">直升机已经停在门口了，票也迟早人人都买得起。那天凌晨我问 AI 的问题，现在反倒像在问我自己，也问屏幕前每<span class="word-unit">一个</span>用 <span class="tail">AI 的人：</span></p>
-<p data-block="107">当「做不到」再也不能当借口，当动手的时间真被省了出来，咱们到底是腾出手去爬那座非去不可的山，还是借着这台最勤快的机器，日夜不停地演<span class="word-unit">一场</span>「我在赶路」的戏，好让自己永远不用抬头承认——其实并不知道<span class="tail">要去哪？</span></p>
-<hr data-block="108">
-<p data-block="109"><strong>数<span class="tail">据说明</span></strong></p>
-<p data-block="110">token 用量：<span class="word-unit">1 月 1 日</span>至 <span class="word-unit">7 月 31 日</span>约 <span class="word-unit">120.5 亿</span>（会话文件统计，折算公开 API 约 <span class="word-unit">10,934 美元</span>），<span class="word-unit">9 月 13 日</span>至 <span class="word-unit">12 月 11 日</span> <span class="word-unit">90 天</span>为 <span class="word-unit">460 亿</span>（双机全账号用量面板，<span class="word-unit">13,120 个</span>会话，折算公开 API 为 <span class="word-unit">26,023.10 美元</span>；Cursor 等未落本地 token 的历史仍未计入），中间 <span class="word-unit">43 天</span>无完整记录未计入，<span class="word-unit">两段</span>合计至少 <span class="word-unit">580.5 亿</span>，均为下限。API 人民币金额按汇率 <span class="word-unit">7.2</span> 估算（<span class="word-unit">两段</span>合计约 <span class="word-unit">26.6 万元</span>；若按面板中 Claude Fable <span class="word-unit">5.2</span> 与 GPT-6 Astra 实测均价折算全量约 <span class="word-unit">41 万</span>至 <span class="word-unit">56 万元</span>），实际走订阅套餐非实付。日志与派单：消息统计覆盖 <span class="word-unit">10 月 31 日</span>至 <span class="word-unit">11 月 30 日</span>（筛选隔离后编码 <span class="word-unit">3,417 条</span>，剔除 <span class="word-unit">10 条</span>疑似非本人后有效分母 <span class="word-unit">3,407 条</span>；核心需求<span class="word-unit">三段</span>占比 <span class="word-unit">18.2%</span>/<span class="word-unit">17.2%</span>/<span class="word-unit">18.3%</span>，拍板占比 <span class="word-unit">10.6%</span>/<span class="word-unit">16.3%</span>/<span class="word-unit">19.9%</span>；本人发言的 <span class="word-unit">709 个</span>不同对话中 <span class="word-unit">1–3 句</span>碎片对话占 <span class="word-unit">59.9%</span>，前<span class="word-unit">一个月</span> <span class="word-unit">20 天</span>基线为 <span class="word-unit">52.1%</span>；全部分类由模型完成，无人工复核；真拦<span class="word-unit">两周</span>同期在试用另一入口，<span class="word-unit">两项</span>影响未分离）。驾驶舱「墓地」数据取自本机墓地记录与实施日志（配图截自 <span class="word-unit">2026-09-19</span> <span class="word-unit">第 17 座</span>碑下葬时，有生卒记录中最长寿为「备忘录」<span class="word-unit">91 天</span>，至 <span class="word-unit">11-27</span> 共 <span class="word-unit">18 座</span>）。日记由 AI 按当天痕迹整理，文中引述均来自本人真实记录，部分时间已作脱敏处理；凡 AI 表述均已标明。以上仅为个人记录，不作普<span class="tail">遍外推。</span></p>
-<p data-block="111"><em>个人观点，与任职单<span class="tail">位无关。</span></em></p></div>
- </article>
- <nav class="next reader" aria-label="延续阅读" data-in><span class="kicker">接着读</span><a href="../../read/solar-first-power/index.html"><span><span class="phrase">光伏成为我国</span><span class="phrase">第一大电源</span><span class="phrase">意味着什么</span></span><svg aria-hidden="true" class="arrow " viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
- <a class="return" href="../../index.html#writing"><svg aria-hidden="true" class="arrow west" viewBox="0 0 22 18" fill="none"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg> 返回书房</a></nav></main><footer class="foot"><div class="wrap"><div class="foot-row">
-<a class="foot-site" href="../../index.html">kirkyang.cn</a>
-<a class="ink-link" href="mailto:kirk@kirkyang.cn">kirk@kirkyang.cn</a>
-<a href="#top" class="back-top" aria-label="回到顶部">回到顶部 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 34" fill="none" stroke-linejoin="round" stroke-linecap="round" class="ink-drawing ink-top" role="img" aria-labelledby="ink-title-top" aria-describedby="ink-desc-top" data-ink>
-<title id="ink-title-top">回到顶部 · 日出</title><desc id="ink-desc-top">两道山脊向上相接，小太阳刚越过山口。</desc>
-<circle cx="43.9" cy="9.1" r="4.9" fill="#E8B03A"/>
-<g stroke="#141413" stroke-width="1.65">
- <path pathLength="1" d="M3 26.4 q6.1-3.9 10-8 l4.6-4.2 4.1 3.9 5.2-6.8 3.6-4.8 4.3 5.6 2.4 1.9 5.5 6.8 3.6-2 2.1 1.2 3.4-2.7 4.6 4.4 4.9 3.2"/>
- <path pathLength="1" d="M14 27.2 q7.2-3.5 11.1-8.9 l4.9-4.5 -1.8 6.1 -3.2 3.2 m8.9-5.5 3.4 5.1 4.2 2.4"/>
-</g>
-</svg>
-</a></div>
-<p><span class="tail">此站只代表我个人，</span><span class="tail">与任何机构无关，</span><span class="tail">不涉及具体业务项目与客户。</span></p></div></footer>
-
-<dialog id="viewer" aria-label="原图查看"><div class="viewer-nav"><button type="button" class="zoom-size">原始大小</button><button type="button" class="zoom-close">关闭</button></div><div class="viewer-image"></div></dialog>
-</body></html>
+<p>咱们大多数人用 AI，说白了，就是为了省时间、出更好<span class="tail">的结果。</span></p>
+<p>看到这组数，多数人的第一反应可能是：繁重的活都交给机器了，那效率不得早就<span class="tail">起飞了？</span></p>
+<p>我原本也是这么<span class="tail">期待的。</span></p>
+<p>先说实话，AI 真是带我<span class="tail">起飞了。</span></p>
+<p>我在金融系统工作，不写代码，却靠 AI 搭起<span class="word-unit">一套</span>自己的多模型协同系统。<span class="word-unit">11 月 7 日</span>，我给它起<span class="tail">名「星枢」。</span></p>
+<figure class="picture  " data-local-illustration=""><a href="../../article-assets/xingshu-192928c.webp" target="_blank" rel="noopener" aria-label="查看原图：桌面端「星枢」的首页，中央是天仪，右侧是待回复的消息。"><img src="../../article-assets/xingshu-192928c.webp" alt="桌面端「星枢」的首页，中央是天仪，右侧是待回复的消息。" width="1600" height="957" decoding="async" loading="lazy"></a></figure>
+<p>我还给自己搭了个个人统一驾驶舱。接上 Google Fit 等健康数据后，它能按每天的血氧和睡眠提醒我；早上坐到工位前，当天的重点已经读完资料摆<span class="tail">在眼前。</span></p>
+<figure class="picture  " data-local-illustration=""><a href="../../article-assets/cockpit-35d9a6b.webp" target="_blank" rel="noopener" aria-label="查看原图：驾驶舱的状态台，将睡眠、步数和其他健康数据排在同一页。"><img src="../../article-assets/cockpit-35d9a6b.webp" alt="驾驶舱的状态台，将睡眠、步数和其他健康数据排在同一页。" width="1600" height="1109" decoding="async" loading="lazy"></a><figcaption>做得挺好看。这也是问<span class="tail">题所在。</span></figcaption></figure>
+<p>过去只有软件公司才做得到的事，如今落到了包括我在内的个人手里。没有这份实打实的正反馈，我不可能往里投入一整年的时<span class="tail">间和钱。</span></p>
+<p>可狠跑了<span class="word-unit">一年</span>，不对劲的地方藏<span class="tail">不住了。</span></p>
+<p>AI 越跑越凶，盼着的那种轻省日子<span class="word-unit">一天</span>没来过。活照旧堆着，眼睛钉在屏幕上的钟点<span class="word-unit">一分</span>没少，<span class="tail">人反倒更累。</span></p>
+<p>我不习惯只停在模糊的感觉里。于是拿出使用最密集的<span class="word-unit">一个月</span>，把 <span class="word-unit">31 天</span>里<span class="word-unit">四千多条</span>对话记录全部调出来，定好标准让模型辅助逐条归类，写了<span class="word-unit">一篇</span>研<span class="tail">究论文。</span></p>
+<p>我就想看看，自己的时间和钱，到底流向<span class="tail">了哪里。</span></p>
+<p>数字摊开那<span class="word-unit">一刻</span>，扎了<span class="tail">我一下：</span></p>
+<p><strong>当靠 AI 把东西做出来变得轻而易举，决定结果的就不再是技术，而是你想没想清楚究竟要做什么——以及，敢不敢对那些没必要做的事直接<span class="tail">说「不做」。</span></strong></p>
+<h2 id="chapter-20" tabindex="-1"><span class="phrase">一、被拆掉的过滤器：</span><span class="phrase">提需求一寸没涨，</span><span class="phrase">翻倍的全是按确认</span></h2>
+<p>用量一大，先疼<span class="tail">的是钱。</span></p>
+<p>不同模型的价格差着好<span class="word-unit">几倍</span>。Claude Fable、GPT Astra 这类模型能力强，代<span class="tail">价也高。</span></p>
+<figure class="picture portrait " data-local-illustration=""><a href="../../article-assets/cost-41f3aee.webp" target="_blank" rel="noopener" aria-label="查看原图：同一时段按公开 API 价格折算为 26,023.10 美元，非实际订阅支出。"><img src="../../article-assets/cost-41f3aee.webp" alt="同一时段按公开 API 价格折算为 26,023.10 美元，非实际订阅支出。" width="1578" height="1600" decoding="async" loading="lazy"></a></figure>
+<p>光过去这 <span class="word-unit">90 天</span>，按公开 API 计费折算就超过 <span class="word-unit">2.6 万美元</span>，<span class="tail">合人民币近 19 万元。</span></p>
+<p>把前<span class="word-unit">七个月</span>加进来，这 <span class="word-unit">580 亿 token</span> 哪怕已经做了多模型分流，算下来还是接近 <span class="word-unit">27 万元</span>；要是全拿上面这类顶配模型跑，要烧掉 <span class="word-unit">41 万</span>到 <span class="tail">56 万元。</span></p>
+<p>我实际走的是订阅制，没真掏这么多现金。但订阅额度，照样禁不住<span class="tail">这么烧。</span></p>
+<p>为了拉高性价比，我想了<span class="word-unit">一个</span>聪明的办法：贵的模型来规划方案，便宜的模型负<span class="tail">责干活。</span></p>
+<p><span class="word-unit">11 月</span>初，我干脆给主对话立了个规矩——「派单闸」：<span class="word-unit">一轮</span>里贵模型亲自动手超过额度，程序直接拦下，强制派给便<span class="tail">宜模型。</span></p>
+<p>程序比人老实。<span class="word-unit">11 月 8 日</span>一开闸，重活派单率应声翻了<span class="word-unit">三倍</span>，冲上 <span class="word-unit">30.6%</span>；<span class="word-unit">两周</span>后我嫌它拦得太密，顺手关掉，派单率当场跌<span class="tail">回原位。</span></p>
+<figure class="picture  " data-local-illustration=""><a href="../../article-assets/dispatch-a68b72a.webp" target="_blank" rel="noopener" aria-label="查看原图：开闸后，派单率从约 9% 上升至 30.6%；关闸后回落。"><img src="../../article-assets/dispatch-a68b72a.webp" alt="开闸后，派单率从约 9% 上升至 30.6%；关闸后回落。" width="1600" height="1330" decoding="async" loading="lazy"></a></figure>
+<p>按理说，活派出去<span class="word-unit">三倍</span>，人该轻<span class="tail">松了吧？</span></p>
+<p>把这 <span class="word-unit">31 天</span>里的 <span class="word-unit">3,407 条</span>有效本人消息逐条归类后，结果恰恰相反——不管闸开还是闸关，我发出的消息里始终有<span class="word-unit">六成</span>以上耗在杂活上：补背景、找文件、催进度、修系统、<span class="tail">拉偏航。</span></p>
+<p>开闸<span class="word-unit">第二天</span>，<span class="word-unit">一个</span>改动派给后台，快<span class="word-unit">两个钟头</span>没音信。<span class="word-unit">23 点 45 分</span>，我敲了<span class="word-unit">一句</span>「怎么样了」；<span class="word-unit">两分半</span>都没忍住，<span class="word-unit">23 点 47 分</span>又敲<span class="word-unit">一句</span>「怎么样了」；撑到 <span class="word-unit">23 点 58 分</span>，毛焦火辣，直接砸过去<span class="word-unit">一句</span>：「你自己来改」。前脚刚上闸逼它往外派，后脚又亲手把活薅<span class="tail">了回来。</span></p>
+<p>另一回，后台板板正正回报：改完了，检查全通过。我点开界面，还是旧版，对着窗口就炸了：「我刚刚不是叫你做了吗？为什么没有成功？为什么我发的消息还是这么挤成一坨，你到底在干嘛？」一查，候选版是过了复核，正式版压<span class="tail">根没装。</span></p>
+<figure class="picture  " data-local-illustration=""><a href="../../article-assets/messages-e4626fa.webp" target="_blank" rel="noopener" aria-label="查看原图：三个观察阶段的消息构成，六类协调占比分别为 68.9%、65.4% 和 60.1%。"><img src="../../article-assets/messages-e4626fa.webp" alt="三个观察阶段的消息构成，六类协调占比分别为 68.9%、65.4% 和 60.1%。" width="1600" height="1365" decoding="async" loading="lazy"></a></figure>
+<p>活甩出去了，监工还得我自己当。动手的功夫省下来了，可把话讲清、盯交付、替它擦屁股，<span class="word-unit">一件</span>没少，照旧压在<span class="tail">人身上。</span></p>
+<p>图里唯一看着像安慰的，是那条一路往上涨的绿线——干「正事」的比例，从 <span class="word-unit">28.8%</span> 升到了 <span class="tail">38.2%。</span></p>
+<p>我起初也以为，至少正事越干越多了。直到我把「正事」拆成两半：<span class="word-unit">一半</span>是我自己动脑子提核心需求，<span class="word-unit">一半</span>是对 AI 递上来的方案拍板确认。一拆，就<span class="tail">露了底。</span></p>
+<p><span class="word-unit">一个月</span>下来，我主动提核心需求的比例死死钉在 <span class="word-unit">17.8%</span>，<span class="word-unit">一寸</span>都没涨；涨上来的全是在按确认——拍板裁决从 <span class="word-unit">10.6%</span> 一路翻到了 <span class="tail">19.9%。</span></p>
+<p>同一时期，在我亲自开口的 <span class="word-unit">709 个</span>对话里，只说 <span class="word-unit">1 到 3 句</span>就走人的碎片对话，从前<span class="word-unit">一个月</span>的 <span class="word-unit">52.1%</span> 升到了 <span class="tail">59.9%。</span></p>
+<p>数字不给人留面子。算力暴涨之后，我脑子里有价值的源头想法并没有自然变多。我没变成更会想事的人，倒成了个盖章的——<span class="word-unit">一天</span><span class="word-unit">几十个</span>窗口，扫一眼，批<span class="word-unit">一句</span>「同意，你来做」，<span class="tail">下一个。</span></p>
+<p>为什么<span class="tail">会这样？</span></p>
+<p>过去从「冒出<span class="word-unit">一个</span>念头」到「做出成品」，中间隔着高昂的执行摩擦——要懂代码、要熬时间、要<span class="tail">花大钱。</span></p>
+<p>这道摩擦虽然痛苦，却是人类天然的垃圾过滤器。<span class="word-unit">十个</span>脑门一热的念头，<span class="word-unit">九个</span>过不了吃苦的头<span class="word-unit">一天</span>，自己就熄火了；只剩那<span class="word-unit">一个</span>想透的，才配熬<span class="tail">成东西。</span></p>
+<p><strong>AI 把这道过滤<span class="tail">器拆了。</span></strong></p>
+<p>门槛一撤，烂念头再也不用吃苦了。你随口吐出<span class="word-unit">半个</span>生念头，AI 不拦你，也不问值不值得，低头就顺着话茬，替你铺成<span class="word-unit">一套</span>像模像样的工程。念头还是半生不熟，方案却一摞摞往眼前递——精力全拿去盖章和擦屁股了，真需要动脑子的源头想法，自然<span class="word-unit">一寸</span>也涨<span class="tail">不上去。</span></p>
+<p>哪怕换上顶配的 Astra 亲自出手，照样如此——<span class="word-unit">11 月 17 日</span>晚，我只是让它调一下星枢的文档预览格式，它转头就给我造了一整套自动开软件、转格式、配权限的庞大工程，占满内存、狂烧额度，我当场就毛了：「过度工程化！！！！ 浪费我的钱和时间！！」「我只是要你调一下格式，你搞那么多复杂的东<span class="tail">西出来」。</span></p>
+<figure class="picture  " data-local-illustration=""><a href="../../article-assets/chat-da6f49a.webp" target="_blank" rel="noopener" aria-label="查看原图：一次文档预览格式调整，演变成了改造整套流程的对话。"><img src="../../article-assets/chat-da6f49a.webp" alt="一次文档预览格式调整，演变成了改造整套流程的对话。" width="1080" height="910" decoding="async" loading="lazy"></a><figcaption>口<span class="tail">喷现场</span></figcaption></figure>
+<p>算力是喇叭，不是嗓子，你喊什么它就放大什么。平时刷一圈 X，满屏都是晒工作流、晒 Vibe Coding 的光鲜演示，掀开壳子仔细看，其实十有八九都是落不了地的精装废品——包括我自己前<span class="word-unit">几个月</span>兴冲冲造出来的<span class="tail">那一批。</span></p>
+<h2 id="chapter-50" tabindex="-1"><span class="phrase">二、草坪上的十八座墓碑，</span><span class="phrase">与比打游戏更隐蔽的麻药</span></h2>
+<p>前面图里还有<span class="word-unit">一个</span>最刺眼的数字：闸前那<span class="word-unit">八天</span>，我有 <span class="word-unit">35.7%</span> 的消息都在维护自建系统，比提需求加拍板的总和<span class="tail">（28.8%）还高。</span></p>
+<p>在我的个人统一驾驶舱里，专门有<span class="word-unit">一页</span><span class="tail">叫「墓地」。</span></p>
+<figure class="picture  " data-local-illustration=""><a href="../../article-assets/graveyard-1decce8.webp" target="_blank" rel="noopener" aria-label="查看原图：驾驶舱「墓地」的草坪，截图时已立起十七座墓碑。"><img src="../../article-assets/graveyard-1decce8.webp" alt="驾驶舱「墓地」的草坪，截图时已立起十七座墓碑。" width="1060" height="652" decoding="async" loading="lazy"></a></figure>
+<p><span class="word-unit">9 月</span>中旬我让 AI 画出这片暮色草坪时，一口气埋了 <span class="word-unit">16 个</span>，都是当初兴冲冲生下来、后来没养活<span class="tail">的功能。</span></p>
+<p>第二版设计稿出来，我看着图说：「墓碑要再小<span class="word-unit">一点</span>。现在太大了，撑得太满了，以后的墓碑都没法放了。」草坪正中，特地留出一整条空地等<span class="tail">着下葬。</span></p>
+<p>空地只留了<span class="word-unit">三天</span>，<span class="word-unit">第 17 座</span>碑就立了上去，叫「对话面板」——我花了两夜连改<span class="word-unit">十三轮</span>、在后台搭了<span class="word-unit">十七个</span>接口做出来的五模型合并聊天<span class="tail">工作台。</span></p>
+<p>拆掉那天一盘点，面板里一共 <span class="word-unit">61 条</span>会话，用来交办正事的只有 <span class="word-unit">18 条</span>，剩下 <span class="word-unit">43 条</span>全是造它时各轮验收自己刷出来的测试记录。碑上刻着我当时的原话：「我也不用在这<span class="tail">里面做」。</span></p>
+<p>它旁边还排着一<span class="tail">溜石碑：</span></p>
+<p>曾经的总览头牌「作战包」，每天自动生成行动建议，我从头到尾没点开看过，碑文刻着「全是标准化垃圾建议」；<span class="word-unit">17 项</span>测试全过的「收口闸」，碑文是「不知道要决定什么」；我自己点名要的「本地 AI 模式按钮」，碑文只有<span class="word-unit">四个字</span>：「活<span class="tail">了三天」。</span></p>
+<p>埋在这儿的，命最长的<span class="word-unit">一个</span>也只活了 <span class="word-unit">91 天</span>。到 <span class="word-unit">11 月</span>底，已经排到<span class="tail">第 18 座碑。</span></p>
+<p>碑立了一排，人却没长记性。翻开 <span class="word-unit">11 月</span>的日记，白纸黑字记着我是怎么一边骂自己、一边接<span class="tail">着干的：</span></p>
+<p><span class="word-unit">11 月 7 日</span>起名「星枢」那天，我满怀雄心：「未来的 AI 以及这个系统，一定是<span class="word-unit">一个</span>持续进化<span class="tail">的系统」。</span></p>
+<p><span class="word-unit">九天</span>后的 <span class="word-unit">11 月 16 日</span>晚上，风向就变了：「我把我的星枢系统搞得太复杂了，它变成了<span class="word-unit">一个</span>很精美的仪器，导致我不断地在修，不断<span class="tail">地在修。」</span></p>
+<p>到 <span class="word-unit">11 月 22 日</span>关闸当天，我在随记里写下最狼狈的实话：「我不断按照自己的审美去调整，调完之后一旦不满意又很崩溃，甚至多次向 AI 助手大喊大叫。」结尾痛下决心：「回归到现成的工具（比如 T3 Code），让 AI 专注于服务我的工作和生活。不用花那么多时间去构建自己的 app，够用<span class="tail">就好了。」</span></p>
+<p>狠话<span class="tail">放完了。</span></p>
+<p><span class="word-unit">11 月 26 日</span>我还在发誓：「我不想再去构建一些壳子和皮肤了……是真正地融入到我的生活。」这句誓没活过一宿。<span class="word-unit">第二天</span>，我又在重做<span class="word-unit">一个</span>进度页，接连派了<span class="word-unit">两次</span>：「时间线是有的，你没抓取。请优化，你<span class="tail">直接做」。</span></p>
+<p>直到 <span class="word-unit">12 月 6 日</span>晚上，我删掉自建的手机 App「灵枢」换回官方版，说「……这样有专业的人帮我们升级和更新，我又不用再<span class="tail">操心了」。</span></p>
+<figure class="picture  " data-local-illustration=""><a href="../../article-assets/lingshu-814f149.webp" target="_blank" rel="noopener" aria-label="查看原图：手机端「灵枢」的四个界面并排展示，最右是语音卡片。"><img src="../../article-assets/lingshu-814f149.webp" alt="手机端「灵枢」的四个界面并排展示，最右是语音卡片。" width="1600" height="901" decoding="async" loading="lazy"></a><figcaption>我之前折腾的手机端 App「灵枢」，做得像模像样，最后还<span class="tail">是删了。</span></figcaption></figure>
+<p>可<span class="word-unit">第二天</span>晚上，电脑上的界面我还在接着调；临睡前让 AI 盘点时间去向，客户端记录里占大头的，还是系统、皮肤<span class="tail">与网络。</span></p>
+<p>坟就在眼皮底下，手还是痒。回头想，除了创造本身的快乐——<span class="word-unit">11 月 22 日</span>我承认过「……构建 app 某种程度上确实是我的快乐，但快乐要讲求实用」——更深<span class="word-unit">一层</span>的原因，藏在我早期反驳 AI 的那套<span class="tail">说辞里。</span></p>
+<p>早先 AI 提醒我工具过热时，我跟它犟过：我投入的这些时间，本来就是下班打 DOTA、晚上刷抖音的娱乐时间；现在拿来搞 Vibe Coding、搭系统，至少做出了东西，总比打游<span class="tail">戏强吧？</span></p>
+<p>直到后来对着那片墓地复盘，我才回<span class="tail">过味来：</span></p>
+<p>打完<span class="word-unit">两小时</span> DOTA、刷完<span class="word-unit">两小时</span>抖音，关掉屏幕那<span class="word-unit">一刻</span>你心里一清二楚——我刚才在玩，今天正事<span class="tail">还没干。</span></p>
+<p>那点清醒的负罪感，<span class="word-unit">第二天</span>会推着你滚回<span class="tail">主战场。</span></p>
+<p>可 Vibe Coding 不一样。现实<span class="word-unit">世界</span>里干<span class="word-unit">一件</span>值钱的正事，反馈慢得熬人；AI 却是秒级反馈，<span class="word-unit">一句</span>话屏幕就<span class="tail">亮起来。</span></p>
+<p>它打着「学习」「构建未来」的体面旗号，把<span class="word-unit">一场</span>高强度的瞎忙，演得像在开疆拓土。游戏好歹还留你<span class="word-unit">一点</span>心虚，它却连这点心虚都顺手偷走了——车轮子正原地空转，你心里还踏实得很，以为自己跑出了好<span class="tail">几里地。</span></p>
+<p>学费交了，我认。在折腾里我摸清了不同模型的边界，实打实长了本事——<span class="word-unit">11 月 16 日</span>早上我也说，这是「成长的必经之路。试过才知道什么是<span class="tail">必要的。」</span></p>
+<p>要是手头有大把闲暇，眼下没什么火烧眉毛的硬仗，拿打游戏、刷短视频的时间去跟 AI 折腾，哪怕造出一排进墓地的玩具，也算低成本试<span class="tail">错，不亏。</span></p>
+<p>要命的，是明明正扛着真金白银的责任、站在<span class="word-unit">几个</span>绕不过去的关口上，时间早就按天算贵了，却还在一问一答的爽感里刹不住手。拿这么金贵的时间去养一院子活不过<span class="word-unit">三天</span>的玩意儿，亏的哪是那点<span class="tail">订阅费。</span></p>
+<h2 id="chapter-80" tabindex="-1"><span class="phrase">三、AI 从不拉平差距，</span><span class="phrase">它只放大你原本是谁</span></h2>
+<p><span class="word-unit">11 月 27 日</span>傍晚，我读到<span class="word-unit">一篇</span>谈组织与智能的文章，心里咯噔一下：「不同的人，通过 AI，得到的能力加成不一样啊……这才更符合<span class="tail">现实呀」。</span></p>
+<p>不必拿别人比较，我自己同<span class="word-unit">一天</span>就能活出正<span class="tail">反两面。</span></p>
+<p><span class="word-unit">11 月 23 日</span>那天，在熟悉的金融本职上，面对复杂的测算与方案分歧，我一眼能指出哪个假设站不住、哪<span class="word-unit">几层</span>压力测试该按什么顺序叠，AI 顺着我的判断飞快跑出扎<span class="tail">实结果。</span></p>
+<p>可到了当天晚上，我又花<span class="word-unit">三个</span>多小时一头扎进客户端的皮肤细节，从输入框高度、圆角、动效图标一路磨到分隔线两端渐隐，一晚连发了<span class="word-unit">四十多个</span>皮<span class="tail">肤版本。</span></p>
+<p>同<span class="word-unit">一个</span>我，同<span class="word-unit">一套</span>顶级模型，怎么<span class="word-unit">半天</span>是快刀，<span class="word-unit">半天</span>是烂泥？因为在前<span class="word-unit">一件</span>事上，我喂给它的是多年在业务里磨出来的眼力和规矩；在后<span class="word-unit">一件</span>事上，我喂给它的只是一时兴起的审<span class="tail">美执念。</span></p>
+<p>说白了，东西太容易做出来了，反倒最容易伤人，而且伤在明<span class="tail">暗两处。</span></p>
+<p>明处看得见，造一屋子过不了关的<span class="word-unit">半成</span>品，还得倒贴时间和额度去伺候；暗处更麻烦——天天在近<span class="word-unit">六成</span>只说<span class="word-unit">三句</span>话的碎窗口里盖章，独自啃硬骨头的心气会慢慢锈死，连那块 <span class="word-unit">17.8%</span> 的真念头，怕是都要<span class="tail">守不住。</span></p>
+<p>翻完这<span class="word-unit">一个月</span>的记录，我现在没定什么宏大的规矩，只逼着自己先做<span class="word-unit">一件</span>笨事：再冒出那种<span class="word-unit">三天</span>就该进墓地的念头，趁手还没动，<span class="tail">先按死。</span></p>
+<p>跟机器磨合的功夫省不掉，可那块一度压过正事的修修补补，多半是自己招来的。先把自建壳子这个窟窿堵上，别让<span class="word-unit">几百个</span>碎窗口把<span class="word-unit">一整天</span>拆散，省下来的钱、额度和整块时间，留着去熬现实里那<span class="word-unit">几个</span>真值得做的事。往对话框里递的少点嘴边废话，多点想透了的问题，跑出来的东西，才好意思签上自己<span class="tail">的名字。</span></p>
+<h2 id="chapter-90" tabindex="-1">四、飞到半山腰之后</h2>
+<p><span class="word-unit">11 月 8 日</span>凌晨，我和 AI 有过<span class="word-unit">一次</span>至今忘不掉<span class="tail">的对话。</span></p>
+<p>我问它：倘若有<span class="word-unit">一个</span>无限强的 AI，能把一切执行做到极致，「那这时候人类的意义<span class="tail">是什么？」</span></p>
+<p>AI 打了个比方：直升机早就能把人送上山顶，人还是会自己去爬，执行会因为主动选择回到<span class="tail">人手里。</span></p>
+<p>我没接受，回了<span class="word-unit">两条</span>理由：一是绝大多数人坐不起直升机；二是坐得起却还步行的人，「是因为他想要的是沿途的风景，而不<span class="tail">是山顶」。</span></p>
+<p>狠跑完这<span class="word-unit">一年</span>回头看，那<span class="word-unit">两条</span>理由全停在皮毛上。AI 把直升机的票价打到普通人坐得起，也把我拎上了半山腰。可站到半山腰上往下一看，我先打了<span class="tail">个寒颤——</span></p>
+<p><strong>过去咱们总恨「做不到」，现在才懂，「做不到」其实挺<span class="tail">慈悲的。</span></strong></p>
+<p>不会写代码，没人手，没时间，缺本钱。只要动手的门还够窄，咱们每个人都能体面地护住心里那点念想：不是我脑子里空，只是门太高，我<span class="tail">进不去。</span></p>
+<p>AI 一脚把门踹开了，也把这面挡箭牌撕了<span class="tail">个干净。</span></p>
+<p>门开了，人反倒慌了。<span class="word-unit">10 月 9 日</span>嫌传话太慢，我说「我受够了传话」；<span class="word-unit">11 月 17 日</span>凌晨还想过，「只要 AI 读懂了我这一辈子……那么未来我想做的一切，他都能替我办到」，盼着「自己可以离场，意图仍然持<span class="tail">续生效」。</span></p>
+<p>可真把活大批派出去之后，源头想法<span class="word-unit">一寸</span>没涨，草坪上倒先立起了一排石碑。那天夜里，我自己写下了下<span class="word-unit">一句</span>：「我现在放下读懂那<span class="word-unit">一刻</span>，一切就解锁的<span class="tail">执念了。」</span></p>
+<p>脚不沾泥，脚底板就长不出茧；没了那层茧，哪怕把直升机开到脚边，你也分不清哪座山值得去、哪个方案<span class="tail">是草包。</span></p>
+<p>难受的是，道理看清了，手还是缩不回来。现实里干<span class="word-unit">一件</span>值钱的正事，太慢，太冷清，撞得头破血流还可能颗粒无收；屏幕里多暖和啊——改不动现实，就改四十遍圆角；啃不下硬骨头，就给草坪再添<span class="word-unit">一座</span>碑。这哪是机器欺负人，这是人和机器凑<span class="word-unit">一块</span>儿，合谋哄自<span class="tail">己开心。</span></p>
+<p>这<span class="word-unit">几年</span>，大家都在怕 AI 太强，有朝一日把咱们赶下牌桌。走到今天，我怕的早就不是<span class="tail">这个了。</span></p>
+<p>AI 用不着赶你。它只要替你省掉所有动手的摩擦，再把打游戏还留着的那点心虚顺手刮干净，咱们自己就会高高兴兴交出脑子，把那股闷头死磕的劲泄光。最后留在椅子上的，只剩一根每天点「同意」的手指头——屏幕亮着，进度条跳着，账单上的 token <span class="word-unit">一天</span>天往上涨，你看起来比谁都忙，连自己退场了都察<span class="tail">觉不到。</span></p>
+<p>明天一早，我还是会打开电脑，继续跑下<span class="word-unit">一个</span><span class="word-unit">百亿</span> token。明知它带着麻药，我也戒不掉那口飞起<span class="tail">来的甜。</span></p>
+<p>直升机已经停在门口了，票也迟早人人都买得起。那天凌晨我问 AI 的问题，现在反倒像在问我自己，也问屏幕前每<span class="word-unit">一个</span>用 <span class="tail">AI 的人：</span></p>
+<p>当「做不到」再也不能当借口，当动手的时间真被省了出来，咱们到底是腾出手去爬那座非去不可的山，还是借着这台最勤快的机器，日夜不停地演<span class="word-unit">一场</span>「我在赶路」的戏，好让自己永远不用抬头承认——其实并不知道<span class="tail">要去哪？</span></p>
+<hr>
+<p><strong>数<span class="tail">据说明</span></strong></p>
+<p>token 用量：<span class="word-unit">1 月 1 日</span>至 <span class="word-unit">7 月 31 日</span>约 <span class="word-unit">120.5 亿</span>（会话文件统计，折算公开 API 约 <span class="word-unit">10,934 美元</span>），<span class="word-unit">9 月 13 日</span>至 <span class="word-unit">12 月 11 日</span> <span class="word-unit">90 天</span>为 <span class="word-unit">460 亿</span>（双机全账号用量面板，<span class="word-unit">13,120 个</span>会话，折算公开 API 为 <span class="word-unit">26,023.10 美元</span>；Cursor 等未落本地 token 的历史仍未计入），中间 <span class="word-unit">43 天</span>无完整记录未计入，<span class="word-unit">两段</span>合计至少 <span class="word-unit">580.5 亿</span>，均为下限。API 人民币金额按汇率 <span class="word-unit">7.2</span> 估算（<span class="word-unit">两段</span>合计约 <span class="word-unit">26.6 万元</span>；若按面板中 Claude Fable <span class="word-unit">5.2</span> 与 GPT-6 Astra 实测均价折算全量约 <span class="word-unit">41 万</span>至 <span class="word-unit">56 万元</span>），实际走订阅套餐非实付。日志与派单：消息统计覆盖 <span class="word-unit">10 月 31 日</span>至 <span class="word-unit">11 月 30 日</span>（筛选隔离后编码 <span class="word-unit">3,417 条</span>，剔除 <span class="word-unit">10 条</span>疑似非本人后有效分母 <span class="word-unit">3,407 条</span>；核心需求<span class="word-unit">三段</span>占比 <span class="word-unit">18.2%</span>/<span class="word-unit">17.2%</span>/<span class="word-unit">18.3%</span>，拍板占比 <span class="word-unit">10.6%</span>/<span class="word-unit">16.3%</span>/<span class="word-unit">19.9%</span>；本人发言的 <span class="word-unit">709 个</span>不同对话中 <span class="word-unit">1–3 句</span>碎片对话占 <span class="word-unit">59.9%</span>，前<span class="word-unit">一个月</span> <span class="word-unit">20 天</span>基线为 <span class="word-unit">52.1%</span>；全部分类由模型完成，无人工复核；真拦<span class="word-unit">两周</span>同期在试用另一入口，<span class="word-unit">两项</span>影响未分离）。驾驶舱「墓地」数据取自本机墓地记录与实施日志（配图截自 <span class="word-unit">2026-09-19</span> <span class="word-unit">第 17 座</span>碑下葬时，有生卒记录中最长寿为「备忘录」<span class="word-unit">91 天</span>，至 <span class="word-unit">11-27</span> 共 <span class="word-unit">18 座</span>）。日记由 AI 按当天痕迹整理，文中引述均来自本人真实记录，部分时间已作脱敏处理；凡 AI 表述均已标明。以上仅为个人记录，不作普<span class="tail">遍外推。</span></p>
+<p><em>个人观点，与任职单<span class="tail">位无关。</span></em></p></div>
+</article>
+</main>
+<footer class="reader-foot">
+<a class="back" data-return-world href="../../reading.html#after-58b-tokens"><span aria-hidden="true">←</span><span data-return-caption>文章与读书</span></a>
+<a class="next-article" href="../solar-first-power/index.html"><span>下一篇</span>光伏成为我国第一大电源意味着什么</a>
+<div class="reader-public-footer"><nav class="reader-original-footer" aria-label="站点页尾"><a class="foot-site" href="../../index.html">kirkyang.cn</a><span aria-hidden="true"> · </span><a class="ink-link" href="mailto:kirk@kirkyang.cn">kirk@kirkyang.cn</a><span aria-hidden="true"> · </span><a class="back-top" href="#top">回到顶部</a></nav><p>此站只代表我个人，与任何机构无关，不涉及具体业务项目与客户。</p></div>
+</footer>
+</body>
+</html>

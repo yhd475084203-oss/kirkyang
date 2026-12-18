@@ -1,0 +1,132 @@
+.journal-reading .reader{width:min(1280px,calc(100% - 2 * var(--gutter)));display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);align-items:stretch;gap:0;position:relative;margin-block:0 30px;isolation:isolate;border:1px solid #ab9476;border-radius:1.75% .9% 1.4% .5% / 1% 1% 2% 2%;box-shadow:0 2px #dbc8a7,0 5px #b9a183,0 8px #e4d0ae,0 21px 39px -12px #6650397f;--journal-h:clamp(390px,59vh,725px);--journal-paper:#f5ecd8;background:#e9d9bd}
+.journal-reading .reader::after{content:"";pointer-events:none;position:absolute;inset:0 48.6% 0 45.6%;z-index:3;background:linear-gradient(90deg,transparent,#4a342827 34%,#3627194a 48%,#f9f0d629 63%,transparent 100%)}
+.journal-reading .reader .front,.journal-reading .reader .journal-panel{min-width:0;position:relative;margin:0;padding:clamp(24px,3vw,48px);background:#f4ead4}
+.journal-reading .reader .front{min-height:100%;display:flex;flex-direction:column;align-items:flex-start;border:0;background:linear-gradient(90deg,#eeDFC3,transparent 9%,#f4ebd4 74%,#dfcfb0);text-align:left}
+.journal-reading .reader .front::after{display:none}
+.journal-reading .reader .front .small-line{width:100%;font-size:.68rem}
+.journal-reading .reader .front h1{display:block;font-size:clamp(27px,3.15vw,53px);line-height:1.22;letter-spacing:.028em;margin:clamp(13px,2.4vw,32px) 0 14px;color:#462f26}
+.journal-reading .reader .front h1>span{font-size:.66em;display:block;line-height:1.34;letter-spacing:.018em;margin-top:10px}
+.journal-reading .reader .front .dateline{font-size:12px;letter-spacing:.08em}
+.journal-reading .reader .front figure{width:100%;margin:12px 0}
+.journal-reading .reader .front figure img{display:block;margin:0;width:100%;max-height:clamp(130px,30vh,380px);height:auto;object-fit:contain;box-shadow:none;mix-blend-mode:multiply;border:0}
+.journal-reading .reader .toc{position:static!important;inset:auto!important;display:block;max-width:100%;width:100%;margin-top:auto;padding-top:12px;border-top:3px double #a16f4d;color:#4e3a30}
+.journal-reading .reader .toc[open] ol{max-height:143px;overflow:auto;padding-inline-start:1rem}
+.journal-reading .reader .toc summary{font-size:.84rem;cursor:pointer}
+.journal-reading .reader .journal-panel{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(90deg,#d9c39f,transparent 10%,#f5ead1 86%,#eadbc1 100%);perspective:1100px;perspective-origin:0 50%;padding-inline-start:clamp(32px,4.1vw,70px)}
+.journal-reading .reader .journal-running{font:600 .67rem var(--mono,monospace);letter-spacing:.18em;line-height:1.5;color:#774831;border-bottom:1px solid #b78e66;padding-bottom:9px}
+.journal-reading .reader .copy{width:auto;margin:0;max-width:none;height:var(--journal-h);overflow:hidden;contain:layout;position:relative}
+.journal-reading .reader .journal-page{height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#a98966 transparent;box-sizing:border-box;display:flow-root;padding:12px 7px 15px 2px;overscroll-behavior:contain;font-size:1rem;line-height:1.8}
+.journal-reading .reader .journal-page[hidden]{display:none}
+.journal-reading .reader .journal-page>:first-child{margin-block-start:0!important}
+.journal-reading .reader .journal-page:last-child>:last-child{margin-block-end:0}
+.journal-reading .reader .journal-page h2,.journal-reading .reader .journal-page h3,.journal-reading .reader .journal-page h4{font-size:1.15em;line-height:1.5;margin:1em 0 .6em;color:#482f24}
+.journal-reading .reader .journal-page p,.journal-reading .reader .journal-page li{font-size:1em;line-height:1.8;color:#332823}
+.journal-reading .reader .journal-page p{margin:0 0 .85em;text-wrap:pretty}
+.journal-reading .reader .journal-page p.journal-drop:first-letter{font:600 2.8em/.87 var(--serif,serif);float:left;color:#874b35;margin:.075em .13em .06em 0}
+.journal-reading .reader .journal-page figure,.journal-reading .reader .journal-page .wide{width:100%;max-width:100%;margin-inline:0;transform:none}
+.journal-reading .reader .journal-page figure img{display:block;max-height:calc(var(--journal-h) * .73);width:100%;height:auto;object-fit:contain}
+.journal-reading .reader .journal-page blockquote{padding-inline-start:1em;margin:1em 0;color:#4e392f}
+.journal-reading .reader .journal-page .wide,.journal-reading .reader .journal-page .table-shell{overflow-x:auto}
+.journal-reading .reader .journal-folio{font:500 .7rem var(--mono,monospace);letter-spacing:.12em;display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid #b78e66;padding-top:.28rem;color:#724e37}
+.journal-reading button.journal-turn{position:relative;cursor:pointer;color:#694230;touch-action:none;min-width:44px;min-height:44px;background:none;border:0;font:inherit}
+.journal-reading button.journal-turn:first-child{text-align:start}.journal-reading button.journal-turn:last-child{text-align:end}
+.journal-reading button.journal-turn:disabled{cursor:default;opacity:.28}
+.journal-reading button.journal-turn:focus-visible{outline:1px dashed #834c37;outline-offset:-2px}
+.journal-reading button.journal-turn:not(:disabled):is(:hover,:active){color:#9c4e32}
+.journal-reading button.journal-turn:last-child::before{content:"";position:absolute;right:-8px;bottom:0;width:12px;height:12px;clip-path:polygon(0 100%,100% 0,100% 100%);background:linear-gradient(145deg,#d2ad83,#f6ead0 60%,#8e5c36);opacity:.7}
+.journal-reading .journal-curl{position:absolute;inset:27px 12px 34px 0;z-index:4;border-radius:0 12% 18% 3%;background:linear-gradient(105deg,#b8956e73,transparent 20%,#f3e4c974 75%,#aa7e568a),#f3e6c9;pointer-events:none;opacity:0;transform-origin:0 50%;transform:rotateY(-3deg) scaleX(.999)}
+.journal-reading .journal-curl[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.journal-reading .journal-curl{display:none!important}}
+@media print{
+ .journal-reading .reader{display:block!important;width:auto;box-shadow:none;border:0}
+ .journal-reading .reader .front,.journal-reading .reader .journal-panel{display:block;padding:0;background:white}
+ .journal-reading .reader .copy,.journal-reading .reader .journal-page{overflow:visible!important;height:auto!important;contain:none}
+ .journal-reading .reader .journal-page[hidden]{display:flow-root!important}
+ .journal-reading .journal-folio,.journal-reading .journal-running,.journal-reading .journal-curl,.journal-reading .reader::after{display:none!important}
+}
+.journal-mobile-running{display:none}
+@media(max-width:999px){
+ .journal-edition .journal-mobile-running{display:block;max-width:100%;margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid #ad8a65;text-align:left;color:#784a37;font:600 11px/1.45 var(--mono,monospace);letter-spacing:.13em}
+ .journal-edition .copy p.journal-drop:first-letter{float:left;margin:.095em .13em 0 0;font:600 2.85em/.85 var(--serif,serif);color:#874b35}
+ .journal-edition .copy blockquote{border-left:1px solid #a87d59;padding-left:.95em;color:#584231}
+}
+
+/* R71: preserve punctuation inline on the title leaf and keep content links live. */
+.journal-reading .reader .front h1{text-wrap:balance}
+.journal-reading .reader .front h1>span>span{display:inline!important}
+.journal-reading .reader .front figure.opener-img img{max-height:24vh}
+.journal-reading .reader .front figure a{display:block;width:100%}
+
+/* R73: reset the old section-break after a subtitle colon in this edition only. */
+.journal-reading .reader .front h1>span:not(.phrase)>span:first-child:not(.phrase)::after{content:none;white-space:normal}
+
+/* R74: a cover/first folio, then two consecutive numbered body folios. */
+.journal-edition .reader .front h1 .journal-title-punctuation{
+ display:inline!important;font:inherit!important;color:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0;
+}
+.journal-edition .reader .front h1 .journal-title-punctuation::after,.journal-edition .reader .front h1>.journal-title-subtitle::before{content:none!important}
+.journal-edition .reader .front h1>.journal-title-subtitle{display:block!important;margin-block-start:.46em}
+.journal-reading .reader{--j-pad:clamp(30px,3.45vw,54px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.journal-reading .reader::after{inset:0 calc(50% - 21px) 0 calc(50% - 21px);background:linear-gradient(90deg,transparent,#4a342827 32%,#36271945 49%,#fff6e34c 53%,transparent)}
+.journal-reading .reader .journal-panel{padding-inline:var(--j-pad)}
+.journal-reading .reader.journal-open-spread .front{display:none}
+.journal-reading .reader.journal-open-spread .journal-panel{
+ grid-column:1/-1;
+ background:linear-gradient(90deg,#eadbc1, #f5ead1 8%,#f5ead1 45%,#dcc5a1 50%,#f5ead1 55%,#f5ead1 91%,#eadbc1);
+ perspective-origin:50% 50%;
+}
+.journal-reading .reader.journal-open-spread .copy{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;
+ margin-inline:calc(-1 * var(--j-pad));overflow:hidden;
+}
+.journal-reading .reader.journal-open-spread .journal-page{padding-inline-start:calc(var(--j-pad) + 2px);padding-inline-end:calc(var(--j-pad) + 7px)}
+.journal-reading .reader.journal-open-spread .journal-page:nth-child(odd){grid-column:2}
+.journal-reading .reader.journal-open-spread .journal-page:nth-child(even){grid-column:1}
+.journal-reading .reader.journal-open-spread .journal-curl{left:50%;transform-origin:0 50%}
+.journal-reading .reader.journal-open-spread .journal-panel>.toc{
+ position:absolute!important;left:auto!important;right:var(--j-pad)!important;top:clamp(17px,2vw,31px)!important;bottom:auto!important;
+ min-width:0;width:auto;max-width:min(42%,440px);border:1px solid transparent;padding:0 5px;margin:0;background:#f4ead4;z-index:5
+}
+.journal-reading .reader.journal-open-spread .journal-panel>.toc[open]{border-color:#ae9376;padding:0 10px 8px;box-shadow:0 8px 16px -10px #745744}
+.journal-reading .reader>.journal-curl{
+ position:absolute;inset:auto;z-index:4;border-radius:0 2% 4% 0;background:none;opacity:1;
+ overflow:visible;transform-style:preserve-3d;pointer-events:none;
+}
+.journal-reading .reader>.journal-curl>.journal-page,
+.journal-reading .reader>.journal-curl>.journal-verso{
+ box-sizing:border-box;position:absolute;inset:0;width:100%;height:100%;
+ margin:0;overflow:hidden;backface-visibility:hidden;border-radius:inherit;
+}
+.journal-reading .reader>.journal-curl>.journal-page{
+ background:linear-gradient(90deg,#d7c49f,#f5ead1 7%,#f5ead1 95%,#e3ca9d);
+ box-shadow:4px 5px 16px -6px #5e3f26a8,inset 1px 0 #67472956;
+}
+.journal-reading .reader>.journal-curl>.journal-verso{
+ transform:rotateY(180deg);
+ background:linear-gradient(90deg,#dfc9a5 1%,#f3e6cb 11%,#f3e8d0 74%,#d7bd95 96%,#a47c55);
+ box-shadow:-4px 4px 15px -6px #634126b0,inset -1px 0 #7d543961;
+}
+.journal-reading .reader>.journal-curl.journal-curl-left>.journal-page{
+ background:linear-gradient(270deg,#d7c49f,#f5ead1 9%,#f5ead1 94%,#e3ca9d)
+}
+.journal-reading .reader:has(>.journal-curl:not([hidden]))::after{
+ background:linear-gradient(90deg,transparent,#42322232 27%,#3828215b 48%,#fff6e34c 54%,transparent)
+}
+@media print{
+ .journal-reading .reader.journal-open-spread .front{display:block!important}
+ .journal-reading .reader.journal-open-spread .copy{display:block!important;margin:0}
+ .journal-reading .reader.journal-open-spread .journal-page{padding-inline:0}
+ .journal-reading .reader.journal-open-spread .journal-panel>.toc{position:static!important}
+}
+/* The turning sheet is detached from the layout; both sides carry laid-out ink. */
+.journal-reading .reader>.journal-curl>.journal-page{
+ padding-inline-start:2px;padding-inline-end:7px;
+}
+.journal-reading .reader>.journal-curl.journal-curl-wide>.journal-page{
+ padding-inline-start:calc(var(--j-pad) + 2px);padding-inline-end:calc(var(--j-pad) + 7px);
+}
+.journal-reading .reader>.journal-curl:not(.journal-curl-wide)>.journal-verso{
+ padding-inline-start:2px;padding-inline-end:7px;
+}
+
+.journal-edition .reader .front h1>.journal-title-tail{display:inline!important;white-space:nowrap;font:inherit!important;letter-spacing:inherit;margin:0;padding:0}

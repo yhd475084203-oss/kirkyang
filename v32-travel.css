@@ -1,0 +1,47 @@
+/* D16 engraving: travel room scope only. */
+.travel .v32-itinerary{max-width:none;text-align:left;padding-block:0 12px}
+.v32-itinerary .v32-map-index{display:flex;justify-content:space-between;gap:12px;border-bottom:3px double #63768b80;color:#3b4f70;padding:.72em .3em .68em;font:600 .74rem/1.4 var(--mono);letter-spacing:.12em}
+.v32-itinerary .v32-map-body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;gap:clamp(22px,4vw,56px);padding:clamp(12px,2.4vw,39px) clamp(2px,1vw,12px)}
+.v32-itinerary .v32-map-sheet{min-width:0;margin:0;position:relative;padding:8px 0 0}
+.v32-map-sheet .v32-world-map{width:100%;height:auto;aspect-ratio:640/334;max-width:none;display:block;overflow:visible}
+.v32-itinerary .v32-map-sheet figcaption{font-size:.70rem;letter-spacing:.035em;color:#5f6580;text-align:center;margin-top:.22em}
+.v32-map-earth{fill:#e9ddc36b;stroke:#6e7890;stroke-width:.7}
+.v32-world-graticule{stroke:#656e8b;stroke-width:.52;opacity:.64}
+.v32-world-graticule .v32-equator{stroke:#8e644d;stroke-dasharray:1.4 2.3;stroke-width:.75}
+.v32-map-continents{stroke:#334765;stroke-width:.68;stroke-linejoin:round}
+.v32-map-routes path{stroke:#984431;stroke-width:1.65;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:opacity .14s,stroke-dashoffset .46s cubic-bezier(.23,.67,.42,1)}
+.v32-map-marker-ring{stroke:#415576;stroke-width:.6;fill:#f7efda;opacity:.94;transition:fill .16s,stroke .16s}
+.v32-map-cross{stroke:#576486;stroke-width:.45}
+.v32-map-pin{fill:#394d6e;transition:fill .16s}
+.v32-world-map text{fill:#273d62;paint-order:stroke;stroke:#f4ead4;stroke-width:2px;font:600 11px var(--mono);letter-spacing:.05em}
+.v32-itinerary[data-map-current=everest] [data-map-point=everest] .v32-map-pin,
+.v32-itinerary[data-map-current=europe] [data-map-point=europe] .v32-map-pin,
+.v32-itinerary[data-map-current=new-zealand] [data-map-point=new-zealand] .v32-map-pin{fill:#a34432}
+.v32-itinerary[data-map-current=everest] [data-map-point=everest] .v32-map-marker-ring,
+.v32-itinerary[data-map-current=europe] [data-map-point=europe] .v32-map-marker-ring,
+.v32-itinerary[data-map-current=new-zealand] [data-map-point=new-zealand] .v32-map-marker-ring{fill:#e6b394;stroke:#9a4834}
+.v32-itinerary[data-map-current=everest] [data-map-route=everest],
+.v32-itinerary[data-map-current=europe] [data-map-route=europe],
+.v32-itinerary[data-map-current=new-zealand] [data-map-route=new-zealand]{opacity:1;stroke-dashoffset:0}
+.v32-itinerary .v32-map-stops{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);padding:0;margin:0;border-block:1px solid #78839382}
+.v32-itinerary .v32-map-stops>li{display:grid;grid-template-columns:2.45rem minmax(0,1fr) auto;gap:clamp(5px,1vw,15px);align-items:center;padding:.72em .34em;min-width:0}
+.v32-itinerary .v32-map-stops>li+li{border-inline-start:0;border-block-start:1px solid #78839353}
+.v32-map-stops>li:hover,.v32-map-stops>li:focus-within,.v32-map-stops>li.is-current{background:#596e8e0b}
+.v32-stop-no{align-self:start;padding-top:.55em;color:#914b39;font:600 .74rem/1.2 var(--mono);letter-spacing:.08em}
+.v32-stop-copy button{display:flex;flex-wrap:wrap;align-items:baseline;gap:.38em .65em;text-align:left;padding:0;min-height:44px;cursor:pointer;color:#2d4165;background:none;border:0;text-decoration:none;font:inherit}
+.v32-stop-copy button strong{font:600 clamp(1.18rem,2.35vw,2rem)/1.28 var(--serif);letter-spacing:.06em}
+.v32-stop-copy button span{font:400 .75rem/1.3 var(--mono);white-space:nowrap;color:#6d5243}
+.v32-stop-copy p{margin:0;color:#4f5364;font-size:.84rem;line-height:1.56}
+.v32-itinerary .v32-map-stops a{display:flex;align-items:center;gap:.26em;font-size:.78rem;line-height:1.35;min-height:44px;text-decoration:none;white-space:nowrap;padding:0 .25em;color:#2d4165}
+.v32-itinerary .v32-map-stops a span:not(.v32-map-sr){display:inline;color:inherit;font:inherit}
+.v32-itinerary .v32-map-stops a:hover{text-decoration:underline;text-underline-offset:.3em}
+.v32-itinerary .v32-map-stops :focus-visible{outline:1.5px solid #914b39;outline-offset:3px;border-radius:0}
+.v32-itinerary .v32-map-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){.v32-itinerary .v32-map-body{grid-template-columns:1fr;gap:16px}.v32-itinerary .v32-map-stops>li{grid-template-columns:1.56rem minmax(0,1fr) auto;padding:.54em .25em}.v32-map-sheet .v32-world-map{width:100%}.v32-stop-copy button strong{font-size:1.19rem}}
+@media(prefers-reduced-motion:reduce){.v32-itinerary :is(.v32-map-routes path,.v32-map-marker-ring,.v32-map-pin){transition:none}}
+
+/* A latitude scale on the same projection; the marked stops stay approximate. */
+.v32-map-degree{stroke:#8c7b62;stroke-width:.45}
+.v32-world-map .v32-map-degree text{font-size:7px;letter-spacing:.05em;stroke-width:0;fill:#555f73}
+.v32-stop-copy button:active{color:#a04431}
+@media(max-width:760px){.v32-world-map .v32-map-degree text{font-size:11px}} 

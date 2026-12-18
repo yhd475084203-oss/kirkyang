@@ -1,0 +1,42 @@
+[data-room=work] .work-diptych{display:grid;gap:clamp(42px,7vw,112px)}
+.v32-work .work-story{--work-ink:#38402b;--work-rule:#747a53;display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3.25fr);gap:0 clamp(20px,5vw,74px);border-block-start:3px double var(--work-rule);padding-block-start:clamp(17px,3vw,40px);margin-block-start:1.15rem}
+.v32-work .work-story:nth-child(2){--work-ink:#6f362b;--work-rule:#a16950}
+.v32-work .work-story>header{align-self:start;min-width:0}
+.v32-work .work-story h3{font:600 clamp(24px,3.05vw,46px)/1.24 var(--serif);text-wrap:balance;word-break:normal;color:var(--work-ink);margin:.3em 0}
+.v32-work .work-story header p:not(.imprint){font-size:.96rem;color:#5f5347;max-width:18em;margin-bottom:10px}
+.v32-work .work-print{margin:0;min-width:0}
+.v32-work .work-proof{position:relative;isolation:isolate;padding:5px;background:#f8f0df;border:1px solid var(--work-rule);box-shadow:0 3px 8px #482d1320}
+.v32-work .work-proof img{display:block;width:100%;height:auto;aspect-ratio:1.46;object-fit:cover;object-position:50% 54%}
+.v32-work .work-story:nth-child(2) .work-proof img{object-position:50% 48%}
+.v32-work .work-print figcaption{margin:.5rem 0 0;padding:0;color:#695746;font:11px/1.6 var(--mono);letter-spacing:.075em}
+.v32-work .work-observations{position:absolute;inset:auto clamp(8px,3vw,29px) clamp(11px,2.35vw,26px);display:flex;justify-content:space-between;align-items:end;gap:.5rem;color:var(--work-ink);pointer-events:none;opacity:0;transform:translateY(5px);transition:opacity .30s ease,transform .35s ease}
+.v32-work .work-observations span{position:relative;min-width:0;display:grid;gap:2px;padding:.44rem clamp(.44rem,1vw,.85rem);background:#f8f2e3f2;border:3px double var(--work-rule);box-shadow:1px 1px 0 #6a452232}
+.v32-work .work-observations span:before{content:"";position:absolute;inset:auto auto 100% 50%;height:clamp(12px,3vw,36px);border-inline-start:1px solid var(--work-rule)}
+.v32-work .work-observations small{font:600 clamp(9px,1.1vw,13px)/1.28 var(--serif)}
+.v32-work .work-observations b{font:600 clamp(13px,1.65vw,25px)/1.2 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.v32-work .work-proof:focus-within:not([data-dismissed]) .work-observations,.v32-work .work-proof[data-shown] .work-observations{opacity:1;transform:none}
+@media(hover:hover){.v32-work .work-proof:hover:not([data-dismissed]) .work-observations{opacity:1;transform:none}}
+@media(hover:none){.v32-work .work-proof[data-reached]:not([data-dismissed]) .work-observations{opacity:1;transform:none}}
+.v32-work .work-reveal[hidden]{display:none}
+.v32-work .work-reveal{position:absolute;inset:10px 10px auto auto;min-height:44px;min-width:44px;color:var(--work-ink);background:#f8f2e3f7;border:1px solid var(--work-rule);font:600 .72rem/1.25 var(--serif);padding:.4rem .7rem;cursor:pointer}
+.v32-work .work-reveal:active{background:#e6d9bb}
+.v32-work .work-ledger{grid-column:2;margin-top:.25rem}
+.v32-work .work-note{min-height:0;max-width:42em}
+.v32-work .work-ledger .work-numbers dd{color:var(--work-ink)}
+.v32-work .work-numbers dd small:not(:empty){margin-inline-start:.25em}
+.v32-work .work-source{display:inline-flex;align-items:center;min-height:44px;gap:.4rem;color:var(--work-ink);text-underline-offset:4px;text-decoration-color:var(--work-rule)}
+.v32-work .work-ledger[data-rolled] .work-numbers dd{animation:work-line-impression .44s cubic-bezier(.21,.68,.23,1) both}
+.v32-work .work-ledger[data-rolled] .work-numbers div+div dd{animation-delay:45ms}
+@keyframes work-line-impression{from{opacity:.35;transform:translateY(.4em);clip-path:inset(65% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@media(max-width:730px){.v32-work .work-story{grid-template-columns:1fr;gap:10px}.v32-work .work-ledger{grid-column:1}.v32-work .work-proof img{aspect-ratio:1.13}.v32-work .work-story h3{font-size:clamp(25px,5.9vw,38px)}}
+@media(prefers-reduced-motion:reduce){.v32-work .work-observations,.v32-work .work-proof *{transition:none!important}.v32-work .work-ledger[data-rolled] .work-numbers dd{animation:none}}
+
+/* v32-work-frieze */
+[data-room=work] .work-title-prints{width:100%;max-width:760px;justify-self:end}
+[data-room=work] .work-frieze{display:grid;grid-template-columns:1.24fr 1fr;align-items:stretch;gap:3px;background:#9d785d;padding:4px;box-shadow:0 2px 7px #543b2720}
+[data-room=work] .work-frieze span{display:block;min-width:0;aspect-ratio:1.75;position:relative;overflow:hidden;background:#e7ddc6}
+[data-room=work] .work-frieze img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 61%;border:0;margin:0}
+[data-room=work] .work-frieze span+span img{object-position:56% 50%}
+.v32-work .work-reveal{border:3px double var(--work-rule);letter-spacing:.04em;font-size:.69rem;padding-inline:.6rem}
+.v32-work .work-reveal:focus-visible{outline-offset:2px}
+@media(max-width:425px){[data-room=work] .work-frieze{grid-template-columns:1.05fr 1fr}[data-room=work] .work-frieze span{aspect-ratio:1.54}.v32-work .work-reveal{inset:8px 8px auto auto}}

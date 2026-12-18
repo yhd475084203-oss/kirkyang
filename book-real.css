@@ -1,0 +1,142 @@
+/* Reading room only. Source plates remain the same engravings as R54. */
+.r32-room{
+ --walnut:url("assets/v33-materials/walnut.webp");
+ --linen:url("assets/v33-materials/linen.webp");
+ --leather:url("assets/v33-materials/leather.webp");
+ --paper-grain:url("assets/v33-materials/paper.webp");
+}
+.r32-room .r32-shelf-stage{
+ background:#4b3023;
+ background-image:linear-gradient(140deg,#1e0d0494 0%,#2a170e5c 38%,#150a08a1 100%),var(--walnut);
+ background-size:100% 100%,640px auto;
+ background-position:center,center 42%;
+ border-color:#4d2c1b;
+ box-shadow:inset 16px 12px 25px #1d0e08a8,inset -12px 0 24px #23160f9b,0 16px 17px -17px #452b20;
+}
+.r32-room .r32-shelf-stage::after{
+ background:#8a583b;
+ background-image:linear-gradient(#b38b5c66 0%,transparent 25%,#25160e88 100%),var(--walnut);
+ background-position:center,center 72%;
+ background-size:100%,540px auto;
+ box-shadow:0 5px 9px #28190d66,inset 0 1px #b3906a99;
+}
+.r32-room .r32-rail{align-self:stretch;padding-block-start:38px!important;isolation:isolate;background:linear-gradient(0deg,#13080271 0%,transparent 26%)}
+.r32-room .r32-slot{--cloth:var(--linen);--tint:var(--spine);align-self:flex-end;perspective:520px}
+.r32-room .r32-slot:nth-child(3n+2){--cloth:var(--leather)}
+.r32-room .r32-slot:nth-child(5n){--cloth:var(--paper-grain)}
+.r32-room .r32-handle{
+ inset:1px 1px 1px 0;width:calc(100% - 1px);height:calc(100% - 2px);
+ border-radius:18% 14% 8% 12% / 2.5% 3% 2% 2%;
+ border:1px solid #25120c;
+ box-shadow:inset 0 1px #ffe8ba6b,inset 1px 0 #e1a67c5e,2px 2px 2px #1f0d07aa,0 6px 9px #200c0a85;
+ background-image:linear-gradient(90deg,#130807cf 0%,#2713115b 9%,#edd1a54d 21%,transparent 48%,#2815103d 75%,#130706bc 100%),var(--cloth);
+ background-color:var(--tint);
+ background-size:100% 100%,150px auto;background-blend-mode:normal,soft-light;
+ overflow:visible;
+}
+.r32-room .r32-spine{position:relative;z-index:2;border-radius:inherit}
+.r32-room .r32-spine::before{
+ content:"";position:absolute;pointer-events:none;inset:6% 8%;border-block:3px double #e9b55b60;border-radius:14% / 1.5%;
+ box-shadow:0 1px #30161166,0 -1px #31180f77;
+}
+.r32-room .r32-slot:nth-child(3n) .r32-spine::before{
+ border-block:4px solid #21120669;box-shadow:inset 0 1px #ffce873c,0 -1px #ffdf9a44,0 1px #1a0c08;
+}
+.r32-room .r32-spine-text{color:#efc684;text-shadow:-.5px -.5px #311b0f,0 1px #24110d,.5px 0 #fbd88b55;font-weight:600}
+.r32-room .r32-spine time,.r32-room .r32-spine small{color:#f9d99a;text-shadow:0 1px #200f09}
+.r32-room .r32-slot:not(.r32-clip) .r32-handle::before{
+ content:"";position:absolute;z-index:1;pointer-events:none;inset:-6px 7% auto 8%;height:7px;transform:skewX(-17deg);transform-origin:bottom;
+ border:1px solid #9b754f;border-bottom:3px solid #bb846653;border-radius:24% 9% 15% 6% / 35% 22% 12% 14%;
+ background:repeating-linear-gradient(171deg,#745f3f63 0 .45px,transparent .5px 1.5px),linear-gradient(90deg,#cab38c,#faedcc 36%,#deccaa);
+ box-shadow:1px -2px #4b271d,0 1px #cead8899;
+}
+.r32-room .r32-slot.is-peeking .r32-handle{
+ transform:translate(-2px,-13px) rotateY(-17deg) rotateZ(-1deg);transform-style:preserve-3d;
+ transition:transform .42s cubic-bezier(.21,.84,.32,1.12),box-shadow .25s;
+ box-shadow:inset 1px 0 #f6e0b690,5px 12px 14px #120803bb;
+}
+.r32-room .r32-slot.is-peeking:not(.r32-clip) .r32-handle::after{
+ content:"";position:absolute;pointer-events:none;top:1%;bottom:1%;width:12px;left:calc(100% - 1px);transform:skewY(-8deg) rotateY(-22deg);transform-origin:left center;
+ border-inline:2px solid #6b4229;
+ background:linear-gradient(90deg,#58321f8a,transparent 36%),repeating-linear-gradient(90deg,#8c735251 0 .4px,transparent .4px 1.5px),#e8d7b4;
+ box-shadow:4px 3px 5px #170b075d;
+}
+.r32-room .r32-preview{background:radial-gradient(ellipse at 43% 75%,#9a674233,transparent 74%),linear-gradient(90deg,#22100a66,transparent 12%);border-inline-start-color:#b68f6a53}
+.r32-room .r32-openface{
+ background-color:#814e39;background-image:linear-gradient(143deg,#f9e3b943,transparent 38%,#2f130cc4),var(--linen);
+ background-size:100%,170px auto;background-blend-mode:normal,soft-light;
+ border:1px solid #3d2115;border-inline-start-width:4px;border-radius:5px 2px 2px 5px;
+ padding:10px;box-shadow:0 6px 12px #150704ac,inset 0 0 0 3px #512b22,inset 0 0 0 4px #cea06455;
+}
+.r32-room .r32-openface img,.r32-room .r32-cover-mark{
+ border:3px solid #503225;box-shadow:-1px -1px #2e150b,0 1px #dfb47985,inset 0 1px #412519;
+}
+.r32-room .r32-cover-title,.r32-room .r32-openface .r32-art-note{color:#f4d393;text-shadow:0 1px #27150d}
+.r32-room .r32-extract{
+ background-color:#f2e4c7;background-image:linear-gradient(90deg,#805d3477 0%,transparent 15%,transparent 91%,#bd9c641e),var(--paper-grain);
+ background-size:100% 100%,256px auto;background-blend-mode:normal,soft-light;
+ border-inline-start:1px solid #805337;border-inline-end:4px double #a98b57;box-shadow:2px 1px #d8bf94,4px 3px #ab8a60,5px 5px #3c2114a2;
+}
+.r32-room .r32-shelf.is-turning .r32-content::before{
+ background-image:linear-gradient(90deg,#ad8a4f66,transparent 24%,#a0864822 95%),var(--paper-grain);
+ background-size:100%,200px auto;background-color:#f0e4cc;
+ box-shadow:3px 0 #cdb78c,5px 1px #bca278,7px 2px #92794e;
+}
+@media (min-width:1000px) and (pointer:fine){
+ .r32-room .r32-shelf-stage{border-inline:12px solid #59351e;border-bottom-width:18px}
+ .r32-room .r32-shelf-stage::after{inset-inline:-12px;inset-block-end:-18px;height:18px}
+}
+@media(max-width:700px){
+ .r32-room .r32-rail{padding-block-start:29px!important}
+ .r32-room .r32-preview{border-inline-start:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .r32-room .r32-slot.is-peeking .r32-handle{transition:none!important}
+}
+.r32-room .r32-spine::before{inset-block-end:10.5%}
+.r32-room .r32-openface img{object-position:center center}
+/* Two flat, unsigned bindings beyond the short two-book bay. */
+@media(min-width:1100px) and (pointer:fine){
+ .r32-room .r32-shelf:is(#shelf-3,[id$="--shelf-3"]){position:relative}
+ .r32-room .r32-shelf:is(#shelf-3,[id$="--shelf-3"]) .r32-shelf-stage::before{
+  content:"";display:block;position:absolute;pointer-events:none;left:10px;bottom:4px;z-index:1;
+  width:clamp(37px,3.5vw,53px);height:48px;transform:rotate(-1.5deg);
+  background:
+   linear-gradient(175deg,#e0b48f54,transparent 43%),
+   repeating-linear-gradient(0deg,#806c4f5e 0 .6px,transparent .7px 1.55px),
+   linear-gradient(0deg,#5f3529 0 4px,#ddc5a1 4px 21px,#693c2e 21px 25px,transparent 25px 28px,#564035 28px 32px,#decdad 32px 44px,#664734 44px 48px);
+  border-radius:4px 3px 4px 4px;
+  clip-path:polygon(11% 0,95% 0,96% 42%,100% 48%,100% 100%,0 100%,1% 48%,11% 47%);
+  box-shadow:6px 7px 12px #41221054,inset 3px 0 #452d21;
+ }
+}
+
+@media(min-width:1000px) and (pointer:fine){
+ .r32-room .r32-shelf:is(#books,[id$="--books"]) .r32-slot{flex-basis:calc(46px + (var(--thick) - 56px)*.75)}
+}
+/* Static book faces do not reserve a transformed 3-D scene. */
+.r32-room .r32-slot:not(.is-peeking){perspective:none}
+.r32-room .r32-slot:not(.is-peeking) .r32-handle:not(:active){transform:rotate(var(--lean));transform-style:flat}
+.r32-room .r32-spine time{line-height:1.42}
+
+/* Open bindings curve into a pressed gutter; the front rail keeps its own end-grain cut. */
+.r32-room .r32-extract{
+ background-image:
+  linear-gradient(90deg,#3b21125e 0%,#865d3b38 2.2%,#f8e9c722 5.1%,transparent 12%,#dec89914 93%,#8d6f4b17 100%),
+  var(--paper-grain);
+ box-shadow:1px 1px #ddc5a2, 2px 2px #ab8a60,4px 4px #c9b08e,6px 6px 8px #3c2114a2;
+}
+.r32-room .r32-content:not(:empty)::before{
+ background-image:linear-gradient(90deg,#a47c4863,transparent 67%,#61412438 94%,#3f241f61),var(--paper-grain);
+ background-position:center,43% 57%;
+}
+.r32-room .r32-openface::after{
+ background-image:linear-gradient(93deg,#80593173,transparent 17%,#eac99432),var(--linen);
+ background-size:100%,170px auto;
+}
+.r32-room .r32-shelf-stage::after{
+ background-position:center,19% 93%;
+ background-size:100% 100%,520px 261px;
+}
+.r32-room .r32-rail{box-shadow:inset 0 -11px 10px -12px #090402,inset 8px 0 14px -10px #1d1009}
+.r32-room .r32-slot:nth-child(3n+1):not(.is-peeking) .r32-handle{box-shadow:inset 0 1px #ffe8ba6b,inset 1px 0 #e1a67c5e,3px 2px 4px #1f0d07aa,1px 7px 10px #200c0a98}

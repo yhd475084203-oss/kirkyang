@@ -1,0 +1,47 @@
+/* Applies only to the existing build and travel exhibits, independent of atlas/card mechanics. */
+[data-room="build"] .exhibits > article {
+  --touch-ink: color-mix(in srgb,var(--pigment,#976e3d) 25%,transparent);
+  --touch-wash: color-mix(in srgb,var(--pigment,#976e3d) 8%,transparent);
+}
+:is([data-room="build"] .exhibits > article,[data-room="freedom"] .station) a {
+  text-decoration-color: color-mix(in srgb,currentColor 65%,transparent);
+  text-underline-offset:.27em;
+  -webkit-tap-highlight-color:transparent;
+}
+:is([data-room="build"] .exhibits > article,[data-room="freedom"] .station) a:focus-visible {
+  text-decoration-color:currentColor;
+  outline-offset:3px;
+}
+[data-room="build"] .exhibits > article:has(a:focus-visible) .exhibit-plate img {
+  outline-color:var(--touch-ink);
+  box-shadow:0 2px 0 var(--touch-wash);
+}
+:is([data-room="build"] .exhibits > article,[data-room="freedom"] .station) a:is(:active,.room-touch-pressed) {
+  color:var(--plate-secondary,var(--plate));
+  background-color:color-mix(in srgb,var(--pigment,#976e3d) 16%,transparent);
+  text-decoration-color:currentColor;
+}
+[data-room="freedom"] .station:has(a:focus-visible) .station-stamp {
+  color:var(--plate-secondary,var(--plate));
+}
+@media (hover:hover) and (pointer:fine) {
+  [data-room="build"] .exhibits > article:hover .exhibit-plate img {
+    outline-color:var(--touch-ink);
+    box-shadow:0 2px 0 var(--touch-wash);
+  }
+  [data-room="freedom"] .station:has(a:hover) .station-stamp {
+    color:var(--plate-secondary,var(--plate));
+  }
+  :is([data-room="build"] .exhibits > article,[data-room="freedom"] .station) a:hover {
+    color:var(--plate-secondary,var(--plate));
+    text-decoration-color:currentColor;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-room="build"] .exhibits > article .exhibit-plate img {
+    transition:box-shadow .18s ease,outline-color .18s ease;
+  }
+  [data-room="freedom"] .station .station-stamp {
+    transition:color .16s ease;
+  }
+}

@@ -1,0 +1,61 @@
+/* v3.2 astronomical room, no rules targeting the dial */
+[data-room=atlas] .celestial{margin:0 auto clamp(28px,4vw,60px);max-width:1000px;color:#795a3b;isolation:isolate;border-block:3px double #a4815b78;padding:.75rem clamp(2px,3.8vw,45px)}
+[data-room=atlas] .cel-surface{width:min(100%,910px);margin-inline:auto;position:relative;aspect-ratio:720/550;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab;isolation:isolate;background:radial-gradient(ellipse at 50% 52%,#d6b47c22,#f8edd600 75%)}
+[data-room=atlas] .cel-surface.cel-dragging{cursor:grabbing}
+[data-room=atlas] .cel-engraving{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+[data-room=atlas] .cel-frame{fill:none;stroke:#8b6c43;stroke-width:.66}
+[data-room=atlas] .cel-frame circle{stroke-width:.72;opacity:.8}
+[data-room=atlas] .cel-grid path{fill:none;stroke:#8f774e;stroke-width:.61}
+[data-room=atlas] .cel-grid .cel-far{stroke:#8f704c;opacity:.25;stroke-dasharray:1 2.1;stroke-width:.53}
+[data-room=atlas] .cel-grid .cel-near{opacity:.71}
+[data-room=atlas] .cel-grid .cel-meridian{stroke-width:.54;opacity:.58}
+[data-room=atlas] .cel-grid .cel-equator{stroke-width:1.04;stroke:#9f703a;opacity:.77}
+[data-room=atlas] .cel-edges line{fill:none;stroke:#8c4d34;stroke-width:.98;stroke-linecap:round;stroke-dasharray:4 1.3 .5 1.3}
+[data-room=atlas] .cel-sun{fill:none;stroke:#ad7941;stroke-width:.7}
+[data-room=atlas] .cel-sun circle:first-child{stroke-dasharray:.44 1.35;stroke-width:3.6;opacity:.8}
+[data-room=atlas] .cel-sun circle:last-child{fill:#a8442f;stroke:#efa856;stroke-width:.85}
+[data-room=atlas] a.cel-star{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:44px;height:44px;color:var(--ink);border-radius:50%;background:none;outline-offset:-3px;text-decoration:none;border:0;z-index:10;opacity:var(--dim,.85);cursor:pointer;-webkit-user-drag:none}
+[data-room=atlas] a.cel-star svg{width:23px;height:23px;transform:scale(var(--scale,1));filter:drop-shadow(0 0 1px #fbecd8);pointer-events:none}
+[data-room=atlas] a.cel-star::before{content:'';position:absolute;width:65%;height:65%;border-radius:50%;border:1px solid currentColor;opacity:0;transform:scale(.72);transition:opacity 125ms,transform 125ms}
+[data-room=atlas] a.cel-star.star-lit::before,[data-room=atlas] a.cel-star:focus-visible::before{opacity:.76;transform:scale(1.04)}
+[data-room=atlas] a.cel-star:focus-visible{outline:2px solid currentColor}
+[data-room=atlas] .cel-tip{position:absolute;z-index:200;pointer-events:none;transform:translate(-50%,calc(-100% - 15px));background:#f6ecd8;box-shadow:0 2px 6px #5e432722;outline:1px solid #ac8d5f;outline-offset:-4px;border:1px solid #ac8d5f;color:#57382d;padding:.48rem .65rem;width:max-content;max-width:min(265px,86%);text-align:center;line-height:1.3;font-family:var(--serif,serif)}
+[data-room=atlas] .cel-tip.below{transform:translate(-50%,16px)}
+[data-room=atlas] .cel-tip span{display:block;letter-spacing:.14em;font:600 .7rem var(--mono,monospace);color:#9a503b;margin-bottom:.19rem}
+[data-room=atlas] .cel-tip strong{font-size:.86rem;overflow-wrap:anywhere}
+[data-room=atlas] .cel-tip[hidden],[data-room=atlas] .cel-controls[hidden]{display:none}
+[data-room=atlas] .cel-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem;padding:.4rem .45rem;font-size:.79rem}
+[data-room=atlas] .cel-caption p{margin:0}
+[data-room=atlas] .cel-controls{display:flex;justify-content:center;align-items:center;gap:.36rem}
+[data-room=atlas] .cel-controls button{height:44px;min-width:44px;border:1px solid #a485626e;background:#f4e6cd6c;color:#69472c;cursor:pointer;border-radius:0;padding:0 .52rem;font:inherit}
+[data-room=atlas] .cel-controls button:is(:hover,:focus-visible){background:#e3cca3}
+[data-room=atlas] .cel-controls button:disabled{opacity:.65;cursor:default}
+[data-room=atlas] .cel-key{display:flex;flex-wrap:wrap;gap:.25rem .64rem;padding:0;margin:0;list-style:none}
+[data-room=atlas] .cel-key li::before{content:'✦';color:var(--ink,#896024);margin-inline-end:.22rem}
+[data-room=atlas] .cel-register{width:min(100%,990px);margin:0 auto 2rem;border-block:3px double #a4815b86}
+[data-room=atlas] .cel-register summary{color:#70452c;cursor:pointer;font-size:1rem;letter-spacing:.14em;padding:.8rem .36rem}
+[data-room=atlas] .cel-register summary span{float:right;letter-spacing:.06em;font-size:.78rem}
+[data-room=atlas] .cel-register[open] summary span{visibility:hidden}
+[data-room=atlas] .cel-rosters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,36px);margin:0 0 1rem}
+[data-room=atlas] .cel-list{border:1px solid var(--ink);outline:1px solid #a9855862;outline-offset:-4px;background:#f7edd94a;padding:.65rem clamp(.62rem,1.6vw,1.28rem);min-width:0}
+[data-room=atlas] .cel-list h3{font-family:var(--serif,serif);color:var(--ink);font-size:1.15rem;margin:.17rem 0 .35rem;border-bottom:3px double #ad8f6358;padding-bottom:.2rem}
+[data-room=atlas] .cel-list ol{margin:0;padding:0;list-style:none}
+[data-room=atlas] .cel-list a{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:center;padding:.27rem .07rem .27rem .34rem;min-height:44px;border-top:1px dotted #a1876559;border-bottom:none;text-decoration:none;color:#48372a;line-height:1.45;transition:background 140ms,color 140ms}
+[data-room=atlas] .cel-list li:first-child a{border-top:0}
+[data-room=atlas] .cel-list a span{font:600 .73rem var(--mono,monospace);color:var(--ink)}
+[data-room=atlas] .cel-list a:is(:hover,:focus-visible,.star-lit){color:var(--ink);background:#ead6b38a}
+@media(max-width:640px){[data-room=atlas] .cel-rosters{grid-template-columns:1fr}[data-room=atlas] .cel-caption{padding:.25rem 0;gap:.3rem .57rem}[data-room=atlas] .cel-caption p{width:100%}[data-room=atlas] a.cel-star{width:36px;height:36px}[data-room=atlas] a.cel-star svg{width:20px;height:20px}}
+@media(max-width:500px){[data-room=atlas] .celestial{padding-inline:0}[data-room=atlas] .cel-surface{width:calc(100% + 12px);margin-inline:-6px}}
+@media(min-width:800px){[data-room=atlas] .s-atlas-lead{padding-block:24px 18px;margin-bottom:20px}[data-room=atlas] .s-atlas-lead h1{font-size:clamp(38px,4.2vw,65px);margin:6px 0 8px;line-height:1.18}[data-room=atlas] .s-atlas-lead .s-label{margin:6px 0 0}[data-room=atlas] .cel-surface{width:min(100%,720px)}}
+@media(prefers-reduced-motion:reduce){[data-room=atlas] .cel-list a,[data-room=atlas] a.cel-star::before{transition:none}}
+@media(max-width:600px){[data-room=atlas] .celestial[data-cel-ready] .cel-surface{aspect-ratio:1/1}}
+@media(min-width:701px){[data-room=atlas] .s-atlas-lead{padding-bottom:clamp(37px,3.5vw,52px)}}
+
+/* Desktop plate: the engraved sphere (not just its container) fills the width. */
+@media (min-width:1000px) and (pointer:fine) {
+ [data-room=atlas] .celestial {padding-inline:clamp(12px,1.6vw,26px)}
+ [data-room=atlas] .cel-surface {width:min(100%,956px)}
+ [data-room=atlas] .cel-tip {background:#f6ecd8;color:#42291f;padding:.54rem .74rem;line-height:1.43}
+ [data-room=atlas] .cel-tip strong {font-size:1rem}
+ [data-room=atlas] .cel-tip span {color:#793a29;font-size:.75rem}
+}

@@ -1,0 +1,6 @@
+@media screen{
+:root{color-scheme:light;--paper:#f3eee4;--paper-shadow:#e8decd;--ink:#312820;--muted:#6b5748;--line:#cdbba2;--line-strong:#ae9276;--amber:#9b6940;--amber-ink:#843c31}
+.mast .signature,.back,.dateline,.phase-dates dt,.small-line,.copy blockquote,h1,h2,h3,h4,h1>span:not(.phrase),.copy h2,.reader-foot,.reader .copy h3{color:var(--ink)}
+.reader figure img{border-color:var(--line-strong)}.mast .signature{font:600 16px/1 Georgia,serif;letter-spacing:.2em}.copy blockquote{border-color:#ac6f51}.ky-study,.ky-tokens{color:var(--ink);color-scheme:light;background:var(--paper-shadow)}.reader-foot,.reader-original-footer{border-color:var(--line)}
+}
+.reader,.reader-foot,.mast{margin-left:auto;margin-right:auto}
