@@ -100,6 +100,10 @@
  const discover=()=>scopes().forEach(init);
  discover();const shell=document.getElementById('binding');
  if(shell)new MutationObserver(discover).observe(shell,{childList:true});
+ // The flight controller caches the same room node between admissions.
+ document.addEventListener('journal:room-activated',e=>{
+  if(e.target.matches?.('.journal-room'))init(e.target).restore();
+ });
  addEventListener('pageshow',()=>scopes().forEach(r=>init(r).restore()));
  addEventListener('hashchange',()=>scopes().forEach(r=>init(r).tagged(location.hash)));
  // The frozen dial still owns scene routing. Resolve deep links once its room is mounted.

@@ -1,0 +1,77 @@
+/* The lower signature stays registered to the paper; revealing one plate never resizes the dial. */
+.dial35-field{position:relative;width:min(84vw,1120px);margin:0 auto;color:var(--ink)}
+.dial35-field .dial35-touch{display:none}
+.dial35-note,.dial35-idle,.dial35-touch{margin:0}
+.dial35-note{--intro-ink:#785333}
+.dial35-note.note-1{--intro-ink:#405979}.dial35-note.note-2{--intro-ink:#874737}
+.dial35-note.note-3{--intro-ink:#525d46}.dial35-note.note-4{--intro-ink:#943d30}
+.dial35-title small{font:600 10px/1.2 var(--mono,monospace);letter-spacing:.18em;color:var(--intro-ink)}
+.dial35-title h2{font:600 clamp(21px,2vw,29px)/1.2 var(--serif);letter-spacing:.09em;color:var(--intro-ink);margin:.26em 0 0}
+.dial35-copy p{font-size:clamp(13px,1.21vw,18px);margin:0}
+.dial35-copy ul{display:flex;flex-wrap:wrap;gap:3px 12px;list-style:none;padding:0;margin:.5em 0 0;color:var(--muted);font-size:clamp(10px,.91vw,13px)}
+.dial35-copy li+li::before{content:"·";padding-inline-end:10px;color:var(--intro-ink)}
+.dial35-action{justify-self:end;font:500 11px/1.6 var(--sans);color:var(--intro-ink);letter-spacing:.08em;white-space:nowrap;margin:0}
+.dial35-action span{margin-left:.45em}
+.dial35-idle,.dial35-touch{text-align:center;color:#786350;letter-spacing:.22em;font:500 11px/1.5 var(--sans)}
+@media(min-width:601px){
+ .home>main>h1{padding-top:clamp(57px,8.35svh,100px);font-size:clamp(25px,2.8vw,42px)}
+ .home #orrery{height:auto;width:min(1030px,94vw,calc(142svh - 357px));aspect-ratio:1000/704;margin-top:-26px}
+ .home .plate-rule{margin:-10px auto 0}
+ .dial35-field{height:121px;padding:0;isolation:isolate}
+ .dial35-note{height:100%;position:absolute;inset:0;display:grid;align-items:center;
+  grid-template-columns:minmax(130px,.8fr) minmax(0,2.75fr) max-content;gap:clamp(14px,3vw,45px);padding-inline:clamp(2px,2vw,28px);
+  visibility:hidden;opacity:0;transform:translateY(12px);pointer-events:none}
+ .dial35-field[data-shown] .dial35-idle{opacity:0}
+ .dial35-note.is-dial-note,.dial35-note.is-dial-out{visibility:visible}
+ .dial35-note.is-dial-note{animation:dial35-in 240ms cubic-bezier(.24,.64,.35,1) both}
+ .dial35-note.is-dial-out{animation:dial35-out 170ms ease both}
+ .dial35-idle{position:absolute;inset:0;display:grid;place-items:center;transition:opacity 150ms}
+ .home .warp-tag{display:none!important}
+}
+@keyframes dial35-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes dial35-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(7px)}}
+@media(max-width:600px){
+ .dial35-field{min-height:38px}
+ .dial35-field .dial35-touch{display:block}
+ .dial35-field .dial35-idle,.dial35-field .dial35-note{display:none}
+ .home .warp-tag{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .dial35-note.is-dial-note{opacity:1;transform:none;animation:none}
+ .dial35-note.is-dial-out{visibility:hidden;animation:none}
+ .dial35-idle{transition:none}
+}
+body.bound .dial35-field{pointer-events:none}
+
+/* A functional mark separate from the Content Atlas link. */
+.d35-return{position:fixed;inset-inline-start:10px;inset-block-start:clamp(104px,20svh,164px);
+ z-index:7;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:8px;
+ min-width:37px;min-height:122px;padding:9px 6px;border-right:1px solid #a17b545d;
+ color:#6e4d36;text-decoration:none;font:600 12px/1.35 var(--sans);
+ background:#f3eee4e8;transition:transform 180ms ease,color 180ms ease;touch-action:manipulation}
+.d35-return:hover{color:#512a1d;transform:translateX(-3px)}
+.d35-return:focus-visible{outline:1px solid #984c36;outline-offset:3px;color:#512a1d}
+.d35-back-full{writing-mode:vertical-rl;letter-spacing:.2em}
+.d35-back-arrow{line-height:1;font-size:16px}
+.d35-back-short{display:none}
+@media(max-width:700px){
+ .d35-return{flex-direction:row;justify-content:flex-start;position:fixed;inset-inline-start:max(8px,env(safe-area-inset-left));inset-block-start:max(8px,env(safe-area-inset-top));gap:3px;min-height:43px;min-width:63px;padding:0 7px;border-right:0;border-bottom:1px solid #a17b545d;background:#f3eee4f7}
+ .d35-back-short{display:inline;letter-spacing:.055em}
+ .d35-back-full{display:none}
+ .d35-return + .site-head .site-mark{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){.d35-return{transition:none}.d35-return:hover{transform:none}}
+@media(min-width:601px) and (hover:none){
+ .dial35-field .dial35-idle{display:none}
+ .dial35-field .dial35-touch{display:block;padding-top:20px}
+}
+/* An active room must not establish a transform containing block for its fixed rail. */
+#binding.flight-cache > .bound-leaf:not([hidden]){translate:none}
+/* On the phone the fixed label shares a real header lane; text never scrolls beneath the label. */
+@media(max-width:700px){
+ body[data-room] > .site-head,#binding .bound-leaf > .site-head{
+  position:sticky;top:0;z-index:6;background:var(--paper);
+  box-shadow:-32px 0 var(--paper),32px 0 var(--paper);
+ }
+ body[data-room],#binding .bound-leaf{scroll-padding-top:66px}
+}

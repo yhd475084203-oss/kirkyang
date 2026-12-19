@@ -7,6 +7,11 @@
       if (!entry.isIntersecting) continue;
       const el = entry.target;
       observer.unobserve(el);
+      // The first-fold travel map can intersect while it is under the dial.
+      // Don't start a hidden SVG raster/filter animation during the flight.
+      // Ordinary reveals after scrolling the open room are unchanged.
+      const leaf=el.closest('#binding [data-leaf="freedom"]');
+      if (el.matches('.v32-itinerary') && leaf && !window.orreryLeafInteractive354?.(leaf)) continue;
       if (motion.matches || el.matches(':target') || el.contains(document.activeElement)) continue;
       el.classList.add('ink-animation');
       el.addEventListener('animationend', () => el.classList.remove('ink-animation'), {once:true});

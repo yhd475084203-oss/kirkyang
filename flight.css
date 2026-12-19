@@ -1,7 +1,6 @@
-#warp-flight[hidden]{display:none!important}
 #warp-flight{position:fixed;inset:0;z-index:11;overflow:hidden;pointer-events:auto;isolation:isolate}
 .warp-wash{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 29%,transparent),color-mix(in srgb,var(--tone) 72%,#efe3ca)),repeating-linear-gradient(118deg,transparent 0 3px,#e1bd8d24 3px 4px,transparent 4px 6px);opacity:0}
-.warp-globe{position:absolute;z-index:1;left:var(--px);top:var(--py);width:var(--sz);height:var(--sz);transform:translate(-50%,-50%);will-change:transform,opacity;pointer-events:none}
+.warp-globe{opacity:var(--d16-opacity-top,.996);position:absolute;z-index:1;left:var(--px);top:var(--py);width:var(--sz);height:var(--sz);transform:translate(-50%,-50%);will-change:transform,opacity;pointer-events:none}
 .warp-globe :is(svg,img){display:block;width:100%;height:100%;overflow:visible}
 .warp-streaks{position:absolute;z-index:2;left:var(--px);top:var(--py);width:0;height:0;transform-origin:0 0;pointer-events:none;opacity:0}
 .warp-streaks i{position:absolute;left:0;top:0;transform-origin:0 50%;transform:rotate(var(--a)) translateX(calc(var(--s) * var(--d)));width:var(--len);height:1px;background:linear-gradient(90deg,transparent,var(--ink) 80%,transparent);opacity:calc(.22 + .12 * var(--d));border-radius:50%}
@@ -36,3 +35,33 @@
  text-underline-offset:3px;color:#743827;
  background:linear-gradient(90deg,#a8693541,#a8693513 100%);
 }
+/* D16 v3.5.3. These three roots never exchange stack order, display,
+   visibility, class or data attributes in the navigation lifecycle. */
+#dial-surface{opacity:var(--d16-opacity-top,.996);position:relative;z-index:9;min-height:100svh;background:var(--paper) url(assets/fiber.webp);will-change:opacity;pointer-events:none}
+#dial-surface>main,#binding.flight-cache>.bound-leaf{opacity:var(--d16-opacity-top,.996)}
+#dial-surface .home-mark a:not([tabindex="-1"]),#dial-surface #orrery a[data-planet]:not([tabindex="-1"]){pointer-events:auto}
+#dial-surface #orrery,#dial-surface .dial35-field{pointer-events:none}
+#binding.flight-cache{position:fixed;inset:0;z-index:8;display:block;visibility:visible;opacity:1;overflow:hidden;overscroll-behavior:contain;pointer-events:none;background:var(--paper) url(assets/fiber.webp)}
+#binding.flight-cache>.bound-leaf{position:absolute;inset:0;display:block;visibility:visible;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;will-change:opacity;pointer-events:auto;background:var(--paper) url(assets/fiber.webp)}
+/* Layout stays available for a staged sibling; it is neither a click target
+   nor a duplicate focus/AX subtree while parked. */
+#binding.flight-cache>.bound-leaf[data-pool-parked],
+#binding.flight-cache>.bound-leaf[data-pool-parked] *{visibility:hidden!important;pointer-events:none!important}
+#binding [data-cold-layout-hold]{content-visibility:hidden;contain-intrinsic-block-size:360px}
+#binding .defer-room-viewport22{content-visibility:auto;contain-intrinsic-block-size:auto var(--room-viewport-height,680px)}
+#orrery [data-planet]{will-change:translate}
+.home .dial,.home #orrery .planet .orb{filter:none}
+#warp-flight{z-index:11;contain:paint;display:block;visibility:visible;opacity:0;pointer-events:none;will-change:opacity}
+#warp-flight .warp-globe>img{position:absolute;inset:0;object-fit:contain;pointer-events:none;will-change:opacity}
+#warp-flight .warp-globe,#warp-flight .warp-seal{left:0;top:0;width:128px;height:128px}
+#warp-flight .warp-streaks{left:0;top:0}
+.warp-streak-texture{position:absolute;left:-421px;top:-421px;width:842px;height:842px;pointer-events:none}
+#warp-flight .warp-wash-bank{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;will-change:opacity}
+#warp-flight .warp-wash-bank>.warp-wash{opacity:0;will-change:opacity}
+#warp-flight .warp-seal{will-change:transform,opacity}
+/* Input shield only: a transparent single box, no transform/will-change,
+   painted beneath all dial content in its existing stacking context. */
+.dial-input-shield{position:absolute;inset:0;z-index:-1;pointer-events:auto}
+/* Keep the dial's blank area hoverable when home owns input, without leaving
+   an invisible hit region on top of the shown room. */
+#dial-surface #orrery:not([aria-hidden="true"]){pointer-events:auto}

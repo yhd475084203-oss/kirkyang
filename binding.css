@@ -3,7 +3,7 @@
 #binding .bound-leaf{min-height:100%;padding-bottom:1px}
 body.bound #orrery{pointer-events:none}
 #binding.furl-away{pointer-events:none;animation:furl-away .69s cubic-bezier(.47,.12,.29,1) both;transform-origin:var(--turn-x,50%) var(--turn-y,50%)}
-@keyframes furl-away{0%{opacity:1;transform:none}27%{opacity:1;transform:scale(.97)}66%{opacity:.10;transform:scale(.59)}100%{opacity:0;transform:scale(.36)}}
+@keyframes furl-away{0%,27%{opacity:1}66%{opacity:.10}100%{opacity:0}}
 #rift.is-closing.from-leaf .reveal{animation:none!important;opacity:0}
 #rift.is-closing.from-leaf::backdrop{animation:reverse-ink .69s ease both}
 #rift.is-closing.from-leaf .wave{animation:shock .69s ease reverse both}

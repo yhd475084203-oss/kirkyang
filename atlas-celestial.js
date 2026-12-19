@@ -31,7 +31,11 @@
   compact.addEventListener('change',adjust);
   const horizontal=x=>(x-panel[0])/panel[1];
   const resize=new ResizeObserver(()=>{const r=host.getBoundingClientRect();dims={width:r.width||720,height:r.height||550};ask();});resize.observe(host);
-  const canSpin=()=>visible&&!document.hidden&&!reduce.matches&&!paused&&!hot&&!drag;
+  const resident=fig.closest('#binding > .bound-leaf');
+  const canSpin=()=>visible&&!document.hidden&&!reduce.matches&&!paused&&!hot&&!drag&&(!resident||(window.orreryLeafInteractive354?.(resident)&&!window.orreryFlightPhase353?.()));
+  const onTripRest=()=>{if(resident&&window.orreryLeafInteractive354?.(resident))ask(false)};
+ 
+  if(resident){addEventListener('warp:finished',onTripRest);addEventListener('d16:access-change',onTripRest);addEventListener('d16:atlas-route-settled',onTripRest)}
   function step(ts){
    raf=0;if(!fig.isConnected)return;
    const dt=last?Math.min(48,ts-last):0;
@@ -135,7 +139,7 @@
   function documentState(){if(document.hidden){cancelAnimationFrame(raf);raf=0;last=0;}else ask();}
   reduce.addEventListener('change',preference);document.addEventListener('visibilitychange',documentState);
   mark();draw();ask();
-  return ()=>{compact.removeEventListener('change',adjust);cancelAnimationFrame(raf);visibility.disconnect();resize.disconnect();reduce.removeEventListener('change',preference);document.removeEventListener('visibilitychange',documentState);window.removeEventListener('pointerup',released);window.removeEventListener('pointercancel',released);};
+  return ()=>{compact.removeEventListener('change',adjust);cancelAnimationFrame(raf);visibility.disconnect();resize.disconnect();if(resident){removeEventListener('warp:finished',onTripRest);removeEventListener('d16:access-change',onTripRest);removeEventListener('d16:atlas-route-settled',onTripRest)}reduce.removeEventListener('change',preference);document.removeEventListener('visibilitychange',documentState);window.removeEventListener('pointerup',released);window.removeEventListener('pointercancel',released);};
  }
  const scan=()=>{
   for(const [fig,off] of known)if(!fig.isConnected){off();known.delete(fig);}
