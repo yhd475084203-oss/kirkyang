@@ -346,6 +346,12 @@
   afterTwo(advance);
  }
  addEventListener('load',warmHomeImages,{once:true});
+ // Quietly warm the primary journal cover after the home dial settles so the
+ // first journal plate appears immediately on mobile networks.
+ addEventListener('load',()=>setTimeout(()=>idleQuiet(()=>{
+  if(phase||open()||document.hidden||typeof Image==='undefined')return;
+  const im=new Image();im.decoding='async';im.src='assets/v34-journal/issue-01.webp';
+ },2.5),1600),{once:true});
  function requestWarm(idx,priority=false){
   warmQueue.set(idx,priority||!!warmQueue.get(idx));
   if(!warmScheduled){warmScheduled=true;idle(drainWarm,priority?90:500)}
@@ -484,7 +490,28 @@
   return true;
  }
  window.orreryFurl=back;
- for(const a of links)a.addEventListener('click',e=>{if(e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;e.preventDefault();forward(a)});
+ let touchTap=null,lastTouchLaunch=0;
+ for(const a of links){
+  a.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='touch'||e.button)return;
+   touchTap={a,id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};
+  },{passive:true});
+  a.addEventListener('pointercancel',()=>{touchTap=null},{passive:true});
+  a.addEventListener('pointerup',e=>{
+   const tap=touchTap;touchTap=null;
+   if(!tap||tap.a!==a||tap.id!==e.pointerId||e.pointerType!=='touch')return;
+   if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<18&&performance.now()-tap.t<650){
+    lastTouchLaunch=performance.now();
+    forward(a);
+   }
+  },{passive:true});
+  a.addEventListener('click',e=>{
+   if(e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+   e.preventDefault();
+   if(performance.now()-lastTouchLaunch<500)return;
+   forward(a);
+  });
+ }
  document.addEventListener('visibilitychange',()=>effects.forEach(a=>{if(document.hidden&&a.playState==='running'){a._warpPaused=true;a.pause()}else if(!document.hidden&&a._warpPaused){a._warpPaused=false;a.play()}}));
  window.addEventListener('pageshow',e=>{if(e.persisted)clear()});
  const returnID=new URLSearchParams(location.search).get('return'), from=links.find(a=>a.getAttribute('href')===returnID+'.html');

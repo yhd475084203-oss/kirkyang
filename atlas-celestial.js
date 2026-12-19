@@ -111,12 +111,15 @@
    return best?.a||null;
   }
   host.addEventListener('pointerleave',()=>{if(!host.contains(document.activeElement))activate(null);});
-  host.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId,fromX:yaw,fromY:pitch,move:false};});
+  host.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,id:e.pointerId,fromX:yaw,fromY:pitch,move:false,touch:e.pointerType==='touch'};},{passive:true});
   host.addEventListener('pointermove',e=>{
    if(!drag){if(e.pointerType==='mouse')activate(pick(e.clientX,e.clientY));return;}
    if(e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(!drag.move&&Math.hypot(dx,dy)<7)return;
-   if(!drag.move){drag.move=true;host.setPointerCapture?.(e.pointerId);host.classList.add('cel-dragging');activate(null);}
+   if(!drag.move){
+    if(drag.touch&&Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)*1.1){drag=null;return;}
+    if(Math.hypot(dx,dy)<(drag.touch?10:7))return;
+    drag.move=true;host.setPointerCapture?.(e.pointerId);host.classList.add('cel-dragging');activate(null);
+   }
    yaw=drag.fromX+dx*.008;pitch=clamp(drag.fromY-dy*.007,-1.2,1.2);ask();
   }, {passive:true});
   function released(e){

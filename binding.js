@@ -99,7 +99,12 @@
   const leaf=supplied?.matches?.('.bound-leaf')?supplied:supplied?.firstElementChild||document.getElementById('leaf-'+key)?.content?.firstElementChild?.cloneNode(true);
   if(!leaf)return null;
   if(!prepared){
-   for(const image of leaf.querySelectorAll('img[src]')){image.loading='lazy';image.decoding='async';}
+   for(const image of leaf.querySelectorAll('img[src]')){
+    const eager=!!image.closest('.jm-plate,.room-head figure');
+    image.loading=eager?'eager':'lazy';
+    image.decoding='async';
+    if(eager)image.fetchPriority='high';
+   }
    if(!routeAccess&&!nativeAccess)leaf.setAttribute('aria-hidden','true');
    const h=leaf.querySelector('h1');if(h)h.tabIndex=-1;
   }
@@ -234,9 +239,9 @@
    if(warmJob?.key===key)invalidateWarm();
    if(speculative===key){speculative=null;quiet(()=>{if(speculative!==key)drop(key)})}
   },850)};
-  a.addEventListener('pointerenter',preferred,{passive:true});a.addEventListener('focus',preferred);
+  const mouseEnter=e=>{if(e.pointerType==='mouse'&&hoverDevice.matches)preferred(e)};
+  a.addEventListener('pointerenter',mouseEnter,{passive:true});a.addEventListener('focus',preferred);
   a.addEventListener('pointerleave',departed,{passive:true});a.addEventListener('blur',departed);
-  a.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')preferred()},{passive:true});
  }
  const leafFromHash=()=>location.hash.startsWith('#'+orbKey) && map.has(location.hash.slice(orbKey.length+1)) ? location.hash.slice(orbKey.length+1):null;
  const homeNodes=[dial,head,title,intro].filter(Boolean),homeControls=[head?.querySelector('a'),...links].filter(Boolean),homeTabs=new Map(homeControls.map(a=>[a,a.getAttribute('tabindex')]));
@@ -415,7 +420,12 @@
   let heading=false;
   return node=>{
    if(!heading&&node.localName==='h1'){heading=true;node.tabIndex=-1}
-   if(node.localName==='img'&&node.hasAttribute('src')){node.loading='lazy';node.decoding='async'}
+   if(node.localName==='img'&&node.hasAttribute('src')){
+    const src=node.getAttribute('src')||'';
+    const eager=/\/v34-journal\/issue-0[1-6]\.webp$|\/plates\/(build|travel|read|work)\.webp$/.test(src);
+    node.loading=eager?'eager':'lazy';node.decoding='async';
+    if(eager)node.fetchPriority='high';
+   }
    if(!routeAccess&&!nativeAccess&&node.matches(focusable)){saved.set(node,node.getAttribute('tabindex'));setTab(node,'-1')}
   };
  }
@@ -637,7 +647,7 @@
  }
  // Keep logical controls from executing against a retiring room, with no
  // compositing/state-selector changes while either motion is on-screen.
- for(const kind of ['click','auxclick','dblclick','keydown','wheel','touchstart','pointerdown','contextmenu'])holder.addEventListener(kind,e=>{
+ for(const kind of ['click','auxclick','dblclick','keydown','contextmenu'])holder.addEventListener(kind,e=>{
   const leaf=leafFor(e.target);
   if(leaf&&!window.orreryLeafInteractive354(leaf)){e.preventDefault();e.stopImmediatePropagation();return}
   if(leaf&&admittedTicket?.leaf===leaf&&e.isTrusted)admittedTicket.touched=true;

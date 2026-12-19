@@ -9,13 +9,42 @@
  function init(room){
   if(registry.has(room))return registry.get(room);
   const tabs=[...room.querySelectorAll('.jm-tab')], panels=[...room.querySelectorAll('.jm-panel')], pages=[...room.querySelectorAll('.jm-detail')];
-  const indicator=room.querySelector('.jm-status'),quick=room.querySelector('.jm-quick span');let current=0,detail=null,requested=0,job=0,anims=[],swipe=null,blockTap=0;
+  const indicator=room.querySelector('.jm-status'),quickNav=room.querySelector('.jm-quick'),quick=quickNav?.querySelector('span'),stage=room.querySelector('.jm-stage');
+  let current=0,detail=null,requested=0,job=0,anims=[],swipe=null,touchSwipe=null,blockTap=0;
+  // Build a clear mobile issue pill rail directly below .jm-quick (which becomes the top swipe row on mobile).
+  let mobilePills=[];
+  if(quickNav&&!room.querySelector('.jm-swipe-pills')){
+   const rail=document.createElement('nav');rail.className='jm-swipe-pills';rail.setAttribute('aria-label','左右滑动切换期刊');
+   mobilePills=names.map((nm,idx)=>{
+    const b=document.createElement('button');b.type='button';b.className='jm-pill';b.dataset.jmPill=key(idx);
+    b.innerHTML='<b>'+key(idx)+'</b> '+nm;
+    rail.append(b);return b;
+   });
+   quickNav.insertAdjacentElement('afterend',rail);
+  }
+  const warmedCovers=new Set();
+  function warmCovers(center){
+   const order=[center,(center+1)%6,(center+5)%6,(center+2)%6,(center+4)%6,(center+3)%6];
+   order.forEach((idx,rank)=>{
+    const img=panels[idx]?.querySelector('.jm-plate img');if(!img)return;
+    img.loading='eager';img.decoding='async';
+    if(rank===0)img.fetchPriority='high';
+    const src=img.getAttribute('src');
+    if(!src||warmedCovers.has(src))return;
+    warmedCovers.add(src);
+    if(rank>0&&typeof Image!=='undefined'){const pre=new Image();pre.decoding='async';pre.src=src;}
+   });
+  }
   function announce(i){
    requested=i;room.dataset.currentIssue=key(i);indicator.textContent='No.'+key(i)+' · '+names[i];if(quick)quick.textContent=key(i)+' / 06';
+   mobilePills.forEach((p,j)=>{
+    if(j===i){p.setAttribute('aria-current','true');const pr=p.parentElement;if(pr&&pr.scrollWidth>pr.clientWidth){const target=p.offsetLeft-(pr.clientWidth-p.offsetWidth)/2;pr.scrollTo?.({left:Math.max(0,target),behavior:'smooth'});}}
+    else p.removeAttribute('aria-current');
+   });
    tabs.forEach((t,j)=>j===i?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current'));
    const rail=tabs[i].parentElement;
    if(rail.scrollWidth>rail.clientWidth){const l=tabs[i].offsetLeft-rail.offsetLeft,r=l+tabs[i].offsetWidth;if(l<rail.scrollLeft||r>rail.scrollLeft+rail.clientWidth)rail.scrollLeft=Math.max(0,l-8);}
-
+   warmCovers(i);
   }
   function cancel(){
    anims.forEach(a=>a.cancel());anims=[];room.classList.remove('jm-changing');
@@ -74,6 +103,7 @@
   room.addEventListener('click',e=>{
    if(performance.now()<blockTap){e.preventDefault();e.stopPropagation();return;}
    const t=e.target.closest('.jm-tab');if(t){show(getIndex(t.dataset.issue));return;}
+   const pill=e.target.closest('[data-jm-pill]');if(pill){show(getIndex(pill.dataset.jmPill));return;}
    const q=e.target.closest('[data-jm-quick]');if(q){show(requested+Number(q.dataset.jmQuick));return;}
    if(e.target.closest('.jm-next')){show(requested+1);return;}
    if(e.target.closest('.jm-prev')){show(requested-1);return;}
@@ -88,8 +118,22 @@
    e.preventDefault();const i=(requested+(e.key==='ArrowRight'?1:5))%6;show(i);
    if(e.target.closest('.jm-tab'))tabs[i].focus({preventScroll:true});
   });
-  const stage=room.querySelector('.jm-stage');
-  stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')swipe={id:e.pointerId,x:e.clientX,y:e.clientY};},{passive:true});
+  // Native passive touch events are far more reliable than pointerup on iOS Safari
+  // where horizontal gestures often trigger pointercancel while pan-y is active.
+  stage.addEventListener('touchstart',e=>{
+   if(e.touches.length!==1||detail)return;
+   const t=e.touches[0];touchSwipe={id:t.identifier,x:t.clientX,y:t.clientY,t:performance.now()};
+  },{passive:true});
+  stage.addEventListener('touchcancel',()=>{touchSwipe=null},{passive:true});
+  stage.addEventListener('touchend',e=>{
+   const s=touchSwipe;touchSwipe=null;if(!s||detail)return;
+   const t=[...e.changedTouches].find(c=>c.identifier===s.id)||e.changedTouches[0];if(!t)return;
+   const x=t.clientX-s.x,y=t.clientY-s.y;
+   if(Math.abs(x)>42&&Math.abs(x)>Math.abs(y)*1.25&&performance.now()-s.t<900){
+    blockTap=performance.now()+320;show(requested+(x<0?1:-1));
+   }
+  },{passive:true});
+  stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!('ontouchstart'in window))swipe={id:e.pointerId,x:e.clientX,y:e.clientY};},{passive:true});
   stage.addEventListener('pointercancel',()=>swipe=null,{passive:true});
   stage.addEventListener('pointerup',e=>{const s=swipe;swipe=null;if(!s||s.id!==e.pointerId||detail)return;
    const x=e.clientX-s.x,y=e.clientY-s.y;if(Math.abs(x)>47&&Math.abs(x)>Math.abs(y)*1.4){blockTap=performance.now()+290;show(requested+(x<0?1:-1));}

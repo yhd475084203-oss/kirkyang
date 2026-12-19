@@ -140,3 +140,33 @@
  .jm-quick{top:clamp(12px,calc(2vw - 1px),31px)}
 }
 .jm-quick button:active,.jm-nav button:active{color:#8e382b;background:#e7d5b8}
+/* Mobile swipe & issue bar directly above the cover stage (reuses .jm-quick as top row). */
+.jm-swipe-pills{display:none}
+@media(max-width:700px){
+ .jm-room-heading{padding-right:0;margin-bottom:10px}
+ .jm-quick{
+  display:flex;position:static;right:auto;top:auto;z-index:auto;
+  justify-content:space-between;align-items:center;gap:6px;
+  padding:8px 10px 6px;margin:0;
+  background:#f7ecd6;border:1px solid #b99b74;border-top:2px double #9e7754;border-bottom:0;
+ }
+ .jm-quick button{
+  min-width:74px;min-height:36px;padding:0 10px;
+  border:1px solid #a8835e;background:#fcf4e3;color:#5a3726;
+  font:600 12px/1 var(--sans);letter-spacing:.04em;white-space:nowrap;
+ }
+ .jm-quick button[data-jm-quick="-1"]::after{content:" 上一期"}
+ .jm-quick button[data-jm-quick="1"]::before{content:"下一期 "}
+ .jm-quick span{font:500 11px/1.2 var(--mono,monospace);color:#6e4f37;letter-spacing:.05em}
+ .jm-quick span::before{content:"左右滑动 · "}
+ .jm-swipe-pills{
+  display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:4px 10px 9px;margin:0 0 12px;
+  background:#f7ecd6;border:1px solid #b99b74;border-top:0;border-bottom:2px double #9e7754;
+ }
+ .jm-swipe-pills::-webkit-scrollbar{display:none}
+ .jm-pill{flex:none;min-height:32px;padding:0 10px;border:1px solid #c3a682;background:#fbf3e1;color:#5b4231;font:500 12px/1 var(--serif,Georgia,serif);white-space:nowrap;cursor:pointer}
+ .jm-pill b{font:600 10px/1 var(--mono,monospace);color:#8f5041;margin-right:3px}
+ .jm-pill[aria-current="true"]{background:#8e3e2d;border-color:#8e3e2d;color:#fbf4e6}
+ .jm-pill[aria-current="true"] b{color:#f3d8b8}
+}

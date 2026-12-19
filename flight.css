@@ -7,7 +7,7 @@
 .warp-tag{position:absolute;z-index:7;top:100%;left:50%;transform:translate(-50%,3px);padding:4px 8px 5px;color:var(--inkp);background:#f4ebd9;border-block:3px double color-mix(in srgb,var(--inkp) 70%,transparent);white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 120ms,transform 120ms;text-shadow:none;text-align:center}
 .warp-tag b,.warp-tag small{display:block;font:600 11px/1.45 var(--serif,serif);letter-spacing:.10em}.warp-tag small{font-size:9px;color:#664f38}
 .planet[data-flight-hover] .orb{filter:brightness(1.085) contrast(1.07)}.planet[data-flight-hover] .warp-tag{visibility:visible;opacity:1;transform:translate(-50%,0)}
-.planet:not([data-flight-hover]):not(:focus-visible):hover .orb{filter:none}.planet-4:not([data-flight-hover]):not(:focus-visible):hover .planet-label{opacity:0}
+@media(hover:hover) and (pointer:fine){.planet:not([data-flight-hover]):not(:focus-visible):hover .orb{filter:none}.planet-4:not([data-flight-hover]):not(:focus-visible):hover .planet-label{opacity:0}}
 @media(prefers-reduced-motion:reduce){.warp-tag{transition:none}}
 
 /* Thin ink mist grows over the last few hundred milliseconds; room paper never drops out. */
@@ -65,3 +65,12 @@
 /* Keep the dial's blank area hoverable when home owns input, without leaving
    an invisible hit region on top of the shown room. */
 #dial-surface #orrery:not([aria-hidden="true"]){pointer-events:auto}
+/* Mobile / iOS Safari: lock outer document scroll and use native single-scroller
+   momentum inside .bound-leaf without content-visibility or overscroll traps. */
+@media(pointer:coarse),(max-width:700px){
+ html,body.home{overflow:hidden;height:100%;overscroll-behavior:none}
+ #dial-surface{height:100svh;height:100dvh;min-height:0;overflow:hidden}
+ #binding.flight-cache{height:100svh;height:100dvh;overflow:hidden;overscroll-behavior:auto}
+ #binding.flight-cache>.bound-leaf{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:auto;will-change:auto}
+ #binding .edition,.bound-leaf .s-catalog,.bound-leaf .s-books,#binding .defer-room-viewport22{content-visibility:visible!important;contain-intrinsic-size:none!important;contain-intrinsic-block-size:none!important}
+}
